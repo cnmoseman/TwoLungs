@@ -2,7 +2,7 @@
 
 **Catholic Prayers, East and West**
 
-A prayer website for the Byzantine and Western traditions. Pray either Rosary bead by bead, open a single prayer and repeat it
+A prayer website for the Eastern and Western traditions. Pray either Rosary bead by bead, open a single prayer and repeat it
 for as long as you like, or follow the prayers of the Mass and the Divine Liturgy. A woman's or a man's voice can pray along,
 lighting up each word as it is spoken.
 
@@ -44,4 +44,5 @@ The voice clips are looked up by the exact words of each prayer. If a prayer's t
 Sources for every picture, prayer text, voice and font are in [CREDITS.md](CREDITS.md). The prayer texts and some photographs
 belong to their own rights holders and keep their own terms.
 
-This repository exists to run the website. It is not offered for download, reuse or redistribution.
+This repository is public because it hosts the website. No licence is given to reuse the site's own code; the pictures, fonts
+and prayer texts keep the terms listed in CREDITS.md.
