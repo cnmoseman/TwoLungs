@@ -1045,7 +1045,7 @@
     S.from = from;
     try {
       localStorage.setItem("byzRosary", JSON.stringify(S));
-    } catch (e) {}
+    } catch {}
   }
   /* the strip above the prayer: an offer to go back, or a message */
   let warned = false;
@@ -1367,11 +1367,10 @@
     }
     halo.setAttribute("visibility", b ? "visible" : "hidden");
   }
-  /* recorded voices: clips and word timing from assets/audio/woman/voice.js (the default) and assets/audio/man/voice.js (embedded in the saved file) */
+  /* recorded voices: clips and word timing from assets/audio/woman/voice.js (the default) and assets/audio/man/voice.js */
   const REC = window.ROSARY_VOICE || null,
     MAN = window.ROSARY_VOICE_MAN || null,
-    AU = new Audio(),
-    blobs = {};
+    AU = new Audio();
   const V = { on: false, tok: 0 };
   let lit = null,
     raf = 0,
@@ -1382,19 +1381,6 @@
     const c = ((x.v === "man" && MAN) || chosen())?.[x.t];
     return c && c[x.n % c.length];
   };
-  /* In the saved single file the clips come after this script, so the page opens before they are read ("" = not read yet).
-   They play more reliably as blobs, especially in Safari. */
-  function src(f) {
-    if (!window.ROSARY_EMBEDDED) return f;
-    const el = blobs[f] ? null : document.querySelector(`[data-f="${f}"]`);
-    if (el && (el.nextElementSibling || document.readyState !== "loading")) {
-      blobs[f] = URL.createObjectURL(
-        new Blob([Uint8Array.from(atob(el.textContent), (c) => c.charCodeAt(0))], { type: "audio/mpeg" }),
-      );
-      el.remove();
-    }
-    return blobs[f] || "";
-  }
   function light(el) {
     if (el === lit) return;
     lit?.classList.remove("now");
@@ -1446,11 +1432,9 @@
     (aside && heard && rounds && !full) || (held && held.k === key() && held.i + held.j > 0)
       ? "Resume voice"
       : "Pray aloud";
-  let loading = false;
   function hush() {
     cur = null;
     seek = 0;
-    loading = false;
     AU.onloadedmetadata = null;
     clearTimeout(wait);
     cancelAnimationFrame(raf);
@@ -1459,26 +1443,7 @@
     light(null);
   }
   function play(c, spans, done, fail, from) {
-    const f = src(c.f);
     seek = from || 0;
-    if (!f) {
-      /* the saved file is still opening */
-      if (document.readyState !== "loading") {
-        fail();
-        return;
-      }
-      if (!loading) {
-        loading = true;
-        if (V.on) $("vlab").textContent = "Loading voice";
-        unlock();
-      }
-      wait = setTimeout(() => play(c, spans, done, fail, from), 150);
-      return;
-    }
-    if (loading) {
-      loading = false;
-      if (V.on) $("vlab").textContent = "Stop voice";
-    }
     AU.onloadedmetadata = from
       ? () => {
           AU.currentTime = from;
@@ -1487,7 +1452,7 @@
       : null;
     AU.onended = done;
     AU.onerror = fail;
-    AU.src = f;
+    AU.src = c.f;
     AU.playbackRate = (+S.rate || 0.9) / 0.9; /* 0.9 is "Normal" */
     AU.play().catch((e) => {
       if (e.name !== "AbortError") fail();
@@ -1590,7 +1555,7 @@
         since = wakeCtx.state === "running" ? since || Date.now() : 0;
       };
       if (wakeCtx.state !== "running") wakeCtx.resume().catch(() => {});
-    } catch (e) {
+    } catch {
       return 0;
     }
     clearTimeout(idle);
@@ -1658,7 +1623,7 @@
       const l = await navigator.wakeLock?.request("screen");
       if (V.on) lock = l || null;
       else l?.release();
-    } catch (e) {}
+    } catch {}
   }
   let left = 0; /* when the page was last hidden */
   document.addEventListener("visibilitychange", () => {
@@ -1675,7 +1640,7 @@
     const set = (a, f) => {
       try {
         navigator.mediaSession.setActionHandler(a, f);
-      } catch (e) {}
+      } catch {}
     };
     set("play", () => {
       if (!$("voice").hidden && !V.on && !S.done && !home) setVoice(true);
@@ -2133,7 +2098,7 @@
       let open = false;
       try {
         open = menu.matches(":open");
-      } catch (x) {}
+      } catch {}
       if (open || !/^Arrow(Left|Right)$/.test(e.key)) return;
     }
     const dir = { ArrowRight: 1, ArrowLeft: -1, PageDown: 1, PageUp: -1, " ": e.shiftKey ? -1 : 1 }[e.key];
@@ -2158,7 +2123,7 @@
     let saved = null;
     try {
       saved = JSON.parse(localStorage.getItem("byzRosary") || "null");
-    } catch (e) {}
+    } catch {}
     const live = d && typeof d.i === "number",
       src = live ? d : saved;
     if (src) S = { ...S, ...src };

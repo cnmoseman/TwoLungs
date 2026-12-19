@@ -89,8 +89,8 @@ Both voices were made with speech synthesis (Fish Audio Drama 3).
 
 ## Fonts
 
-Alegreya and Alegreya Sans (Juan Pablo del Peral, Huerta Tipográfica) and Marcellus SC (Astigmatic), under the SIL Open Font
-License 1.1. The licence texts are in `assets/fonts/`.
+IM Fell English SC (Igino Marini), Libre Caslon Text (The Libre Caslon Text Project Authors) and Source Sans 3 (Adobe), under
+the SIL Open Font License 1.1. The licence texts are in `assets/fonts/`.
 
 ## Two Lungs picture and cross
 

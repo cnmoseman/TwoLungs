@@ -1,38 +1,30 @@
+/* size-adjust evens out the fonts' natural sizes, so each fits the space it is given */
 @font-face {
-  font-family: Alegreya;
-  font-weight: 400 500;
+  font-family: "Libre Caslon Text";
+  font-weight: 400;
+  size-adjust: 88%;
   font-display: swap;
-  src: url("../assets/fonts/alegreya.woff2") format("woff2");
+  src: url("../assets/fonts/libre-caslon-text.woff2") format("woff2");
 }
 @font-face {
-  font-family: Alegreya;
+  font-family: "Libre Caslon Text";
   font-style: italic;
   font-weight: 400;
+  size-adjust: 88%;
   font-display: swap;
-  src: url("../assets/fonts/alegreya-italic.woff2") format("woff2");
+  src: url("../assets/fonts/libre-caslon-text-italic.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Alegreya Sans";
-  font-weight: 400;
+  font-family: "Source Sans 3";
+  font-weight: 400 700;
   font-display: swap;
-  src: url("../assets/fonts/alegreya-sans-400.woff2") format("woff2");
+  src: url("../assets/fonts/source-sans-3.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Alegreya Sans";
-  font-weight: 500;
+  font-family: "IM Fell English SC";
+  size-adjust: 107%;
   font-display: swap;
-  src: url("../assets/fonts/alegreya-sans-500.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Alegreya Sans";
-  font-weight: 700;
-  font-display: swap;
-  src: url("../assets/fonts/alegreya-sans-700.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Marcellus SC";
-  font-display: swap;
-  src: url("../assets/fonts/marcellus-sc.woff2") format("woff2");
+  src: url("../assets/fonts/im-fell-english-sc.woff2") format("woff2");
 }
 /* One palette in both themes: gold leaf, crimson, cinnabar rubrics */
 :root {
@@ -50,7 +42,6 @@
   --wine: #5a1420;
   --cin: #e2584a;
   --red: #9e1b2c;
-  --cross: #7a1020;
   --pearl1: #fff3c4;
   --pearl2: #e2b75a;
   --press: rgba(58, 7, 16, 0.12);
@@ -68,9 +59,9 @@
   --edge: rgba(214, 171, 76, 0.62);
   --leaf: linear-gradient(180deg, var(--gold2), var(--brass));
   --fs: 19px;
-  --title: "Marcellus SC", Georgia, serif;
-  --prayer: Alegreya, Georgia, serif;
-  --ui: "Alegreya Sans", system-ui, sans-serif;
+  --title: "IM Fell English SC", Georgia, serif;
+  --prayer: "Libre Caslon Text", Georgia, serif;
+  --ui: "Source Sans 3", system-ui, sans-serif;
 }
 /* the controls follow the chosen text size too */
 html {

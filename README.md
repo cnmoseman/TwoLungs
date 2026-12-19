@@ -34,7 +34,7 @@ js/count.js       GoatCounter page-view counter
 assets/art/       icons (east) and paintings (west)
 assets/audio/     voice clips and word timing (woman, man)
 assets/brand/     the Two Lungs picture, cross, favicons and share image
-assets/fonts/     Alegreya, Alegreya Sans and Marcellus SC, with their licences
+assets/fonts/     IM Fell English SC, Libre Caslon Text and Source Sans 3, with their licences
 ```
 
 The voice clips are looked up by the exact words of each prayer. If a prayer's text changes, its clips need to be made again.
