@@ -1116,7 +1116,7 @@
   const TRADITIONS = [
     {
       title: "Eastern Prayers",
-      rosary: "The Byzantine Rosary",
+      rosary: "The Eastern Rosary",
       time: "About 30 to 40 minutes with the voice.",
       prayers: ["rejoice", "father", "jesus", "sinner", "sinnerfull", "communion", "creed"],
       more: {

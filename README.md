@@ -14,14 +14,13 @@ The name comes from St. John Paul II: "the Church must breathe with her two lung
 
 | | East | West |
 |---|---|---|
-| **Rosary** | The Byzantine Rosary | The Western Rosary |
+| **Rosary** | The Eastern Rosary | The Western Rosary |
 | **Single prayers** | Rejoice, O Virgin Theotokos; Our Father; Jesus Prayer; Sinner's Prayer; Prayer Before Communion; Nicene Creed | Hail Mary; Our Father; Glory Be; Act of Contrition; Hail, Holy Queen; Soul of Christ; Apostles' Creed |
 | **Liturgy** | Prayers of the Divine Liturgy (St. John Chrysostom and St. Basil the Great) | Prayers of the Mass |
 | **Art** | Historic icons | Historic Western paintings |
 
 - Remembers your place, and opens each day with that day's mysteries
 - Designed for the keyboard, screen readers, large text and small phones
-- No account, no tracking, no network requests beyond the app's own files
 
 ## Project layout
 
@@ -31,6 +30,7 @@ A static site, served by GitHub Pages as it is, with no build step.
 index.html        page structure, settings and credits
 css/style.css     all styles
 js/app.js         prayers, rosary drawing, voice and navigation
+js/count.js       GoatCounter page-view counter
 assets/art/       icons (east) and paintings (west)
 assets/audio/     voice clips and word timing (woman, man)
 assets/brand/     the Two Lungs picture, cross, favicons and share image

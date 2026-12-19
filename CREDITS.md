@@ -76,7 +76,7 @@ Files in `assets/art/east/`. From Wikimedia Commons, public domain, resized.
 
 ## Prayer texts
 
-- **Byzantine Rosary:** "Praying the Rosary (Byzantine)", Ukrainian Catholic Eparchy of Edmonton (eeparchy.com), which permits
+- **Eastern Rosary:** "Praying the Rosary (Byzantine)", Ukrainian Catholic Eparchy of Edmonton (eeparchy.com), which permits
   reproduction for personal use.
 - **Prayers of the Divine Liturgy:** "The Divine Liturgy of Saint Basil the Great", Ukrainian Catholic Church (ukrcatholic.org).
 - **Prayers of the Mass:** excerpts from the English translation of *The Roman Missal* © 2010, International Commission on

@@ -6,13 +6,13 @@
     <title>Two Lungs: Catholic Prayers, East and West</title>
     <meta
       name="description"
-      content="A Catholic prayer app: the Byzantine and Western Rosaries bead by bead, prayers of the Mass and the Divine Liturgy, historic icons and paintings, and a voice that prays along."
+      content="A Catholic prayer app: the Eastern and Western Rosaries bead by bead, prayers of the Mass and the Divine Liturgy, historic icons and paintings, and a voice that prays along."
     />
     <meta name="theme-color" content="#1c070b" />
     <meta property="og:title" content="Two Lungs: Catholic Prayers, East and West" />
     <meta
       property="og:description"
-      content="The Byzantine and Western Rosaries bead by bead, prayers of the Mass and the Divine Liturgy, and a voice that prays along."
+      content="The Eastern and Western Rosaries bead by bead, prayers of the Mass and the Divine Liturgy, and a voice that prays along."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cnmoseman.github.io/TwoLungs/" />
@@ -283,5 +283,15 @@
     <script src="assets/audio/woman/voice.js"></script>
     <script src="assets/audio/man/voice.js"></script>
     <script src="js/app.js"></script>
+    <script>
+      /* page-view counter (GoatCounter, no cookies); live site only */
+      if (location.hostname === "cnmoseman.github.io") {
+        const gc = document.createElement("script");
+        gc.async = true;
+        gc.src = "js/count.js";
+        gc.dataset.goatcounter = "https://cnmoseman.goatcounter.com/count";
+        document.head.append(gc);
+      }
+    </script>
   </body>
 </html>
