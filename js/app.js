@@ -698,6 +698,9 @@
   let front = true; /* while home is showing: the main page with the lungs, or else the page of one tradition */
   let home = false,
     from = ""; /* home = the list of all prayers is showing; from = "home" when the separate prayer was opened there */
+  let cal = false /* the church calendar of one tradition, opened from its page */,
+    day = 0 /* the day chosen there, as counted in calendar.js */,
+    toCal = false; /* the open prayer was opened from the calendar, so leaving it goes back there */
   let aside = ""; /* the key of the one that is open; the place in the Rosary is kept */
   const here = () => OTHER[aside] || steps[S.i];
   /* repeating a separate prayer: rounds prayed so far, and whether the chosen number has been reached */
@@ -714,13 +717,14 @@
           ? "Prayed once"
           : `Prayed ${rounds} times`;
   /* the badge, the beads and the buttons of a separate prayer: the beads are its prayer rope, fifty to a round */
+  const homeLabel = () => (home && !cal ? "Home" : toCal && aside ? "Calendar" : "All prayers");
   function showRounds() {
     const one = times() === 1;
     $("count").hidden = !rounds;
     $("count").textContent = counted();
     $("next").textContent = one
       ? from === "home"
-        ? "All prayers"
+        ? homeLabel()
         : "Return to the Rosary"
       : full
         ? "Start again"
@@ -1042,6 +1046,9 @@
     S.aside = aside;
     S.home = home;
     S.front = front;
+    S.cal = cal;
+    S.toCal = toCal;
+    S.calday = day;
     S.from = from;
     try {
       localStorage.setItem("byzRosary", JSON.stringify(S));
@@ -1116,6 +1123,11 @@
   const TRADITIONS = [
     {
       title: "Eastern Prayers",
+      calendar: "Eastern Calendar",
+      dates:
+        "These are the dates of the Byzantine Catholic Church in the United States, where Pascha falls on the same day as Easter in the West. A few parishes keep the older date. The tone is which of the eight sets of church melodies is sung that week. The page shows the main days, not every saint.",
+      fasts:
+        "The marked days are those of the Byzantine Catholic Metropolia of Pittsburgh: the first day of the Great Fast and Great Friday without meat, eggs or dairy, and no meat on the Wednesdays and Fridays of the Great Fast. Other Eastern Catholic Churches differ, so ask your parish.",
       rosary: "The Eastern Rosary",
       time: "About 30 to 40 minutes with the voice.",
       prayers: ["rejoice", "father", "jesus", "sinner", "sinnerfull", "communion", "creed"],
@@ -1127,6 +1139,11 @@
     },
     {
       title: "Western Prayers",
+      calendar: "Western Calendar",
+      dates:
+        "These are the dates kept in the United States. Most dioceses keep the Ascension on a Sunday; those of the provinces of Boston, Hartford, New York, Omaha and Philadelphia keep it on the Thursday before. The page shows the main days, not every saint.",
+      fasts:
+        "Ash Wednesday and Good Friday are days of fasting, for ages 18 to 59. Those days and the Fridays of Lent are without meat, from age 14.",
       rosary: "The Western Rosary",
       time: "About 30 minutes with the voice.",
       prayers: ["hailmary", "wfather", "wglory", "contrition", "queen", "anima", "apostles"],
@@ -1150,8 +1167,10 @@
       w = 48 / (2 * q);
     return `<span class="thumb" aria-hidden="true"><img src="${IMG[k]}" alt="" style="width:${w.toFixed(1)}px;left:${(-(x - q) * w - 1).toFixed(1)}px;top:${(-(y - q) * w - 1).toFixed(1)}px"></span>`;
   }
+  /* where a 4:3 frame needs another centre than the round medallion */
+  const FRAME = { annunciation: [0.507, 0.375] };
   function frameIcon(img, k) {
-    const [x, y] = CROP[k],
+    const [x, y] = FRAME[k] || CROP[k],
       W = img.naturalWidth,
       H = img.naturalHeight,
       z = Math.max(4 / W, 3 / H),
@@ -1170,11 +1189,18 @@
     if (!h.firstChild)
       h.innerHTML = `<h2 id="hometitle" tabindex="-1"></h2>
  <div class="which" role="group" aria-labelledby="hometitle">${[1, 0].map((j) => `<button type="button" data-trad="${j}"><span class="lung"><img src="${LUNGS}" alt=""></span><span><span class="name">${TRADITIONS[j].title}</span><small></small></span></button>`).join("")}</div>
- <div class="trad"></div>`;
+ <div class="trad"></div><div class="calendar"></div>`;
     h.classList.toggle("front", front);
     h.querySelector(".which").hidden = !front;
-    h.querySelector(".trad").hidden = front;
-    $("hometitle").textContent = front ? "Choose Western or Eastern prayers" : t.title;
+    h.querySelector(".trad").hidden = front || cal;
+    h.querySelector(".calendar").hidden = !cal;
+    $("hometitle").textContent = front ? "Choose Western or Eastern prayers" : cal ? t.calendar : t.title;
+    h.querySelector(".calendar").innerHTML = "";
+    if (cal) {
+      h.querySelector(".trad").innerHTML = "";
+      renderCalendar();
+      return;
+    }
     if (front) {
       for (const b of h.querySelectorAll("[data-trad]")) {
         const o = +b.dataset.trad === n ? S : S.other;
@@ -1183,8 +1209,10 @@
       h.querySelector(".trad").innerHTML = "";
       return;
     }
+    const now = YEAR.of(n, YEAR.parts(todayNum()).y);
     h.querySelector(".trad").innerHTML =
-      `<div class="feat"><figure><div class="frame"><span><img src="${IMG[ic]}" alt=""></span></div><figcaption>${caption(ic)}</figcaption></figure>
+      `<button type="button" class="opencal" data-cal>${CALICON}<span><b>${t.calendar}</b><small>Today: ${cap((now.on.get(todayNum())?.[0].t || now.season(todayNum())).split(":")[0])}</small></span></button>
+ <div class="feat"><figure><div class="frame"><span><img src="${IMG[ic]}" alt=""></span></div><figcaption>${caption(ic)}</figcaption></figure>
  <div><h3>${t.rosary}</h3><p>${mid ? `The ${cap(S.set)} mysteries. You are at ${place(S.i, S.set)}.` : prayed ? `You prayed the ${cap(prayed)} mysteries today.` : `The ${cap(S.set)} mysteries. ${t.time}`}</p></div>
  <div class="acts"><button type="button" class="main" data-open="rosary">${mid ? "Continue the Rosary" : prayed ? "Pray again" : "Begin the Rosary"}</button>${p ? `<button type="button" data-open="prev">Continue your earlier Rosary (${cap(p.set)}), ${place(p.i, p.set)}</button>` : ""}</div></div>
  ${rows(t.prayers)}
@@ -1192,6 +1220,116 @@
     const im = h.querySelector(".feat img"),
       fit = () => frameIcon(im, ic);
     im.complete && im.naturalWidth ? fit() : (im.onload = fit);
+  }
+  /* the calendar page: a month, the chosen day, the month's feasts and the next great ones */
+  const YEAR = window.CHURCH_YEAR;
+  const todayNum = () => {
+    const d = new Date();
+    return YEAR.num(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  };
+  const CALICON =
+    '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3v5M16 3v5M12 12.5v5M9.8 14.4h4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  const said = (n, o) => new Date(n * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", ...o });
+  const LONG = { weekday: "long", month: "long", day: "numeric", year: "numeric" },
+    SHORT = { weekday: "short", month: "short", day: "numeric" };
+  /* from last year to five years ahead */
+  const calRange = () => {
+    const y = new Date().getFullYear();
+    return [YEAR.num(y - 1, 1, 1), YEAR.num(y + 5, 12, 31)];
+  };
+  function renderCalendar() {
+    const rite = S.rite,
+      now = todayNum(),
+      [lo, hi] = calRange(),
+      of = (n) => YEAR.of(rite, YEAR.parts(n).y);
+    day = Math.max(lo, Math.min(hi, day || now));
+    const { y, m } = YEAR.parts(day),
+      c = of(day),
+      first = YEAR.num(y, m, 1),
+      last = (m === 12 ? YEAR.num(y + 1, 1, 1) : YEAR.num(y, m + 1, 1)) - 1,
+      month = said(day, { month: "long" });
+    const tag = (n) => (n === now ? "Today" : n === now + 1 ? "Tomorrow" : "");
+    const cell = (n) => {
+      const ev = c.on.get(n) || [],
+        fast = c.fast(n)?.must,
+        kind = ev[0]?.rank >= 2 ? "great" : ev[0]?.rank === 1 ? "feast" : "";
+      return `<td><button type="button" data-day="${n}" class="${kind}${YEAR.parts(n).w ? "" : " sun"}${fast ? " fast" : ""}" tabindex="${n === day ? 0 : -1}" aria-pressed="${n === day}"${n === now ? ' aria-current="date"' : ""} aria-label="${[said(n, LONG), ...ev.map((e) => e.t), fast ? c.fast(n).t : ""].filter(Boolean).join(". ")}">${YEAR.parts(n).d}</button></td>`;
+    };
+    let weeks = "";
+    for (let s = first - YEAR.parts(first).w; s <= last; s += 7)
+      weeks += `<tr>${[0, 1, 2, 3, 4, 5, 6].map((i) => (s + i < first || s + i > last ? "<td></td>" : cell(s + i))).join("")}</tr>`;
+    const line = (n, e, more) =>
+      `<li><button type="button" data-day="${n}" data-show><span class="when">${said(n, SHORT)}</span><span><b${e.rank >= 2 ? ' class="great"' : ""}>${e.t}</b>${more ? `<small>${more}</small>` : ""}</span></button></li>`;
+    let feasts = "",
+      soon = "",
+      found = 0;
+    for (let n = first; n <= last; n++) for (const e of c.on.get(n) || []) if (e.rank) feasts += line(n, e);
+    for (let n = now; found < 4; n++) {
+      const e = of(n).on.get(n)?.[0];
+      if (!(e?.rank >= 2)) continue;
+      found++;
+      soon += line(n, e, tag(n) || `In ${n - now} days`);
+    }
+    const ev = c.on.get(day) || [],
+      fast = c.fast(day),
+      pic = ev.find((e) => e.pic)?.pic,
+      k = c.pray(day),
+      color = c.color?.(day),
+      nav = (d, to, label) =>
+        `<button type="button" data-go="${d}" aria-label="${label}"${to < lo || to > hi ? " disabled" : ""}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="${d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+    $("home").querySelector(".calendar").innerHTML = `<section class="month">
+  <div class="turn">${nav(-1, first - 1, "Month before")}<h3 id="calmonth">${month} ${y}</h3>${nav(1, last + 1, "Month after")}<button type="button" class="totoday" data-go="0"${day === now ? " disabled" : ""}>Today</button></div>
+  <table aria-labelledby="calmonth"><thead><tr>${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"].map((d) => `<th scope="col" abbr="${d}">${d.slice(0, 3)}</th>`).join("")}</tr></thead><tbody>${weeks}</tbody></table>
+  <ul class="key"><li><i class="great"></i>Great feast or holy day</li><li><i class="feast"></i>Other feast or named day</li><li><i class="fast"></i>Fasting or no meat</li></ul>
+ </section>
+ <div class="side"><section class="day" aria-labelledby="calday">
+  ${pic ? `<figure><div class="frame"><span><img src="${IMG[pic]}" alt=""></span></div><figcaption>${caption(pic)}</figcaption></figure>` : ""}
+  <h3 id="calday" tabindex="-1">${(tag(day) ? tag(day) + ", " + said(day, { month: "long", day: "numeric" }) : said(day, { weekday: "long", month: "long", day: "numeric" })).replace(/ (\d+)$/, "&nbsp;$1")}</h3>
+  <p class="season">${c.season(day)}</p>
+  ${ev.map((e) => `<p class="fest${e.rank >= 2 ? " great" : ""}">${e.t}</p>`).join("")}
+  ${ev.some((e) => e.holy) ? "<p>Holy day of obligation</p>" : ""}
+  ${fast ? `<p class="${fast.must ? "must" : ""}">${fast.t}</p>` : ""}
+  ${color ? `<p class="vest"><i class="v-${color.split(" ")[0]}"></i>Vestments: ${color}</p>` : ""}
+  ${c.detail(day) ? `<p>${c.detail(day)}</p>` : ""}
+  <button type="button" class="fit" data-open="${k}">Pray: ${OTHER[k].title}</button>
+ </section>
+ <section class="feasts"><h3>Coming up</h3><ul>${soon}</ul></section></div>
+ <div class="jump"><label for="calyear">Go to ${rite ? "Easter" : "Pascha"} in</label><select id="calyear">${Array.from(
+   { length: 7 },
+   (_, i) => YEAR.parts(now).y - 1 + i,
+ )
+   .map((v) => `<option${v === y ? " selected" : ""}>${v}</option>`)
+   .join("")}</select></div>
+ <section class="feasts all"><h3>${month} feasts</h3><ul>${feasts}</ul></section>
+ <section class="notes"><h3>About these dates</h3><p>${TRADITIONS[rite].dates}</p><p>${TRADITIONS[rite].fasts}</p></section>`;
+    const im = $("home").querySelector(".day img"),
+      fit = () => frameIcon(im, pic);
+    if (im) im.complete && im.naturalWidth ? fit() : (im.onload = fit);
+  }
+  /* choose a day, and keep the keyboard where it was */
+  function toDay(n, focus) {
+    const [lo, hi] = calRange();
+    day = Math.max(lo, Math.min(hi, n));
+    renderCalendar();
+    const e = $("home").querySelector(focus || `table [data-day="${day}"]`);
+    (e?.disabled ? $("home").querySelector(`table [data-day="${day}"]`) : e)?.focus({ preventScroll: true });
+    save();
+  }
+  const showDay = () => $("calday").parentElement.scrollIntoView({ block: "nearest" });
+  function turnMonth(d) {
+    const { y, m } = YEAR.parts(day),
+      now = YEAR.parts(todayNum()),
+      to = YEAR.parts(YEAR.num(y, m + d, 1));
+    toDay(!d || (to.y === now.y && to.m === now.m) ? todayNum() : YEAR.num(to.y, to.m, 1), d ? `[data-go="${d}"]` : "");
+    $("say").textContent = $("calmonth").textContent; /* told to screen readers; the page itself is drawn anew */
+  }
+  function openCalendar(on) {
+    cal = on;
+    day = 0;
+    render();
+    $("home").scrollTop = 0;
+    scrollTo(0, 0);
+    (on ? $("hometitle") : $("home").querySelector("[data-cal]")).focus({ preventScroll: true });
   }
   const LENGTH = [
     "With the voice, the whole Rosary takes about 30 to 40 minutes.",
@@ -1208,7 +1346,7 @@
     $("home").hidden = !home;
     $("pray").hidden = document.querySelector("footer").hidden = $("bar").hidden = home;
     $("gohome").hidden = home && front;
-    $("gohome").textContent = home ? "Home" : "All prayers";
+    $("gohome").textContent = homeLabel();
     if (home) {
       $("say").textContent = "";
       $("mys").value = S.set;
@@ -1743,6 +1881,8 @@
   }
   function goHome() {
     const k = aside;
+    cal = toCal && !!k;
+    toCal = false;
     if (V.on) setVoice(false);
     leave();
     offer();
@@ -1751,6 +1891,10 @@
     render();
     $("home").scrollTop = 0;
     scrollTo(0, 0);
+    if (cal) {
+      $("home").querySelector(".day .fit").focus();
+      return;
+    }
     ((k && from === "home" && $("home").querySelector(`[data-open="${k}"]`)) || $("hometitle")).focus();
   }
   function goFront() {
@@ -1761,15 +1905,18 @@
     $("home").querySelector(`[data-trad="${S.rite}"]`).focus();
   }
   function openRosary() {
-    home = false;
+    home = cal = false;
     if (S.done) begin();
     else render();
   }
   function openOther(k) {
     if (V.on) setVoice(false);
     offer();
-    if (!aside) from = home ? "home" : "";
-    home = false;
+    if (!aside) {
+      from = home ? "home" : "";
+      toCal = cal;
+    }
+    home = cal = false;
     if (k !== aside) {
       rounds = 0;
       full = heard = false;
@@ -1795,7 +1942,7 @@
   }
   function put(p) {
     if (aside) leave();
-    home = false;
+    home = cal = false;
     S.done = false;
     S.i = p.i;
     if (S.set !== p.set) {
@@ -1805,7 +1952,7 @@
     render();
   }
   function jumpTo(i) {
-    const was = ret || { i: S.i, set: S.set, done: S.done, aside, from, rounds, full };
+    const was = ret || { i: S.i, set: S.set, done: S.done, aside, from, toCal, rounds, full };
     put({ i, set: S.set });
     if (!was.aside && (was.i === i || was.done)) {
       offer();
@@ -1825,7 +1972,7 @@
         S.set = was.set;
         build();
         openOther(was.aside);
-        ({ from, rounds, full } = was);
+        ({ from, toCal, rounds, full } = was);
         render();
       },
     );
@@ -1868,7 +2015,7 @@
     $("vmsg").textContent = "";
   });
   $("setopen").addEventListener("click", () => SET.showModal());
-  $("gohome").addEventListener("click", () => (home ? goFront() : goHome()));
+  $("gohome").addEventListener("click", () => (cal ? openCalendar(false) : home ? goFront() : goHome()));
   $("home").addEventListener("click", (e) => {
     const tb = e.target.closest("[data-trad]");
     if (tb) {
@@ -1880,10 +2027,45 @@
       $("hometitle").focus({ preventScroll: true });
       return;
     }
+    if (e.target.closest("[data-cal]")) {
+      openCalendar(true);
+      return;
+    }
+    const turn = e.target.closest("[data-go]"),
+      d = e.target.closest("[data-day]");
+    if (turn) {
+      turnMonth(+turn.dataset.go);
+      return;
+    }
+    if (d) {
+      const far = d.hasAttribute("data-show");
+      toDay(+d.dataset.day, far ? "#calday" : "");
+      /* one column: the day's details are below the month, so bring them up after a tap */
+      if (far || (e.detail && matchMedia("(max-width: 759px)").matches)) showDay();
+      return;
+    }
     const k = e.target.closest("[data-open]")?.dataset.open;
     if (!k) return;
     k === "rosary" ? openRosary() : k === "prev" ? resume() : openOther(k);
     $("card").focus({ preventScroll: true });
+  });
+  $("home").addEventListener("change", (e) => {
+    if (e.target.id !== "calyear") return;
+    toDay(YEAR.easter(+e.target.value), "#calyear");
+    $("say").textContent = $("calday").textContent + ", " + $("calyear").value;
+    showDay();
+  });
+  /* the month is one tab stop: arrow keys move by day and week, Page Up and Page Down by month */
+  $("home").addEventListener("keydown", (e) => {
+    const at = e.target.closest("table [data-day]");
+    if (!at || e.ctrlKey || e.metaKey || e.altKey) return;
+    const n = +at.dataset.day,
+      { y, m, d, w } = YEAR.parts(n),
+      by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -w, End: 6 - w }[e.key],
+      page = { PageUp: -1, PageDown: 1 }[e.key];
+    if (by == null && !page) return;
+    e.preventDefault();
+    toDay(page ? Math.min(YEAR.num(y, m + page, d), YEAR.num(y, m + page + 1, 1) - 1) : n + by);
   });
   const resize = (d) => {
     S.fs = Math.max(15, Math.min(39, S.fs + d));
@@ -2141,6 +2323,9 @@
     if (!live && src && (src.done || !same)) home = true;
     aside = live || same ? open : "";
     front = home && !(same && src.front === false);
+    cal = home && !front && src?.cal === true;
+    toCal = same && !home && !!aside && src.toCal === true;
+    day = same && Number.isInteger(src.calday) ? src.calday : 0;
     const tidy = () => {
       if (!MYS[S.set]) S.set = DAY[new Date().getDay()];
       build();

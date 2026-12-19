@@ -17,6 +17,7 @@ The name comes from St. John Paul II: "the Church must breathe with her two lung
 | **Rosary** | The Eastern Rosary | The Western Rosary |
 | **Single prayers** | Rejoice, O Virgin Theotokos; Our Father; Jesus Prayer; Sinner's Prayer; Prayer Before Communion; Nicene Creed | Hail Mary; Our Father; Glory Be; Act of Contrition; Hail, Holy Queen; Soul of Christ; Apostles' Creed |
 | **Liturgy** | Prayers of the Divine Liturgy (St. John Chrysostom and St. Basil the Great) | Prayers of the Mass |
+| **Calendar** | Feasts, fasts and seasons of the Byzantine Catholic year | Feasts, fasts and seasons of the Roman Catholic year in the United States |
 | **Art** | Historic icons | Historic Western paintings |
 
 - Remembers your place, and opens each day with that day's mysteries
@@ -30,6 +31,7 @@ A static site, served by GitHub Pages as it is, with no build step.
 index.html        page structure, settings and credits
 css/style.css     all styles
 js/app.js         prayers, rosary drawing, voice and navigation
+js/calendar.js    feast and fast dates, worked out for any year
 js/count.js       GoatCounter page-view counter
 assets/art/       icons (east) and paintings (west)
 assets/audio/     voice clips and word timing (woman, man)
