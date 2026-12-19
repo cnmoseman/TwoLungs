@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Two Lungs: Catholic Prayers, East and West</title>
+    <meta
+      name="description"
+      content="A Catholic prayer app: the Byzantine and Western Rosaries bead by bead, prayers of the Mass and the Divine Liturgy, historic icons and paintings, and a voice that prays along."
+    />
+    <meta name="theme-color" content="#1c070b" />
+    <meta property="og:title" content="Two Lungs: Catholic Prayers, East and West" />
+    <meta
+      property="og:description"
+      content="The Byzantine and Western Rosaries bead by bead, prayers of the Mass and the Divine Liturgy, and a voice that prays along."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cnmoseman.github.io/TwoLungs/" />
+    <meta property="og:image" content="https://cnmoseman.github.io/TwoLungs/assets/brand/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Two Lungs: Catholic Prayers, East and West, beside a pair of lungs filled with sacred art"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="assets/brand/favicon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="in">
+        <img class="mark" src="assets/brand/cross.png" alt="" />
+        <div>
+          <h1>Two Lungs</h1>
+          <p>Catholic Prayers, East and West</p>
+        </div>
+        <button id="gohome" type="button" hidden>All prayers</button>
+        <button id="setopen" type="button" aria-haspopup="dialog">Settings</button>
+      </div>
+      <div class="bar" id="bar" role="progressbar" aria-label="Progress through the Rosary" aria-valuemin="1">
+        <i id="prog"></i>
+      </div>
+    </header>
+
+    <div id="home" role="main" tabindex="-1" aria-labelledby="hometitle" hidden></div>
+    <main id="pray">
+      <div class="rope">
+        <svg id="svg" viewBox="0 0 300 436" role="group"></svg>
+        <p class="medcap"></p>
+      </div>
+      <div class="head">
+        <h2 id="title"></h2>
+        <p class="where" id="where"></p>
+        <svg class="divide" viewBox="0 0 180 14" aria-hidden="true">
+          <line x1="0" y1="7" x2="76" y2="7" stroke="var(--gold)" />
+          <line x1="104" y1="7" x2="180" y2="7" stroke="var(--gold)" />
+          <g fill="var(--cin)">
+            <rect x="88.5" y="0" width="3" height="14" />
+            <rect x="83" y="4" width="14" height="3" />
+          </g>
+          <circle cx="78" cy="7" r="2" fill="var(--gold)" />
+          <circle cx="102" cy="7" r="2" fill="var(--gold)" />
+        </svg>
+        <div class="place">
+          <span class="count" id="count"></span>
+          <button id="goopen" type="button" aria-haspopup="dialog"><span id="step"></span></button>
+        </div>
+      </div>
+      <article class="card" id="card" tabindex="0" aria-label="Prayer">
+        <div class="offer" id="offer" role="status" hidden>
+          <span id="offertext"></span><button id="offerbtn" type="button"></button>
+        </div>
+        <div class="begin" id="begin" hidden>
+          <label for="mys2">Praying the</label
+          ><select id="mys2">
+            <option value="joyful">Joyful</option>
+            <option value="sorrowful">Sorrowful</option>
+            <option value="glorious">Glorious</option>
+            <option value="luminous">Luminous</option></select
+          ><span>mysteries</span>
+          <p id="how"></p>
+        </div>
+        <div class="begin" id="kept" hidden>
+          <span id="keptat"></span><button id="keptgo" type="button">Return to the Rosary</button>
+        </div>
+        <p class="kept" id="novoice" hidden>The voice has not been recorded for this prayer yet.</p>
+        <div class="begin" id="reprow" hidden>
+          <label for="rep">Repeat</label
+          ><select id="rep">
+            <option value="1">Once</option>
+            <option value="3">3 times</option>
+            <option value="10">10 times</option>
+            <option value="33">33 times</option>
+            <option value="50">50 times</option>
+            <option value="100">100 times</option>
+            <option value="0">Until I stop</option>
+          </select>
+        </div>
+        <figure id="fig" hidden>
+          <div class="frame">
+            <span><img id="figimg" alt="" /></span>
+          </div>
+          <figcaption id="figcap"></figcaption>
+        </figure>
+        <div class="text" id="text"></div>
+        <p class="medcap"></p>
+        <div class="more" id="more" hidden>
+          <p>
+            <span id="long"></span> You can make the text larger in Settings.
+            <span class="keys">The left and right arrow keys move between prayers.</span>
+          </p>
+        </div>
+      </article>
+    </main>
+    <p class="sr" id="say" role="status"></p>
+
+    <footer>
+      <div class="in">
+        <button id="back" type="button">Back</button>
+        <button id="voice" type="button" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+            <path
+              id="waves"
+              d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            /></svg
+          ><span id="vlab">Pray aloud</span>
+        </button>
+        <button id="next" type="button">Next</button>
+      </div>
+    </footer>
+
+    <dialog class="sheet" id="set" aria-labelledby="settitle">
+      <h2 id="settitle" tabindex="-1" autofocus>Settings</h2>
+      <div class="in">
+        <fieldset>
+          <legend>Text size</legend>
+          <div class="row">
+            <button id="smaller" type="button" aria-label="Smaller text">A−</button
+            ><button id="bigger" type="button" aria-label="Larger text">A+</button>
+          </div>
+          <p id="sample">Holy God, Holy and Mighty</p>
+        </fieldset>
+        <fieldset>
+          <legend>Prayers</legend>
+          <div class="row">
+            <label for="mys">Mysteries</label>
+            <select id="mys">
+              <option value="joyful">Joyful</option>
+              <option value="sorrowful">Sorrowful</option>
+              <option value="glorious">Glorious</option>
+              <option value="luminous">Luminous</option>
+            </select>
+          </div>
+          <div class="row">
+            <label class="tick" for="fat"><input type="checkbox" id="fat" /> Add “O my Jesus” after each decade</label>
+          </div>
+        </fieldset>
+        <fieldset id="vset">
+          <legend>Voice</legend>
+          <div class="row">
+            <label for="vsel">Voice</label
+            ><select id="vsel">
+              <option value="">Woman’s voice (warm)</option>
+              <option value="man">Man’s voice (somber)</option>
+            </select>
+          </div>
+          <div class="row"><button id="vtest" type="button">Hear a sample</button></div>
+          <p class="tip" id="vmsg" role="status"></p>
+          <div class="row">
+            <label for="rate">Speed</label
+            ><select id="rate">
+              <option value="0.75">Slow</option>
+              <option value="0.9" selected>Normal</option>
+              <option value="1.05">Faster</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="lead">Pause before starting</label
+            ><select id="lead">
+              <option value="0">None</option>
+              <option value="3">3 seconds</option>
+              <option value="6">6 seconds</option>
+              <option value="10">10 seconds</option>
+            </select>
+          </div>
+          <p class="tip">
+            Gives wireless headphones and monitor speakers time to wake up, so the first words are not lost.
+          </p>
+          <div class="row">
+            <label class="tick" for="auto"
+              ><input type="checkbox" id="auto" checked /> Move to the next bead by itself</label
+            >
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>This Rosary</legend>
+          <div class="row"><button id="restart" type="button">Start over</button></div>
+        </fieldset>
+        <details>
+          <summary>About the name</summary>
+          <img
+            class="lungs"
+            data-lungs
+            alt="Two lungs filled with sacred art: a Western Madonna, St. Peter’s and angels on the left, a Byzantine Theotokos, a domed church, a bishop and angels on the right"
+          />
+          <p>
+            The Christian East and West are like two lungs of one body. St. John Paul II often used this image: “the
+            Church must breathe with her two lungs!” (<i>Ut Unum Sint</i>, 54).
+          </p>
+        </details>
+        <details id="vhint">
+          <summary>About the voices</summary>
+          <p>
+            The woman’s and man’s voices were made with speech synthesis and stored with the app. They light up each
+            word as it is prayed.
+          </p>
+        </details>
+        <details>
+          <summary>About the prayers</summary>
+          <p>
+            Prayers from the Ukrainian Catholic Eparchy of Edmonton’s rosary sheet (eeparchy.com), for personal use. The
+            sheet names no mysteries, so the usual sets are offered, chosen by day of the week; the Our Father is given
+            in full, and the Hail Mary uses the title Theotokos (Mother of God). The Western prayers are in the
+            traditional English wording. The prayers of the Divine Liturgy follow the Ukrainian Catholic booklet of the
+            Liturgy of St. Basil the Great (ukrcatholic.org). The prayers of the Mass are from the English translation
+            of The Roman Missal, © 2010, International Commission on English in the Liturgy Corporation. The arrow keys
+            move forward and back.
+          </p>
+        </details>
+        <details>
+          <summary>Picture credits</summary>
+          <p>
+            The Two Lungs picture and the cross were made for this app. Eastern icons from Wikimedia Commons, public
+            domain except where noted: Old Testament Trinity, Andrei Rublev (c. 1410); Christ Pantocrator, St
+            Catherine’s Monastery, Sinai (6th c.); Virgin of Vladimir (12th c.); Annunciation, mosaic of St Sophia, Kyiv
+            (11th c.); Visitation, mural, from a monastery at Delphi, 1751, Byzantine and Christian Museum, Athens,
+            photo by George E. Koronaios, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>;
+            Nativity, Annunciation Cathedral, Moscow (15th c.); Meeting of the Lord, Chukhcherma, Russia (early 18th
+            c.); Mid-Pentecost, Christ teaching in the Temple (Russia, 15th c.); Prayer in Gethsemane, Theophanes the
+            Cretan, Dionysiou Monastery (1547); Flagellation, Novgorod (15th c.); Mocking of Christ, church of the Holy
+            Cross of Agiasmati, Platanistasa, Cyprus (1494); Way to Golgotha, Theophanes the Cretan, Stavronikita
+            Monastery (c. 1546, detail); Crucifixion, Novgorod school (c. 1360); Anastasis, Chora Church, Istanbul (c.
+            1315–21), photo by Till Niermann,
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; Ascension (1410–20s, Tretyakov
+            Gallery); Pentecost (18th c., Russia); Dormition, attributed to Theophanes the Greek (c. 1392); Great
+            Panagia (Oranta), Yaroslavl (13th c.); Theophany (16th c.); Wedding at Cana, mosaic, Chora Church, Istanbul
+            (c. 1315–21), photo by G. Dall’Orto,
+            <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; Christ, Deësis mosaic, Hagia
+            Sophia (13th c.); Transfiguration (Novgorod, 15th c.); Mystical Supper, Mirozh Monastery, Pskov (c. 1140).
+            <a href="https://commons.wikimedia.org">commons.wikimedia.org</a>
+          </p>
+          <p>
+            Western paintings, all public domain, from Wikimedia Commons: Giotto, Scrovegni Chapel, Padua (c. 1305):
+            Visitation, Nativity, Presentation, Christ among the Doctors, Baptism, Marriage at Cana, Road to Calvary,
+            Crucifixion, Ascension, Pentecost; Giotto, Ognissanti Madonna (c. 1300–1305); Fra Angelico, San Marco,
+            Florence (c. 1440): Annunciation, Sermon on the Mount, Transfiguration, Communion of the Apostles, Mocking
+            of Christ, Resurrection, Coronation of the Virgin; Fra Angelico, Dormition and Assumption of the Virgin,
+            detail, Isabella Stewart Gardner Museum, Boston (c. 1430); Duccio, Maestà, Siena (1308–1311): Agony in the
+            Garden, detail, and Flagellation; Masaccio, Holy Trinity, detail, Santa Maria Novella, Florence (c. 1427).
+            Also: Giotto, Entry into Jerusalem (c. 1305); Jan van Eyck, Adoration of the Mystic Lamb, detail, Ghent
+            (1432); Paolo Veronese, Christ and the Centurion, Prado, Madrid (c. 1571). Eastern, also public domain:
+            Michael Damaskinos, The Divine Liturgy (16th c.); Christ in Glory, Moscow school (1408); “In you rejoices”,
+            Kirillo-Belozersky Monastery, Russia (c. 1530).
+          </p>
+        </details>
+      </div>
+      <div class="end"><button id="setdone" type="button" class="done">Done</button></div>
+    </dialog>
+    <dialog class="sheet" id="goto" aria-labelledby="gototitle">
+      <h2 id="gototitle">Go to</h2>
+      <div class="in"><ul id="golist"></ul></div>
+      <div class="end"><button id="godone" type="button" class="done">Close</button></div>
+    </dialog>
+
+    <script src="assets/audio/woman/voice.js"></script>
+    <script src="assets/audio/man/voice.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

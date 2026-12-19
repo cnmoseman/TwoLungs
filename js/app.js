@@ -1,0 +1,2212 @@
+{
+  const R = (t) => ({ r: t }),
+    L = (l, t) => ({ l, t }),
+    T = (t) => ({ t });
+  const glory = L("Glory be", " to the Father and to the Son and to the Holy Spirit, now and forever and ever. Amen.");
+  const ourFather = L(
+    "Our Father,",
+    " who art in heaven, hallowed be Thy name. Thy kingdom come, Thy will be done, on earth as it is in heaven. Give us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us, and lead us not into temptation, but deliver us from evil.",
+  );
+  const rejoice = L(
+    "Rejoice, O Virgin Theotokos,",
+    " Mary, full of grace, the Lord is with you. Blessed are you among women, and blessed is the fruit of your womb, for you have borne Christ, the Saviour and Redeemer of our souls.",
+  );
+  const lhm3 = L("Lord, have mercy.", " (3 times)");
+  const sign3 = L("In the name", " of the Father and the Son and the Holy Spirit. (3 times) Amen.");
+  const fatima = L(
+    "O my Jesus,",
+    " forgive us our sins. Save us from the fires of hell. Lead all souls to heaven, especially those who are in most need of Your mercy.",
+  );
+
+  const MYS = {
+    joyful: [
+      "The Annunciation|Luke 1:26–38|annunciation",
+      "The Visitation|Luke 1:39–56|visitation",
+      "The Nativity of Christ|Luke 2:1–20|nativity",
+      "The Presentation in the Temple|Luke 2:22–38|presentation",
+      "The Finding in the Temple|Luke 2:41–52|finding",
+    ],
+    sorrowful: [
+      "The Agony in the Garden|Matthew 26:36–46|agony",
+      "The Scourging at the Pillar|John 19:1|scourging",
+      "The Crowning with Thorns|Matthew 27:27–31|mocking",
+      "The Carrying of the Cross|John 19:16–17|carrying",
+      "The Crucifixion|Luke 23:33–46|crucifixion",
+    ],
+    glorious: [
+      "The Resurrection|Mark 16:1–8|resurrection",
+      "The Ascension|Acts 1:6–11|ascension",
+      "The Descent of the Holy Spirit|Acts 2:1–4|pentecost",
+      "The Dormition of the Mother of God|Her falling asleep and passing into heaven|dormition",
+      "The Glorification of the Mother of God|Revelation 12:1|glorification",
+    ],
+    luminous: [
+      "The Baptism in the Jordan|Matthew 3:13–17|baptism",
+      "The Wedding at Cana|John 2:1–11|cana",
+      "The Proclamation of the Kingdom|Mark 1:14–15|deesis",
+      "The Transfiguration|Matthew 17:1–8|transfiguration",
+      "The Mystical Supper|Luke 22:14–20|supper",
+    ],
+  };
+  /* the Western (Roman) Rosary: traditional English wording. Same names as above where possible, so recordings are shared */
+  const WMYS = {
+    joyful: MYS.joyful,
+    sorrowful: MYS.sorrowful,
+    glorious: [
+      ...MYS.glorious.slice(0, 3),
+      "The Assumption of Mary|Taken up, body and soul, into heaven|assumption",
+      "The Coronation of Mary|Revelation 12:1|coronation",
+    ],
+    luminous: [...MYS.luminous.slice(0, 4), "The Institution of the Eucharist|Luke 22:14–20|supper"],
+  };
+  /* the same mysteries, each with its Western painting */
+  for (const k in WMYS)
+    WMYS[k] = WMYS[k].map((m) => m.replace(/\|(\w+)$/, (_, p) => "|w_" + (p === "deesis" ? "sermon" : p)));
+  const mysteries = () => (S.rite ? WMYS : MYS)[S.set];
+  const signW = L("In the name", " of the Father, and of the Son, and of the Holy Spirit. Amen.");
+  const hailMary = [
+    L(
+      "Hail Mary,",
+      " full of grace, the Lord is with thee. Blessed art thou amongst women, and blessed is the fruit of thy womb, Jesus.",
+    ),
+    T("Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."),
+  ];
+  const gloryW = L(
+    "Glory be",
+    " to the Father, and to the Son, and to the Holy Spirit, as it was in the beginning, is now, and ever shall be, world without end. Amen.",
+  );
+  const APOSTLES = [
+    L("I believe", " in God, the Father Almighty, Creator of heaven and earth;"),
+    T(
+      "and in Jesus Christ, His only Son, our Lord; who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into hell; the third day He arose again from the dead; He ascended into heaven, sitteth at the right hand of God, the Father Almighty; from thence He shall come to judge the living and the dead.",
+    ),
+    T(
+      "I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.",
+    ),
+  ];
+  const QUEEN = [
+    L(
+      "Hail, Holy Queen,",
+      " Mother of mercy, our life, our sweetness, and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears.",
+    ),
+    T(
+      "Turn then, most gracious advocate, thine eyes of mercy toward us, and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.",
+    ),
+    T("Pray for us, O holy Mother of God, that we may be made worthy of the promises of Christ. Amen."),
+  ];
+  const ORD = ["First", "Second", "Third", "Fourth", "Fifth"];
+  const DAY = ["glorious", "joyful", "sorrowful", "glorious", "luminous", "sorrowful", "joyful"];
+
+  let S = { rite: 0, i: 0, done: false, set: DAY[new Date().getDay()], fat: false, fs: 19, auto: true, rate: 0.9 };
+  let steps = [];
+  /* S.rite: 0 = Eastern, 1 = Western. Each Rosary keeps its own place; the one not in use waits in S.other */
+  function swap() {
+    const { i, set, done, prev, last } = S,
+      o = S.other || { i: 0, set: DAY[new Date().getDay()], done: false, prev: null };
+    S.other = { i, set, done, prev, last };
+    Object.assign(S, { last: null }, o);
+    S.rite = S.rite ? 0 : 1;
+    build();
+  }
+  const fat = () =>
+    S.rite ? S.fatw !== false : S.fat; /* "O my Jesus": usual in the Western Rosary, optional in the Eastern */
+
+  /* the Creed: prayed on the first big bead, and on its own */
+  const CREED = [
+    L(
+      "I believe",
+      " in One God, the Father Almighty, creator of heaven and earth, of all things visible and invisible.",
+    ),
+    T(
+      "And in one Lord Jesus Christ, Son of God, the only-begotten, born of the Father before all ages. Light of Light, true God of true God, begotten, not made, one in essence with the Father, through Whom all things were made. For us and for our salvation, he came down from heaven, and was incarnate from the Holy Spirit and the Virgin Mary, and became man. He was crucified for us under Pontius Pilate, and suffered, and was buried. He rose on the third day, according to the Scriptures. He ascended into heaven, and is seated at the right hand of the Father, and He is coming again with glory, to judge the living and the dead, and of His kingdom will have no end.",
+    ),
+    T(
+      "And in the Holy Spirit, the Lord, and Creator of Life, Who proceeds from the Father, Together with the Father and the Son He is worshiped and glorified; He spoke through the prophets.",
+    ),
+    T(
+      "In one, holy, catholic, and apostolic Church. I profess one baptism for the remission of sins. I expect the resurrection of the dead and the life of the world to come. Amen.",
+    ),
+  ];
+
+  /* hymn to the Mother of God: at the medal, and in the Liturgy of St. John Chrysostom */
+  const TRULY = [
+    L(
+      "It is truly",
+      " right to bless you, O God-bearing One, as the ever-blessed and immaculate Mother of our God. More honourable than the cherubim and by far more glorious than the seraphim; ever a virgin, you gave birth to God the Word, O true Mother of God, we magnify you.",
+    ),
+  ];
+
+  function western(add) {
+    const W1 = "Beginning, on the crucifix",
+      WE = "End of the Rosary, at the medal";
+    add("cross", W1, "Sign of the Cross", [R("Make the sign of the cross."), signW], null, "w_trinity");
+    add("cross", W1, "The Apostles’ Creed", APOSTLES, null, "w_trinity");
+    add("p1", "First big bead", "Our Father", [ourFather], null, "w_sermon");
+    ["First small bead, for faith", "Second small bead, for hope", "Third small bead, for charity"].forEach((w, k) =>
+      add("s" + (k + 1), w, "Hail Mary", hailMary, null, "w_sermon"),
+    );
+    add("s3", "After the three small beads", "Glory Be", [gloryW], null, "w_sermon");
+    decades(add, hailMary, "Hail Mary", "Glory Be", gloryW);
+    add("medal", WE, "Hail, Holy Queen", QUEEN, null, "w_madonna");
+    add(
+      "medal",
+      WE,
+      "Let us pray",
+      [
+        L(
+          "O God,",
+          " whose only-begotten Son, by His life, death, and resurrection, has purchased for us the rewards of eternal life,",
+        ),
+        T(
+          "grant, we beseech Thee, that meditating upon these mysteries of the most holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen.",
+        ),
+      ],
+      null,
+      "w_madonna",
+    );
+    add("medal", WE, "Sign of the Cross", [R("Make the sign of the cross."), signW], null, "w_madonna");
+  }
+  function decades(add, hail, hailTitle, endTitle, end) {
+    mysteries().forEach((m, d) => {
+      const [name, ref, ic] = m.split("|"),
+        big = d === 0 ? "p2" : "big" + d;
+      add(
+        big,
+        `${ORD[d]} decade, big bead`,
+        name,
+        [{ ref }, R(`${ORD[d]} mystery. Announce it, and keep it before your eyes through the decade.`), ourFather],
+        null,
+        ic,
+      );
+      for (let k = 0; k < 10; k++) add(`d${d}n${k}`, `${ORD[d]} decade: ${name}`, hailTitle, hail, { k }, ic);
+      add(`d${d}n9`, `${ORD[d]} decade, ending`, endTitle, fat() ? [end, fatima] : [end], null, ic);
+    });
+  }
+  function build() {
+    const st = [];
+    const add = (bead, where, title, paras, extra, ic) => st.push({ bead, where, title, paras, extra, ic });
+    S.rite ? western(add) : eastern(add);
+    say(st);
+  }
+  function eastern(add) {
+    const W1 = "Beginning, on the cross";
+    add(
+      "cross",
+      W1,
+      "Sign of the Cross",
+      [R("Make the sign of the cross three times."), sign3, L("Glory be", " to You, our God, glory be to You!")],
+      null,
+      "trinity",
+    );
+    add(
+      "cross",
+      W1,
+      "Heavenly King",
+      [
+        L(
+          "Heavenly King,",
+          " Advocate, Spirit of Truth, Who are everywhere present and fill all things, Treasury of Blessings, Bestower of Life, come and dwell within us; cleanse us of all that defiles us, and, O Good One, save our souls.",
+        ),
+      ],
+      null,
+      "trinity",
+    );
+    add(
+      "cross",
+      W1,
+      "Holy God",
+      [L("Holy God,", " Holy and Mighty, Holy and Immortal, have mercy on us. (3 times)"), glory],
+      null,
+      "trinity",
+    );
+    add(
+      "cross",
+      W1,
+      "Trinity Most Holy",
+      [
+        L(
+          "Trinity most holy,",
+          " have mercy on us. Cleanse us of our sins, O Lord; pardon our transgressions, O Master; look upon our weaknesses and heal them, O Holy One; for the sake of Your name.",
+        ),
+        lhm3,
+        glory,
+      ],
+      null,
+      "trinity",
+    );
+    add("cross", W1, "Our Father", [ourFather], null, "trinity");
+    add(
+      "cross",
+      W1,
+      "Come, let us bow",
+      [
+        L("Come,", " let us bow in worship before the King our God!"),
+        L("Come,", " let us bow in worship before Christ, the King, our God!"),
+        L("Come,", " let us bow in worship and fall down before the very Lord Jesus Christ, our King and God!"),
+      ],
+      null,
+      "trinity",
+    );
+    add("p1", "First big bead", "The Creed", CREED, null, "pantocrator");
+    add(
+      "s1",
+      "First small bead",
+      "Glory to the Father",
+      [L("Glory be", " to the Father Who created us, now and for ever and ever. Amen."), rejoice],
+      null,
+      "pantocrator",
+    );
+    add(
+      "s2",
+      "Second small bead",
+      "Glory to the Son",
+      [L("Glory be", " to the Son Who redeemed us, now and for ever and ever. Amen."), rejoice],
+      null,
+      "pantocrator",
+    );
+    add(
+      "s3",
+      "Third small bead",
+      "Glory to the Holy Spirit",
+      [
+        L(
+          "Glory be",
+          " to the Holy Spirit Who sanctifies us, and confirms us in the holy catholic and orthodox faith, now and for ever and ever. Amen.",
+        ),
+        rejoice,
+        glory,
+      ],
+      null,
+      "pantocrator",
+    );
+    decades(add, [rejoice], "Rejoice, O Virgin Theotokos", "Glory be", glory);
+    const WE = "End of the Rosary, at the icon";
+    add("medal", WE, "It is truly right", TRULY, null, "vladimir");
+    add(
+      "medal",
+      WE,
+      "We flee to your mercy",
+      [
+        L(
+          "We flee",
+          " to the shelter of your mercy, O Virgin Mother of God. Do not reject our prayers of anguish, but free us from tribulations, O only pure and blessed one.",
+        ),
+        T(
+          "Most glorious, ever-virgin, Mother of God, receive our prayers and bring them to your Son and our God, that through you, He may save our souls.",
+        ),
+      ],
+      null,
+      "vladimir",
+    );
+    add(
+      "medal",
+      WE,
+      "All you heavenly powers",
+      [
+        L("All you heavenly powers,", " holy angels and archangels, pray to God for us sinners."),
+        T(
+          "Holy, glorious, and all-praiseworthy apostles, prophets, martyrs and all you saints, pray to God for us sinners.",
+        ),
+      ],
+      null,
+      "vladimir",
+    );
+    add(
+      "medal",
+      WE,
+      "The Father is our hope",
+      [
+        L(
+          "The Father",
+          " is our hope, the Son our refuge, the Holy Spirit our protection: O Holy Trinity, glory be to you.",
+        ),
+        glory,
+        lhm3,
+      ],
+      null,
+      "vladimir",
+    );
+    add(
+      "medal",
+      WE,
+      "Through the prayers",
+      [
+        L(
+          "Through the prayers",
+          " of the Mother of God and of all the Saints, Lord, Jesus Christ our God, have mercy on us. Amen.",
+        ),
+        sign3,
+      ],
+      null,
+      "vladimir",
+    );
+  }
+  function say(st) {
+    steps = st;
+    /* what the voice says at each step: p = paragraph to light up (-1 = the title), off = words spoken before it */
+    const seen = {};
+    for (const s of steps) {
+      s.say = [];
+      const add = (t, p, off) => {
+        s.say.push({ t, p, off, n: (seen[t] = (seen[t] ?? -1) + 1) });
+      };
+      if (s.paras.some((p) => /mystery/i.test(p.r || "")))
+        add(s.where.split(",")[0].replace("decade", "mystery") + ": " + s.title + ".", -1, 2);
+      s.paras.forEach((p, i) => {
+        if (p.r || p.ref) return;
+        const m = ((p.l || "") + (p.t || "")).trim().split("(3 times)"),
+          a = m[0].trim();
+        if (m.length > 1) {
+          add(a, i, 0);
+          add(a, i, 0);
+          add((a + " " + m[1].trim()).trim(), i, 0);
+        } else add(a, i, 0);
+      });
+    }
+  }
+  const words = (t) =>
+    t
+      .split("(3 times)")
+      .map((x) => x.replace(/\S+/g, '<span class="w">$&</span>'))
+      .join('<span class="nb">(3 times)</span>');
+
+  /* Prayers outside the Rosary, opened from step 1 or "Go to". In the one before Communion the priest's words are always in the man's voice. */
+  const COMMUNION = {
+    title: "Prayer Before Communion",
+    where: "St. John Chrysostom. Prayed just before receiving Communion.",
+    ic: "supper",
+    paras: [
+      R("Priest"),
+      L("O Lord,", ""),
+      R("All"),
+      L(
+        "I believe",
+        " and profess that you are truly Christ, the Son of the living God, who came into the world to save sinners, of whom I am the first.",
+      ),
+      L(
+        "Accept me today",
+        " as a partaker of your mystical supper, O Son of God, for I will not reveal your mystery to your enemies, nor will I give you a kiss as did Judas, but like the thief I profess you:",
+      ),
+      L("Remember me,", " O Lord, when you come in your kingdom."),
+      L("Remember me,", " O Master, when you come in your kingdom."),
+      L("Remember me,", " O Holy One, when you come in your kingdom."),
+      L(
+        "May the partaking",
+        " of your holy mysteries, O Lord, be not for my judgment or condemnation, but for the healing of my soul and body.",
+      ),
+      L(
+        "O Lord,",
+        " I also believe and profess that this, which I am about to receive, is truly your most precious Body and your life-giving Blood, which, I pray, make me worthy to receive for the remission of all my sins and for life everlasting. Amen.",
+      ),
+      L("O God,", " be merciful to me, a sinner."),
+      L("O God,", " cleanse me of my sins and have mercy on me."),
+      L("O Lord,", " forgive me, for I have sinned without number."),
+    ],
+  };
+  const NICENE = {
+    title: "The Nicene Creed",
+    where: "The Creed of the Divine Liturgy, also prayed on the first big bead.",
+    ic: "transfiguration",
+    paras: CREED,
+  };
+  /* rep = how often the voice prays it unless changed on the page (0 = until stopped) */
+  const OTHER = {
+    rejoice: {
+      title: "Rejoice, O Virgin Theotokos",
+      where: "The prayer of the small beads.",
+      ic: "vladimir",
+      rep: 0,
+      paras: [rejoice],
+    },
+    father: { title: "Our Father", where: "The Lord’s Prayer.", ic: "trinity", rep: 0, paras: [ourFather] },
+    jesus: {
+      title: "The Jesus Prayer",
+      where: "Traditionally repeated on a prayer rope.",
+      ic: "pantocrator",
+      rep: 0,
+      paras: [L("Lord Jesus Christ,", " Son of God, have mercy on me, a sinner.")],
+    },
+    sinner: {
+      title: "The Sinner’s Prayer",
+      where: "The prayer of the tax collector, Luke 18:13.",
+      ic: "deesis",
+      rep: 0,
+      paras: [COMMUNION.paras.at(-3)],
+    },
+    sinnerfull: {
+      title: "The Sinner’s Prayer, Full Form",
+      where: "Three lines, often said with a bow at each.",
+      ic: "crucifixion",
+      rep: 0,
+      paras: COMMUNION.paras.slice(-3),
+    },
+    communion: COMMUNION,
+    creed: NICENE,
+    /* Western: the traditional English wording */
+    hailmary: {
+      title: "Hail Mary",
+      where: "The prayer of the small beads.",
+      ic: "w_annunciation",
+      rep: 0,
+      paras: hailMary,
+    },
+    wfather: { title: "Our Father", where: "The Lord’s Prayer.", ic: "w_sermon", rep: 0, paras: [ourFather] },
+    wglory: {
+      title: "Glory Be",
+      where: "Praise to the Holy Trinity, after each decade.",
+      ic: "w_trinity",
+      rep: 0,
+      paras: [gloryW],
+    },
+    contrition: {
+      title: "Act of Contrition",
+      where: "Sorrow for sin, often prayed at confession.",
+      ic: "w_crucifixion",
+      paras: [
+        L(
+          "O my God,",
+          " I am heartily sorry for having offended Thee, and I detest all my sins because of Thy just punishments, but most of all because they offend Thee, my God, who art all good and deserving of all my love.",
+        ),
+        T("I firmly resolve, with the help of Thy grace, to sin no more and to avoid the near occasions of sin. Amen."),
+      ],
+    },
+    queen: {
+      title: "Hail, Holy Queen",
+      where: "The Salve Regina, also prayed at the end of the Rosary.",
+      ic: "w_coronation",
+      paras: QUEEN,
+    },
+    anima: {
+      title: "Soul of Christ",
+      where: "The Anima Christi, a prayer for Holy Communion.",
+      ic: "w_supper",
+      paras: [
+        L(
+          "Soul of Christ,",
+          " sanctify me. Body of Christ, save me. Blood of Christ, inebriate me. Water from the side of Christ, wash me. Passion of Christ, strengthen me.",
+        ),
+        T(
+          "O good Jesus, hear me. Within Thy wounds hide me. Suffer me not to be separated from Thee. From the malignant enemy defend me.",
+        ),
+        T(
+          "In the hour of my death call me, and bid me come unto Thee, that with Thy saints I may praise Thee forever and ever. Amen.",
+        ),
+      ],
+    },
+    apostles: {
+      title: "The Apostles’ Creed",
+      where: "The baptismal creed, also prayed on the crucifix.",
+      ic: "w_ascension",
+      paras: APOSTLES,
+    },
+    /* prayers of the Mass: English of the Roman Missal, third edition (ICEL 2010) */
+    confiteor: {
+      title: "I Confess",
+      where: "The Confiteor, in the Penitential Act.",
+      ic: "w_agony",
+      paras: [
+        L(
+          "I confess",
+          " to almighty God and to you, my brothers and sisters, that I have greatly sinned, in my thoughts and in my words, in what I have done and in what I have failed to do,",
+        ),
+        R("Strike your breast."),
+        T("through my fault, through my fault, through my most grievous fault;"),
+        T(
+          "therefore I ask blessed Mary ever-Virgin, all the Angels and Saints, and you, my brothers and sisters, to pray for me to the Lord our God.",
+        ),
+      ],
+    },
+    gloria: {
+      title: "Glory to God",
+      where: "The Gloria, on Sundays outside Advent and Lent, and on feasts.",
+      ic: "w_nativity",
+      paras: [
+        L(
+          "Glory to God",
+          " in the highest, and on earth peace to people of good will. We praise you, we bless you, we adore you, we glorify you, we give you thanks for your great glory, Lord God, heavenly King, O God, almighty Father.",
+        ),
+        T(
+          "Lord Jesus Christ, Only Begotten Son, Lord God, Lamb of God, Son of the Father, you take away the sins of the world, have mercy on us; you take away the sins of the world, receive our prayer; you are seated at the right hand of the Father, have mercy on us.",
+        ),
+        T(
+          "For you alone are the Holy One, you alone are the Lord, you alone are the Most High, Jesus Christ, with the Holy Spirit, in the glory of God the Father. Amen.",
+        ),
+      ],
+    },
+    wcreed: {
+      title: "The Nicene Creed",
+      where: "The Creed of the Mass, on Sundays and solemnities.",
+      ic: "w_transfiguration",
+      paras: [
+        L(
+          "I believe",
+          " in one God, the Father almighty, maker of heaven and earth, of all things visible and invisible.",
+        ),
+        T(
+          "I believe in one Lord Jesus Christ, the Only Begotten Son of God, born of the Father before all ages. God from God, Light from Light, true God from true God, begotten, not made, consubstantial with the Father; through him all things were made. For us men and for our salvation he came down from heaven,",
+        ),
+        R("Bow, up to the words “became man.”"),
+        T("and by the Holy Spirit was incarnate of the Virgin Mary, and became man."),
+        T(
+          "For our sake he was crucified under Pontius Pilate, he suffered death and was buried, and rose again on the third day in accordance with the Scriptures. He ascended into heaven and is seated at the right hand of the Father. He will come again in glory to judge the living and the dead and his kingdom will have no end.",
+        ),
+        T(
+          "I believe in the Holy Spirit, the Lord, the giver of life, who proceeds from the Father and the Son, who with the Father and the Son is adored and glorified, who has spoken through the prophets.",
+        ),
+        T(
+          "I believe in one, holy, catholic and apostolic Church. I confess one Baptism for the forgiveness of sins and I look forward to the resurrection of the dead and the life of the world to come. Amen.",
+        ),
+      ],
+    },
+    sanctus: {
+      title: "Holy, Holy, Holy",
+      where: "The Sanctus, at the start of the Eucharistic Prayer.",
+      ic: "w_entry",
+      paras: [
+        L("Holy, Holy, Holy", " Lord God of hosts. Heaven and earth are full of your glory. Hosanna in the highest."),
+        T("Blessed is he who comes in the name of the Lord. Hosanna in the highest."),
+      ],
+    },
+    agnus: {
+      title: "Lamb of God",
+      where: "The Agnus Dei, before Communion.",
+      ic: "w_lamb",
+      paras: [
+        L("Lamb of God,", " you take away the sins of the world, have mercy on us."),
+        L("Lamb of God,", " you take away the sins of the world, have mercy on us."),
+        L("Lamb of God,", " you take away the sins of the world, grant us peace."),
+      ],
+    },
+    worthy: {
+      title: "Lord, I Am Not Worthy",
+      where: "Just before receiving Communion, from Matthew 8:8.",
+      ic: "w_centurion",
+      paras: [
+        L(
+          "Lord, I am not worthy",
+          " that you should enter under my roof, but only say the word and my soul shall be healed.",
+        ),
+      ],
+    },
+    /* prayers of the Divine Liturgy: the Ukrainian Catholic booklet of the Liturgy of St. Basil (ukrcatholic.org) */
+    onlybegotten: {
+      title: "Only-begotten Son",
+      where: "Hymn near the beginning of both Liturgies.",
+      ic: "resurrection",
+      paras: [
+        L(
+          "Only-begotten Son",
+          " and Word of God, You are immortal, and You willed for our salvation to be made flesh of the holy Mother of God and ever-virgin Mary, and without change You became man.",
+        ),
+        T(
+          "You were crucified, O Christ our God, and trampled death by death. You are one of the Holy Trinity, glorified with the Father and the Holy Spirit, save us.",
+        ),
+      ],
+    },
+    trisagion: {
+      title: "Holy God",
+      where: "The Thrice-holy Hymn, before the readings in both Liturgies.",
+      ic: "baptism",
+      paras: [
+        L("Holy God,", " Holy and Mighty, Holy and Immortal, have mercy on us. (3 times)"),
+        glory,
+        T("Holy and Immortal, have mercy on us."),
+        L("Holy God,", " Holy and Mighty, Holy and Immortal, have mercy on us."),
+      ],
+    },
+    cherubic: {
+      title: "The Cherubic Hymn",
+      where: "As the gifts are carried to the altar, in both Liturgies.",
+      ic: "heavenly",
+      paras: [
+        L(
+          "Let us",
+          " who mystically represent the cherubim, and sing the Thrice-holy Hymn to the life-giving Trinity, now lay aside all cares of life.",
+        ),
+        T("That we may receive the King of all, escorted invisibly by ranks of angels. Alleluia, alleluia, alleluia."),
+      ],
+    },
+    sabaoth: {
+      title: "Holy, Holy, Holy",
+      where: "In the Eucharistic Prayer of both Liturgies.",
+      ic: "glory",
+      paras: [
+        L("Holy, holy, holy", " Lord of Sabaoth! Heaven and earth are full of Your glory! Hosanna in the highest!"),
+        T("Blessed is He Who comes in the name of the Lord. Hosanna in the highest!"),
+      ],
+    },
+    truly: {
+      title: "It Is Truly Right",
+      where: "St. John Chrysostom’s Liturgy: hymn to the Mother of God.",
+      ic: "glorification",
+      paras: TRULY,
+    },
+    rejoices: {
+      title: "In You, O Full of Grace",
+      where: "St. Basil’s Liturgy: hymn to the Mother of God.",
+      ic: "rejoices",
+      paras: [
+        L("In you, O Full of Grace,", " all creation rejoices: the angelic ranks and all the human race."),
+        T(
+          "Sanctified temple and spiritual paradise, virgins’ pride and boast, from whom God is made flesh and became a little Child; and He who is our God before the ages, He made your womb a throne, and He made it wider than all the heavens.",
+        ),
+        T("In you, O Full of Grace, all creation rejoices. Glory be to you."),
+      ],
+    },
+    truelight: {
+      title: "We Have Seen the True Light",
+      where: "After Communion, in both Liturgies.",
+      ic: "pentecost",
+      paras: [
+        L(
+          "We have seen",
+          " the true light. We have received the heavenly Spirit. We have found the true faith. We worship the undivided Trinity for having saved us.",
+        ),
+      ],
+    },
+    mouths: {
+      title: "May Our Mouths Be Filled",
+      where: "Thanksgiving after Communion, in both Liturgies.",
+      ic: "presentation",
+      paras: [
+        L(
+          "May our mouths be filled",
+          " with Your praise, O Lord, that we may sing of Your glory. For You made us worthy to partake of Your holy, divine, immortal and life-giving Mysteries.",
+        ),
+        T(
+          "Preserve us in Your holiness that we may meditate all the day upon Your justice. Alleluia, alleluia, alleluia.",
+        ),
+      ],
+    },
+  };
+  for (const o of Object.values(OTHER)) {
+    const seen = {},
+      v = (i) => (o.paras[i - 1]?.r === "Priest" ? "man" : "");
+    o.say = o.paras.flatMap((p, i) => {
+      if (p.r) return [];
+      const m = ((p.l || "") + p.t).split("(3 times)"),
+        t = m[0].trim();
+      return (m.length > 1 ? [t, t, (t + " " + m[1].trim()).trim()] : [t]).map((t) => ({
+        t,
+        p: i,
+        off: 0,
+        n: (seen[t] = (seen[t] ?? -1) + 1),
+        v: v(i),
+      }));
+    });
+  }
+  let front = true; /* while home is showing: the main page with the lungs, or else the page of one tradition */
+  let home = false,
+    from = ""; /* home = the list of all prayers is showing; from = "home" when the separate prayer was opened there */
+  let aside = ""; /* the key of the one that is open; the place in the Rosary is kept */
+  const here = () => OTHER[aside] || steps[S.i];
+  /* repeating a separate prayer: rounds prayed so far, and whether the chosen number has been reached */
+  let rounds = 0,
+    full = false,
+    heard = false; /* heard: the voice has prayed some of them */
+  const times = () => S.rep?.[aside] ?? OTHER[aside].rep ?? 1;
+  const counted = () =>
+    !rounds
+      ? ""
+      : times() > 1 && !full
+        ? `${rounds} of ${times()}`
+        : rounds === 1
+          ? "Prayed once"
+          : `Prayed ${rounds} times`;
+  /* the badge, the beads and the buttons of a separate prayer: the beads are its prayer rope, fifty to a round */
+  function showRounds() {
+    const one = times() === 1;
+    $("count").hidden = !rounds;
+    $("count").textContent = counted();
+    $("next").textContent = one
+      ? from === "home"
+        ? "All prayers"
+        : "Return to the Rosary"
+      : full
+        ? "Start again"
+        : "Count one";
+    $("next").classList.toggle("quiet", one);
+    $("voice").classList.toggle("main", one);
+    $("kept").hidden = from === "home" || one;
+    $("keptat").textContent = S.i > 0 && !S.done ? `Your place in the Rosary is kept: ${place(S.i, S.set)}.` : "";
+    paint();
+    save();
+  }
+  /* one prayer more or less, by hand; with the voice on, it goes on to the next one */
+  function count(n) {
+    if (times() === 1) return;
+    if (full && n > 0) {
+      rounds = 0;
+      full = false;
+    } else {
+      rounds = Math.max(0, rounds + n);
+      full = times() > 0 && rounds >= times();
+      held = null;
+      if (V.on && full) setVoice(false);
+      else if (V.on && n > 0 && cur) pray(here());
+    }
+    if (!V.on) $("vlab").textContent = idleLabel();
+    showRounds();
+    $("say").textContent = rounds ? counted() + "." : "The count starts again.";
+  }
+
+  /* rope geometry */
+  const CX = 150,
+    CY = 140,
+    RAD = 122,
+    N = 55;
+  const beads = [
+    { id: "cross", x: CX, y: 408, cross: 1 },
+    { id: "p1", x: CX, y: 368, r: 8 },
+    { id: "s1", x: CX, y: 347, r: 5.5 },
+    { id: "s2", x: CX, y: 329, r: 5.5 },
+    { id: "s3", x: CX, y: 311, r: 5.5 },
+    { id: "p2", x: CX, y: 289, r: 8 },
+    { id: "medal", x: CX, y: CY + RAD, medal: 1 },
+  ];
+  const ang = (s) => ((90 + (s * 360) / N) * Math.PI) / 180;
+  const loop = [];
+  for (let d = 0; d < 5; d++) {
+    if (d > 0) {
+      const s = d * 11;
+      beads.push({ id: "big" + d, x: CX + RAD * Math.cos(ang(s)), y: CY + RAD * Math.sin(ang(s)), r: 7.5 });
+      loop.push("big" + d);
+    }
+    for (let k = 0; k < 10; k++) {
+      const s = 1 + d * 11 + k;
+      beads.push({ id: `d${d}n${k}`, x: CX + RAD * Math.cos(ang(s)), y: CY + RAD * Math.sin(ang(s)), r: 5 });
+      loop.push(`d${d}n${k}`);
+    }
+  }
+  const seq = ["cross", "p1", "s1", "s2", "s3", "p2", ...loop, "medal"];
+
+  /* w_… = the Western side's own paintings (assets/art/west/) */
+  const IMG = {
+    w_lamb: "assets/art/west/lamb.jpg",
+    w_centurion: "assets/art/west/centurion.jpg",
+    w_entry: "assets/art/west/entry.jpg",
+    heavenly: "assets/art/east/heavenly.jpg",
+    glory: "assets/art/east/glory.jpg",
+    rejoices: "assets/art/east/rejoices.jpg",
+    w_annunciation: "assets/art/west/annunciation.jpg",
+    w_visitation: "assets/art/west/visitation.jpg",
+    w_nativity: "assets/art/west/nativity.jpg",
+    w_presentation: "assets/art/west/presentation.jpg",
+    w_finding: "assets/art/west/finding.jpg",
+    w_agony: "assets/art/west/agony.jpg",
+    w_scourging: "assets/art/west/scourging.jpg",
+    w_mocking: "assets/art/west/mocking.jpg",
+    w_carrying: "assets/art/west/carrying.jpg",
+    w_crucifixion: "assets/art/west/crucifixion.jpg",
+    w_resurrection: "assets/art/west/resurrection.jpg",
+    w_ascension: "assets/art/west/ascension.jpg",
+    w_pentecost: "assets/art/west/pentecost.jpg",
+    w_assumption: "assets/art/west/assumption.jpg",
+    w_coronation: "assets/art/west/coronation.jpg",
+    w_baptism: "assets/art/west/baptism.jpg",
+    w_cana: "assets/art/west/cana.jpg",
+    w_sermon: "assets/art/west/sermon.jpg",
+    w_transfiguration: "assets/art/west/transfiguration.jpg",
+    w_supper: "assets/art/west/supper.jpg",
+    w_trinity: "assets/art/west/trinity.jpg",
+    w_madonna: "assets/art/west/madonna.jpg",
+    vladimir: "assets/art/east/vladimir.jpg",
+    annunciation: "assets/art/east/annunciation.jpg",
+    visitation: "assets/art/east/visitation.jpg",
+    nativity: "assets/art/east/nativity.jpg",
+    presentation: "assets/art/east/presentation.jpg",
+    finding: "assets/art/east/finding.jpg",
+    agony: "assets/art/east/agony.jpg",
+    scourging: "assets/art/east/scourging.jpg",
+    crucifixion: "assets/art/east/crucifixion.jpg",
+    resurrection: "assets/art/east/resurrection.jpg",
+    ascension: "assets/art/east/ascension.jpg",
+    pentecost: "assets/art/east/pentecost.jpg",
+    dormition: "assets/art/east/dormition.jpg",
+    glorification: "assets/art/east/glorification.jpg",
+    baptism: "assets/art/east/baptism.jpg",
+    transfiguration: "assets/art/east/transfiguration.jpg",
+    supper: "assets/art/east/supper.jpg",
+    mocking: "assets/art/east/mocking.jpg",
+    cana: "assets/art/east/cana.jpg",
+    carrying: "assets/art/east/carrying.jpg",
+    pantocrator: "assets/art/east/pantocrator.jpg",
+    trinity: "assets/art/east/trinity.jpg",
+    deesis: "assets/art/east/deesis.jpg",
+  };
+  /* round medallion: [centre x, centre y, radius] of the part shown, as fractions of the picture's width */
+  const CROP = {
+    w_lamb: [0.5, 0.33, 0.32],
+    w_centurion: [0.33, 0.32, 0.3],
+    w_entry: [0.4, 0.42, 0.3],
+    heavenly: [0.5, 0.58, 0.32],
+    glory: [0.49, 0.42, 0.36],
+    rejoices: [0.5, 0.56, 0.3],
+    w_annunciation: [0.55, 0.365, 0.34],
+    w_visitation: [0.52, 0.62, 0.38],
+    w_nativity: [0.31, 0.5, 0.29],
+    w_presentation: [0.55, 0.47, 0.33],
+    w_finding: [0.55, 0.58, 0.33],
+    w_agony: [0.66, 0.42, 0.33],
+    w_scourging: [0.45, 0.52, 0.33],
+    w_mocking: [0.5, 0.45, 0.29],
+    w_carrying: [0.66, 0.52, 0.32],
+    w_crucifixion: [0.49, 0.3, 0.29],
+    w_resurrection: [0.5, 0.33, 0.3],
+    w_ascension: [0.55, 0.26, 0.25],
+    w_pentecost: [0.5, 0.55, 0.34],
+    w_assumption: [0.525, 0.68, 0.33],
+    w_coronation: [0.51, 0.38, 0.3],
+    w_baptism: [0.53, 0.52, 0.33],
+    w_cana: [0.55, 0.55, 0.36],
+    w_sermon: [0.53, 0.42, 0.33],
+    w_transfiguration: [0.51, 0.4, 0.38],
+    w_supper: [0.42, 0.42, 0.26],
+    w_trinity: [0.48, 0.78, 0.4],
+    w_madonna: [0.49, 0.42, 0.38],
+    agony: [0.56, 0.193, 0.193],
+    annunciation: [0.507, 0.487, 0.487],
+    ascension: [0.51, 0.5, 0.46],
+    baptism: [0.45, 0.594, 0.396],
+    cana: [0.35, 0.55, 0.347],
+    carrying: [0.427, 0.5, 0.417],
+    crucifixion: [0.49, 0.45, 0.42],
+    deesis: [0.507, 0.36, 0.35],
+    dormition: [0.507, 0.483, 0.467],
+    finding: [0.525, 0.627, 0.449],
+    glorification: [0.512, 0.439, 0.427],
+    mocking: [0.507, 0.373, 0.353],
+    nativity: [0.5, 0.633, 0.417],
+    pantocrator: [0.465, 0.554, 0.455],
+    pentecost: [0.5, 0.533, 0.383],
+    presentation: [0.443, 0.633, 0.417],
+    resurrection: [0.51, 0.327, 0.307],
+    scourging: [0.44, 0.533, 0.433],
+    supper: [0.527, 0.307, 0.3],
+    transfiguration: [0.498, 0.371, 0.359],
+    trinity: [0.5, 0.533, 0.483],
+    visitation: [0.493, 0.473, 0.373],
+    vladimir: [0.417, 0.5, 0.413],
+  };
+  function medal(k) {
+    const [x, y, r] = CROP[k],
+      w = 94 / r;
+    return { x: CX - x * w, y: CY - y * w, width: w, height: w * 3, href: IMG[k] };
+  }
+  const icon = `
+<defs><clipPath id="med"><circle cx="${CX}" cy="${CY}" r="94"/></clipPath></defs>
+<circle cx="${CX}" cy="${CY}" r="100" fill="var(--maroon)" stroke="var(--gold)" stroke-width="2.5"/>
+<circle cx="${CX}" cy="${CY}" r="97" fill="none" stroke="var(--gold2)" stroke-width="1.6" stroke-dasharray="0.1 4.2" stroke-linecap="round"/>
+<g clip-path="url(#med)"><image id="medimg" preserveAspectRatio="xMinYMin meet"/></g>
+<circle cx="${CX}" cy="${CY}" r="94" fill="none" stroke="var(--goldd)" stroke-width="1.2"/>`;
+  const svg = document.getElementById("svg");
+  function drawRope() {
+    let h = `<defs><radialGradient id="bg" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="var(--pearl1)"/><stop offset=".45" stop-color="var(--pearl2)"/><stop offset="1" stop-color="var(--goldd)"/></radialGradient></defs>`;
+    h += `<circle cx="${CX}" cy="${CY}" r="${RAD}" fill="none" stroke="var(--goldd)" stroke-width="1.3"/>`;
+    h += `<line x1="${CX}" y1="${CY + RAD}" x2="${CX}" y2="394" stroke="var(--goldd)" stroke-width="1.3"/>`;
+    h += icon;
+    h += `<circle id="halo" r="13" fill="var(--gold2)" opacity=".35"/>`;
+    for (const b of beads) {
+      const lab = b.cross
+        ? "Cross: opening prayers"
+        : b.medal
+          ? "Medal: closing prayers"
+          : b.id === "p1"
+            ? "First big bead: " + (S.rite ? "Our Father" : "the Creed")
+            : /^s\d/.test(b.id)
+              ? `Small bead ${b.id[1]} of 3`
+              : b.id === "p2"
+                ? "First decade, big bead"
+                : b.id.startsWith("big")
+                  ? `${ORD[+b.id[3]]} decade, big bead`
+                  : `${ORD[+b.id[1]]} decade, bead ${+b.id[3] + 1} of 10`;
+      h += `<g data-b="${b.id}" tabindex="-1" role="button" aria-label="${lab}">`;
+      if (b.cross)
+        h += `<rect x="${CX - 20}" y="380" width="40" height="56" fill="transparent"/><g class="bd"><rect x="${CX - 3.5}" y="383" width="7" height="51" rx="1.5"/><rect class="east" x="${CX - 8.5}" y="388" width="17" height="4.5" rx="1"/><rect x="${CX - 15}" y="397" width="30" height="6" rx="1"/><polygon class="east" points="${CX - 12},423 ${CX + 12},413 ${CX + 12},417.5 ${CX - 12},427.5"/></g>`;
+      else if (b.medal)
+        h += `<g class="bd"><ellipse cx="${b.x}" cy="${b.y}" rx="9.5" ry="12"/></g><ellipse cx="${b.x}" cy="${b.y}" rx="5.5" ry="8" fill="none" stroke="var(--maroon)" stroke-width="1.4"/>`;
+      else h += `<circle class="bd" cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r}" stroke-width=".9"/>`;
+      h += "</g>";
+    }
+    svg.innerHTML = h;
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const LUNGS = "assets/brand/two-lungs.webp";
+  for (const e of document.querySelectorAll("[data-lungs]")) e.src = LUNGS;
+  /* under every picture: what it shows, then what it is, where and when it was made (sources in CREDITS.md) */
+  const ABOUT = {
+    w_lamb: [
+      "The Lamb of God on the altar, adored by angels and saints",
+      "Painting by Jan van Eyck, Ghent, Belgium, 1432",
+    ],
+    w_centurion: [
+      "The centurion kneels before Christ: “Lord, I am not worthy”",
+      "Painting by Paolo Veronese, Venice, Italy, about 1571",
+    ],
+    w_entry: ["Christ enters Jerusalem to cries of “Hosanna”", "Fresco by Giotto, Padua, Italy, about 1305"],
+    heavenly: [
+      "Christ celebrates the Liturgy of heaven, served by angels",
+      "Icon by Michael Damaskinos, Crete, Greece, 16th century",
+    ],
+    glory: ["Christ in glory, surrounded by the powers of heaven", "Icon, Russia, 1408"],
+    rejoices: [
+      "“In you all creation rejoices”: angels and people around the Mother of God",
+      "Icon, Russia, about 1530",
+    ],
+    w_annunciation: [
+      "The Archangel Gabriel brings the good news to Mary",
+      "Fresco by Fra Angelico, Florence, Italy, about 1440",
+    ],
+    w_visitation: ["Mary and Elizabeth embrace", "Fresco by Giotto, Padua, Italy, about 1305"],
+    w_nativity: ["Mary lays the newborn Christ in the manger", "Fresco by Giotto, Padua, Italy, about 1305"],
+    w_presentation: ["Simeon holds the child Jesus in the Temple", "Fresco by Giotto, Padua, Italy, about 1305"],
+    w_finding: ["The young Christ among the teachers in the Temple", "Fresco by Giotto, Padua, Italy, about 1305"],
+    w_agony: ["Christ prays in the garden of Gethsemane", "Painting by Duccio, Siena, Italy, about 1310"],
+    w_scourging: ["Christ is scourged at the pillar before Pilate", "Painting by Duccio, Siena, Italy, about 1310"],
+    w_mocking: [
+      "Christ, crowned with thorns and blindfolded, is mocked",
+      "Fresco by Fra Angelico, Florence, Italy, about 1440",
+    ],
+    w_carrying: ["Christ carries His Cross to Calvary", "Fresco by Giotto, Padua, Italy, about 1305"],
+    w_crucifixion: [
+      "Christ on the Cross, with Mary Magdalene at His feet",
+      "Fresco by Giotto, Padua, Italy, about 1305",
+    ],
+    w_resurrection: [
+      "The risen Christ above the women at the empty tomb",
+      "Fresco by Fra Angelico, Florence, Italy, about 1440",
+    ],
+    w_ascension: ["Christ rises to heaven above Mary and the apostles", "Fresco by Giotto, Padua, Italy, about 1305"],
+    w_pentecost: ["The Holy Spirit comes upon the apostles", "Fresco by Giotto, Padua, Italy, about 1305"],
+    w_assumption: [
+      "Mary is taken up to heaven among the angels",
+      "Painting by Fra Angelico, Florence, Italy, about 1430",
+    ],
+    w_coronation: ["Christ crowns His Mother in heaven", "Fresco by Fra Angelico, Florence, Italy, about 1440"],
+    w_baptism: ["John baptizes Christ in the Jordan", "Fresco by Giotto, Padua, Italy, about 1305"],
+    w_cana: ["Christ and Mary at the wedding in Cana", "Fresco by Giotto, Padua, Italy, about 1305"],
+    w_sermon: ["Christ teaches His disciples on the mountain", "Fresco by Fra Angelico, Florence, Italy, about 1440"],
+    w_transfiguration: [
+      "Christ shines in glory before Peter, James and John",
+      "Fresco by Fra Angelico, Florence, Italy, about 1440",
+    ],
+    w_supper: ["Christ gives Holy Communion to the apostles", "Fresco by Fra Angelico, Florence, Italy, about 1440"],
+    w_trinity: [
+      "The Holy Trinity: the Father holds up the Cross of His Son",
+      "Fresco by Masaccio, Florence, Italy, about 1427",
+    ],
+    w_madonna: [
+      "Mary enthroned with the child Jesus, among angels",
+      "Painting by Giotto, Florence, Italy, early 14th century",
+    ],
+    trinity: [
+      "Three angels visit Abraham, a sign of the Holy Trinity",
+      "Icon by Andrei Rublev, Russia, early 15th century",
+    ],
+    pantocrator: ["Christ the Ruler of All, blessing and holding the Gospels", "Icon, Sinai, Egypt, 6th century"],
+    vladimir: ["The Mother of God and Christ, cheek to cheek", "The Vladimir icon, 12th century"],
+    annunciation: ["The Archangel Gabriel brings the good news to Mary", "Mosaic, St. Sophia, Kyiv, about 1040"],
+    visitation: ["Mary and Elizabeth embrace", "Wall painting, Delphi, Greece, 1751"],
+    nativity: ["Mary rests beside the newborn Christ", "Icon, Moscow, 15th century"],
+    presentation: ["Simeon receives the child Jesus in the Temple", "Icon, northern Russia, early 18th century"],
+    finding: ["The young Christ teaches in the Temple", "Icon, Russia, 15th century"],
+    agony: ["Christ prays in Gethsemane while the disciples sleep", "Wall painting, Mount Athos, Greece, 1547"],
+    scourging: ["Christ is bound to the pillar and scourged", "Icon, Novgorod, Russia, 15th century"],
+    mocking: ["The soldiers mock Christ as a king", "Wall painting, Platanistasa, Cyprus, 1494"],
+    carrying: ["Christ is led to Golgotha", "Wall painting, Mount Athos, Greece, about 1546"],
+    crucifixion: ["Christ on the Cross, His Mother and St. John beside Him", "Icon, Novgorod, Russia, about 1360"],
+    resurrection: ["Christ raises Adam and Eve from their tombs", "Wall painting, Chora Church, Istanbul, about 1320"],
+    ascension: ["Christ rises to heaven above His Mother and the apostles", "Icon, Russia, early 15th century"],
+    pentecost: ["The Holy Spirit comes upon Mary and the apostles", "Icon, Russia, 18th century"],
+    dormition: ["Christ receives the soul of His Mother", "Icon by Theophanes the Greek, Russia, about 1392"],
+    glorification: [
+      "The Mother of God in prayer, with Christ before her",
+      "Icon, Yaroslavl, Russia, early 13th century",
+    ],
+    baptism: ["John baptizes Christ in the Jordan", "Icon, 16th century"],
+    cana: ["Christ at the wedding in Cana, beside the jars of water", "Mosaic, Chora Church, Istanbul, about 1320"],
+    deesis: [
+      "Christ blessing, from a scene with Mary and John the Baptist",
+      "Mosaic, Hagia Sophia, Istanbul, 13th century",
+    ],
+    transfiguration: ["Christ shines in glory between Elijah and Moses", "Icon, Novgorod, Russia, 15th century"],
+    supper: ["Christ at the Mystical Supper with the apostles", "Wall painting, Pskov, Russia, about 1140"],
+  };
+  const caption = (k) => `${ABOUT[k][0]}<small>${ABOUT[k][1]}</small>`;
+  const cap = (t) => t[0].toUpperCase() + t.slice(1);
+  const today = () => new Date().toDateString();
+  function save() {
+    S.day = today();
+    S.n = rounds;
+    S.aside = aside;
+    S.home = home;
+    S.front = front;
+    S.from = from;
+    try {
+      localStorage.setItem("byzRosary", JSON.stringify(S));
+    } catch (e) {}
+  }
+  /* the strip above the prayer: an offer to go back, or a message */
+  let warned = false;
+  let ret = null; /* where a jump started, so a second jump can still go back there */
+  function offer(text, label, fn) {
+    ret = null;
+    warned = false;
+    $("offertext").textContent = text || "";
+    $("offerbtn").hidden = !label;
+    $("offerbtn").textContent = label || "";
+    $("offerbtn").onclick = fn
+      ? () => {
+          offer();
+          fn();
+          $("card").focus({ preventScroll: true });
+        }
+      : null;
+    $("offer").hidden = !text;
+  }
+  const size = () => {
+    document.documentElement.style.setProperty("--fs", S.fs + "px");
+    document.documentElement.classList.toggle("big", S.fs >= 29);
+    const a = $("smaller"),
+      b = $("bigger"),
+      f = document.activeElement;
+    a.disabled = S.fs <= 15;
+    b.disabled = S.fs >= 39;
+    if (f === a && a.disabled) b.focus();
+    if (f === b && b.disabled) a.focus();
+  };
+  let shown = false,
+    stopBead = "cross",
+    byMouse = false;
+  const pageScrolls = () => getComputedStyle($("card")).overflowY === "visible";
+  /* a place in the words of the prayer, not a step number */
+  function place(i, set) {
+    const now = S.set;
+    if (set !== now) {
+      S.set = set;
+      build();
+    }
+    const s = steps[i],
+      d = /^(\w+) decade/.exec(s.where),
+      o = d && d[1].toLowerCase();
+    const t =
+      s.extra && s.extra.k != null
+        ? `the ${o} decade, bead ${s.extra.k + 1} of 10`
+        : d
+          ? /ending/.test(s.where)
+            ? `the end of the ${o} decade`
+            : `the start of the ${o} decade`
+          : s.bead === "cross"
+            ? "the opening prayers"
+            : s.bead === "p1"
+              ? S.rite
+                ? "the first Our Father"
+                : "the Creed"
+              : s.bead === "medal"
+                ? "the closing prayers"
+                : "the three small beads";
+    if (set !== now) {
+      S.set = now;
+      build();
+    }
+    return t;
+  }
+  /* home: the main page (front), and one page per tradition (S.rite) with its Rosary, its single prayers and those of its liturgy */
+  const TRADITIONS = [
+    {
+      title: "Eastern Prayers",
+      rosary: "The Byzantine Rosary",
+      time: "About 30 to 40 minutes with the voice.",
+      prayers: ["rejoice", "father", "jesus", "sinner", "sinnerfull", "communion", "creed"],
+      more: {
+        title: "Prayers of the Divine Liturgy",
+        note: "St. John Chrysostom’s Liturgy is the usual one; St. Basil’s is prayed about ten times a year, mostly in Lent and Holy Week. The people’s prayers are the same except where marked. The Our Father, Nicene Creed and Prayer Before Communion above belong to both.",
+        prayers: ["onlybegotten", "trisagion", "cherubic", "sabaoth", "truly", "rejoices", "truelight", "mouths"],
+      },
+    },
+    {
+      title: "Western Prayers",
+      rosary: "The Western Rosary",
+      time: "About 30 minutes with the voice.",
+      prayers: ["hailmary", "wfather", "wglory", "contrition", "queen", "anima", "apostles"],
+      more: {
+        title: "Prayers of the Mass",
+        note: "In the order they are prayed. The Our Father and the Apostles’ Creed above are also prayed at Mass.",
+        prayers: ["confiteor", "gloria", "wcreed", "sanctus", "agnus", "worthy"],
+      },
+    },
+  ];
+  /* the large picture on each page, by mysteries: never the same on both sides, and never one of the small ones on its own page. The Western ones all show Jesus */
+  const ART = [
+    { joyful: "nativity", sorrowful: "agony", glorious: "ascension", luminous: "cana" },
+    { joyful: "w_presentation", sorrowful: "w_carrying", glorious: "w_resurrection", luminous: "w_baptism" },
+  ];
+  const tradOf = (k) => TRADITIONS.findIndex((t) => t.prayers.includes(k) || t.more.prayers.includes(k));
+  const rows = (ks) =>
+    `<ul class="singles">${ks.map((k) => `<li><button type="button" data-open="${k}">${thumb(OTHER[k].ic)}<span><b>${OTHER[k].title}</b><small>${OTHER[k].where}</small></span></button></li>`).join("")}</ul>`;
+  function thumb(k) {
+    const [x, y, q] = CROP[k],
+      w = 48 / (2 * q);
+    return `<span class="thumb" aria-hidden="true"><img src="${IMG[k]}" alt="" style="width:${w.toFixed(1)}px;left:${(-(x - q) * w - 1).toFixed(1)}px;top:${(-(y - q) * w - 1).toFixed(1)}px"></span>`;
+  }
+  function frameIcon(img, k) {
+    const [x, y] = CROP[k],
+      W = img.naturalWidth,
+      H = img.naturalHeight,
+      z = Math.max(4 / W, 3 / H),
+      at = (c, full, box) =>
+        full - box < 0.01 ? 50 : Math.max(0, Math.min(100, ((c - box / 2) / (full - box)) * 100));
+    img.style.objectPosition = `${at(x * W * z, W * z, 4)}% ${at(y * W * z, H * z, 3)}%`;
+  }
+  function renderHome() {
+    const n = S.rite,
+      t = TRADITIONS[n],
+      mid = S.i > 0 && !S.done,
+      p = S.prev,
+      prayed = !mid && S.last?.day === today() ? S.last.set : "";
+    const ic = ART[n][S.set];
+    const h = $("home");
+    if (!h.firstChild)
+      h.innerHTML = `<h2 id="hometitle" tabindex="-1"></h2>
+ <div class="which" role="group" aria-labelledby="hometitle">${[1, 0].map((j) => `<button type="button" data-trad="${j}"><span class="lung"><img src="${LUNGS}" alt=""></span><span><span class="name">${TRADITIONS[j].title}</span><small></small></span></button>`).join("")}</div>
+ <div class="trad"></div>`;
+    h.classList.toggle("front", front);
+    h.querySelector(".which").hidden = !front;
+    h.querySelector(".trad").hidden = front;
+    $("hometitle").textContent = front ? "Choose Western or Eastern prayers" : t.title;
+    if (front) {
+      for (const b of h.querySelectorAll("[data-trad]")) {
+        const o = +b.dataset.trad === n ? S : S.other;
+        b.querySelector("small").textContent = o && ((o.i > 0 && !o.done) || o.prev) ? "Rosary to continue" : "";
+      }
+      h.querySelector(".trad").innerHTML = "";
+      return;
+    }
+    h.querySelector(".trad").innerHTML =
+      `<div class="feat"><figure><div class="frame"><span><img src="${IMG[ic]}" alt=""></span></div><figcaption>${caption(ic)}</figcaption></figure>
+ <div><h3>${t.rosary}</h3><p>${mid ? `The ${cap(S.set)} mysteries. You are at ${place(S.i, S.set)}.` : prayed ? `You prayed the ${cap(prayed)} mysteries today.` : `The ${cap(S.set)} mysteries. ${t.time}`}</p></div>
+ <div class="acts"><button type="button" class="main" data-open="rosary">${mid ? "Continue the Rosary" : prayed ? "Pray again" : "Begin the Rosary"}</button>${p ? `<button type="button" data-open="prev">Continue your earlier Rosary (${cap(p.set)}), ${place(p.i, p.set)}</button>` : ""}</div></div>
+ ${rows(t.prayers)}
+ <section class="liturgy"><h3>${t.more.title}</h3><p>${t.more.note}</p>${rows(t.more.prayers)}</section>`;
+    const im = h.querySelector(".feat img"),
+      fit = () => frameIcon(im, ic);
+    im.complete && im.naturalWidth ? fit() : (im.onload = fit);
+  }
+  const LENGTH = [
+    "With the voice, the whole Rosary takes about 30 to 40 minutes.",
+    "With the voice, the whole Rosary takes about 30 minutes.",
+  ];
+  function render() {
+    document.body.classList.toggle("west", !!S.rite);
+    document.body.classList.toggle("aside", !!aside);
+    if (svg.dataset.rite !== String(S.rite)) {
+      drawRope();
+      svg.dataset.rite = S.rite;
+    }
+    const was = $("pray").hidden;
+    $("home").hidden = !home;
+    $("pray").hidden = document.querySelector("footer").hidden = $("bar").hidden = home;
+    $("gohome").hidden = home && front;
+    $("gohome").textContent = home ? "Home" : "All prayers";
+    if (home) {
+      $("say").textContent = "";
+      $("mys").value = S.set;
+      $("fat").checked = fat();
+      $("auto").checked = S.auto !== false;
+      $("rate").value = String(S.rate || 0.9);
+      $("lead").value = String(lead());
+      renderHome();
+      save();
+      return;
+    }
+    if (was) shown = false;
+    S.i = Math.max(0, Math.min(S.i, steps.length - 1));
+    const s = here(),
+      n = steps.length,
+      done = !aside && !!S.done,
+      ic = done ? (S.rite ? "w_madonna" : "vladimir") : s.ic;
+    /* during a decade the mystery is the heading: the prayer's own name already opens its text */
+    const bead = s.extra && s.extra.k != null && !done,
+      [decade, mystery] = bead ? s.where.split(": ") : [];
+    const title = done ? "Your Rosary is complete" : bead ? mystery : s.title,
+      where = done ? `You prayed the ${cap(S.set)} mysteries` : bead ? decade : s.where;
+    $("where").textContent = where;
+    $("title").innerHTML = done ? title : words(title);
+    const big = done || aside || S.i === 0 || steps[S.i - 1].ic !== s.ic;
+    $("fig").hidden = !big;
+    if (big) {
+      $("figimg").src = IMG[ic];
+      $("figcap").innerHTML = caption(ic);
+      $("figimg").style.transform = ic === "pantocrator" ? "scale(1.05)" : "";
+    }
+    /* the picture inside the rosary: its caption stands beside the cross, or below the prayer on small screens */
+    for (const e of document.querySelectorAll(".medcap")) e.innerHTML = caption(ic);
+    document.body.classList.toggle("bigpic", big);
+    const mi = $("medimg");
+    if (mi.dataset.k !== ic) {
+      for (const [a, v] of Object.entries(medal(ic))) mi.setAttribute(a, v);
+      mi.dataset.k = ic;
+    }
+    const k = done ? null : s.extra && s.extra.k;
+    $("count").hidden = k == null;
+    if (k != null) $("count").textContent = `${k + 1} of 10`;
+    if ((done || aside || S.i > 0) && $("begin").contains(document.activeElement))
+      $("card").focus({ preventScroll: true });
+    $("begin").hidden = $("more").hidden = done || !!aside || S.i > 0;
+    $("kept").hidden = !aside;
+    $("mys2").value = S.set;
+    const mute1 = !REC || !(aside ? [s] : steps).every((x) => x.say.every(clip)); /* not recorded yet */
+    $("novoice").hidden = !REC || !mute1 || done || (!aside && S.i > 0);
+    $("novoice").textContent =
+      `The voice has not been recorded for ${aside ? "this prayer" : "the Western Rosary"} yet.`;
+    $("how").textContent = mute1
+      ? "Press Next after each prayer."
+      : "Press Pray aloud for a voice, or Next to pray on your own.";
+    $("long").textContent = LENGTH[S.rite];
+    $("reprow").hidden = !aside || !REC || mute1;
+    if (aside) $("rep").value = String(times());
+    $("text").innerHTML = done
+      ? `<p class="r">Rest a moment in quiet before you go.</p><ol>${mysteries()
+          .map((m) => `<li>${m.split("|")[0]}</li>`)
+          .join("")}</ol>`
+      : s.paras
+          .map((p) =>
+            p.r
+              ? `<p class="r">${p.r}</p>`
+              : p.ref
+                ? `<p class="ref">${p.ref}</p>`
+                : p.l
+                  ? `<p><b>${words(p.l)}</b>${words(p.t)}</p>`
+                  : `<p>${words(p.t)}</p>`,
+          )
+          .join("") +
+        (!aside && !S.rite && s.bead === "s1"
+          ? '<p class="tip">Theotokos means Mother of God.</p>'
+          : !aside && s.bead === "p2"
+            ? '<p class="tip">A decade is ten beads: the same prayer on each one, while you keep one mystery in mind.</p>'
+            : "");
+    if (held && held.k !== key()) held = null;
+    if (!V.on) $("vlab").textContent = idleLabel();
+    $("card").scrollTop = 0;
+    if (pageScrolls() && shown) scrollTo(0, $("title").parentElement.offsetTop);
+    shown = true;
+    $("step").textContent = aside || done ? "Go to" : `${S.i + 1} of ${n}`;
+    $("goopen").setAttribute(
+      "aria-label",
+      aside || done ? "Go to another prayer" : `Step ${S.i + 1} of ${n}. Go to another part`,
+    );
+    $("prog").style.width = ((S.i + 1) / n) * 100 + "%";
+    $("bar").style.visibility = aside ? "hidden" : ""; /* a separate prayer is not a part of the Rosary */
+    $("bar").setAttribute("aria-valuemax", n);
+    $("bar").setAttribute("aria-valuenow", S.i + 1);
+    $("bar").setAttribute("aria-valuetext", `Step ${S.i + 1} of ${n}`);
+    const off = S.i === 0 && !done && !aside;
+    if (off && document.activeElement === $("back")) $("next").focus();
+    $("back").disabled = off;
+    $("back").hidden = !!aside;
+    $("back").textContent = done ? "Pray again" : "Back";
+    $("next").classList.remove("quiet");
+    $("voice").classList.remove("main");
+    $("next").textContent = done ? "All prayers" : S.i === n - 1 ? "Amen" : "Next";
+    if (done && document.activeElement === $("voice")) $("next").focus();
+    $("voice").hidden = done || !REC || mute1;
+    $("mys").value = S.set;
+    $("fat").checked = fat();
+    $("auto").checked = S.auto !== false;
+    $("rate").value = String(S.rate || 0.9);
+    $("lead").value = String(lead());
+    aside ? showRounds() : paint();
+    save();
+    /* for screen readers: the whole prayer, unless the voice is already praying it */
+    $("say").textContent = V.on
+      ? ""
+      : done
+        ? "Your Rosary is complete."
+        : [
+            where,
+            k != null ? `${k + 1} of 10` : aside ? counted() : "",
+            title,
+            ...s.paras.map((p) => p.r || p.ref || (p.l || "") + p.t),
+          ]
+            .filter(Boolean)
+            .map((t) => (/[.!?:]$/.test(t) ? t : t + "."))
+            .join(" ");
+    if (V.on && !done) speak(s);
+  }
+  /* the beads: red for what has been prayed, bright for the one being prayed */
+  function paint() {
+    const at = steps[S.i].bead,
+      done = !!S.done,
+      list = aside ? loop : seq;
+    let gone, now; /* how many beads of the list are prayed, and which one is next */
+    if (aside) {
+      const c = rounds && rounds % 50 === 0 ? 50 : rounds % 50;
+      gone = c + Math.floor(Math.max(0, c - 1) / 10);
+      now = full || c === 50 || times() === 1 ? -1 : c + Math.floor(c / 10);
+    } else now = gone = done ? seq.length : seq.indexOf(at);
+    svg.querySelectorAll("[data-b]").forEach((el) => {
+      const idx = list.indexOf(el.dataset.b),
+        t = el.querySelector(".bd"),
+        red = idx >= 0 && idx < gone,
+        lit = idx >= 0 && idx === now;
+      t.setAttribute("fill", lit ? "var(--now)" : red ? "var(--bead)" : "url(#bg)");
+      el.classList.toggle("done", red);
+      t.setAttribute("stroke", red ? "var(--gold)" : "var(--maroon)");
+      t.setAttribute("opacity", lit || red ? "1" : idx < 0 ? ".4" : ".75");
+      lit && !aside ? el.setAttribute("aria-current", "step") : el.removeAttribute("aria-current");
+    });
+    stopBead = seq[Math.min(seq.indexOf(at), seq.length - 1)];
+    beadMode();
+    const b = beads.find((x) => x.id === list[now]),
+      halo = $("halo");
+    if (b) {
+      halo.setAttribute("cx", b.x);
+      halo.setAttribute("cy", b.y);
+      halo.setAttribute("r", b.cross ? 24 : b.medal ? 18 : 13);
+    }
+    halo.setAttribute("visibility", b ? "visible" : "hidden");
+  }
+  /* recorded voices: clips and word timing from assets/audio/woman/voice.js (the default) and assets/audio/man/voice.js (embedded in the saved file) */
+  const REC = window.ROSARY_VOICE || null,
+    MAN = window.ROSARY_VOICE_MAN || null,
+    AU = new Audio(),
+    blobs = {};
+  const V = { on: false, tok: 0 };
+  let lit = null,
+    raf = 0,
+    wait = 0,
+    scrolled = 0;
+  const chosen = () => (S.vname === "man" && MAN) || REC;
+  const clip = (x) => {
+    const c = ((x.v === "man" && MAN) || chosen())?.[x.t];
+    return c && c[x.n % c.length];
+  };
+  /* In the saved single file the clips come after this script, so the page opens before they are read ("" = not read yet).
+   They play more reliably as blobs, especially in Safari. */
+  function src(f) {
+    if (!window.ROSARY_EMBEDDED) return f;
+    const el = blobs[f] ? null : document.querySelector(`[data-f="${f}"]`);
+    if (el && (el.nextElementSibling || document.readyState !== "loading")) {
+      blobs[f] = URL.createObjectURL(
+        new Blob([Uint8Array.from(atob(el.textContent), (c) => c.charCodeAt(0))], { type: "audio/mpeg" }),
+      );
+      el.remove();
+    }
+    return blobs[f] || "";
+  }
+  function light(el) {
+    if (el === lit) return;
+    lit?.classList.remove("now");
+    lit = el || null;
+    if (!el) return;
+    el.classList.add("now");
+    if (pageScrolls()) {
+      const b = el.getBoundingClientRect();
+      if ((b.top < 8 || b.bottom > innerHeight - 64) && Date.now() - scrolled > 4000)
+        el.scrollIntoView({ block: "center" });
+      return;
+    }
+    const c = $("card"),
+      a = c.getBoundingClientRect(),
+      b = el.getBoundingClientRect();
+    if ((b.top < a.top + 8 || b.bottom > a.bottom - 24) && Date.now() - scrolled > 4000)
+      c.scrollTo({
+        top: c.scrollTop + b.top - a.top - a.height * 0.3,
+        behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth",
+      });
+  }
+  for (const e of ["wheel", "touchmove"])
+    addEventListener(
+      e,
+      () => {
+        scrolled = Date.now();
+      },
+      { passive: true },
+    );
+  /* where the voice was stopped: the prayer (k), the part of it (i) and the first word of the sentence (j), so it can go on from there */
+  let held = null,
+    cur = null,
+    seek = 0; /* seek: where a clip is about to start, until it gets there */
+  const key = () => (aside ? aside : [S.rite, S.set, S.i].join("|"));
+  function mark() {
+    if (!cur) return;
+    const { x, i, c, n } = cur,
+      t = seek || AU.currentTime,
+      ws = x.t.split(/\s+/);
+    let j = c.w.findIndex((w) => t < w[1]);
+    if (j < 0) {
+      held = i + 1 < n ? { k: key(), i: i + 1, j: 0 } : null;
+      return;
+    }
+    while (j > 0 && !/[.;:!?]$/.test(ws[j - 1])) j--;
+    held = { k: key(), i, j };
+  }
+  const idleLabel = () =>
+    (aside && heard && rounds && !full) || (held && held.k === key() && held.i + held.j > 0)
+      ? "Resume voice"
+      : "Pray aloud";
+  let loading = false;
+  function hush() {
+    cur = null;
+    seek = 0;
+    loading = false;
+    AU.onloadedmetadata = null;
+    clearTimeout(wait);
+    cancelAnimationFrame(raf);
+    AU.onended = AU.onerror = null;
+    AU.pause();
+    light(null);
+  }
+  function play(c, spans, done, fail, from) {
+    const f = src(c.f);
+    seek = from || 0;
+    if (!f) {
+      /* the saved file is still opening */
+      if (document.readyState !== "loading") {
+        fail();
+        return;
+      }
+      if (!loading) {
+        loading = true;
+        if (V.on) $("vlab").textContent = "Loading voice";
+        unlock();
+      }
+      wait = setTimeout(() => play(c, spans, done, fail, from), 150);
+      return;
+    }
+    if (loading) {
+      loading = false;
+      if (V.on) $("vlab").textContent = "Stop voice";
+    }
+    AU.onloadedmetadata = from
+      ? () => {
+          AU.currentTime = from;
+          seek = 0;
+        }
+      : null;
+    AU.onended = done;
+    AU.onerror = fail;
+    AU.src = f;
+    AU.playbackRate = (+S.rate || 0.9) / 0.9; /* 0.9 is "Normal" */
+    AU.play().catch((e) => {
+      if (e.name !== "AbortError") fail();
+    });
+    const tick = () => {
+      const t = AU.currentTime,
+        i = c.w.findIndex((w) => t < w[1]);
+      if (spans && i >= 0 && t >= c.w[i][0]) light(spans(i));
+      else if (i < 0) light(null);
+      raf = requestAnimationFrame(tick);
+    };
+    cancelAnimationFrame(raf);
+    if (spans) tick();
+  }
+  function pray(s) {
+    const from = held && held.k === key() && held.i < s.say.length ? held : { i: 0, j: 0 };
+    held = null;
+    const tok = ++V.tok;
+    hush();
+    const live = () => tok === V.tok && V.on;
+    const ps = $("text").children;
+    const next = (i) => {
+      if (!live()) return;
+      const x = s.say[i],
+        box = x.p < 0 ? $("title") : ps[x.p],
+        sp = box.querySelectorAll(".w");
+      const c = clip(aside ? { ...x, n: x.n + rounds } : x),
+        j = i === from.i ? from.j : 0;
+      cur = { x, i, c, n: s.say.length };
+      play(
+        c,
+        (k) => sp[k - x.off],
+        () => {
+          if (!live()) return;
+          cancelAnimationFrame(raf);
+          light(null);
+          if (i < s.say.length - 1) wait = setTimeout(() => next(i + 1), 800);
+          else after(live, 1400);
+        },
+        () => {
+          if (!live()) return;
+          hush();
+          mute();
+        },
+        j ? c.w[j][0] : 0,
+      );
+    };
+    next(from.i);
+  }
+  /* when a step has been prayed: go on to the next bead, or stop after the last */
+  function after(live, gap) {
+    cur = null;
+    if (aside) {
+      rounds++;
+      showRounds();
+      if (!times() || rounds < times())
+        wait = setTimeout(() => {
+          if (live()) pray(here());
+        }, gap);
+      else {
+        full = true;
+        setVoice(false);
+        showRounds();
+        $("say").textContent = counted() + ".";
+      }
+      return;
+    }
+    if (S.i >= steps.length - 1)
+      wait = setTimeout(() => {
+        if (live()) finish();
+      }, gap);
+    else if (S.auto !== false)
+      wait = setTimeout(() => {
+        if (live()) go(1);
+      }, gap);
+  }
+  /* Wireless headphones and monitor speakers sleep when nothing is playing and can swallow the first seconds.
+   So wake them with a sound too faint to hear, count down, then begin. Only the voice buttons start it; it rests 2 minutes after the voice stops. */
+  const QUIET = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
+  const lead = () => S.lead ?? (matchMedia("(pointer:coarse)").matches ? 0 : 6);
+  let wakeCtx = null,
+    since = 0,
+    idle = 0;
+  function wake() {
+    /* returns how long to wait, in ms */
+    if (!lead()) return 0;
+    try {
+      if (!wakeCtx) {
+        wakeCtx = new AudioContext();
+        const b = wakeCtx.createBuffer(1, wakeCtx.sampleRate * 2, wakeCtx.sampleRate),
+          d = b.getChannelData(0),
+          n = wakeCtx.createBufferSource();
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() - 0.5) * 0.0004;
+        n.buffer = b;
+        n.loop = true;
+        n.connect(wakeCtx.destination);
+        n.start();
+      }
+      wakeCtx.onstatechange = () => {
+        since = wakeCtx.state === "running" ? since || Date.now() : 0;
+      };
+      if (wakeCtx.state !== "running") wakeCtx.resume().catch(() => {});
+    } catch (e) {
+      return 0;
+    }
+    clearTimeout(idle);
+    idle = setTimeout(function rest() {
+      if (V.on) idle = setTimeout(rest, 12e4);
+      else wakeCtx.suspend();
+    }, 12e4);
+    return Math.max(0, lead() * 1000 - (since ? Date.now() - since : 0));
+  }
+  navigator.mediaDevices?.addEventListener?.("devicechange", () => {
+    if (since) since = Date.now();
+  });
+  /* counts down in the button, then calls done; stops by itself if the voice is stopped or moved on */
+  function countdown(el, ms, ok, done) {
+    const end = Date.now() + ms;
+    const step = () => {
+      if (!ok()) return;
+      const left = end - Date.now();
+      if (left <= 0) {
+        done();
+        return;
+      }
+      el.innerHTML = `Starts in ${Math.ceil(left / 1000)} s${el.id === "vlab" ? '<span class="keys">. Click to cancel</span>' : ""}`;
+      wait = setTimeout(step, Math.min(left, left % 1000 || 1000));
+    };
+    step();
+  }
+  function unlock() {
+    AU.src = QUIET;
+    AU.play().catch(() => {});
+  } /* keeps the permission to play after the wait */
+  function speak(s) {
+    const left = wake(),
+      say = () => {
+        $("vlab").textContent = "Stop voice";
+        speakNow(s);
+      };
+    if (!left) {
+      say();
+      return;
+    }
+    const tok = ++V.tok;
+    hush();
+    unlock();
+    countdown($("vlab"), left, () => tok === V.tok && V.on, say);
+  }
+  function speakNow(s) {
+    if (s.say.every(clip)) pray(s);
+    else mute();
+  }
+  function mute() {
+    setVoice(false);
+    offer("The voice could not play on this device. You can keep praying with Next.");
+    warned = true;
+  }
+  /* keep the screen on while the voice is praying, and let headphone and lock-screen buttons work */
+  let lock = null;
+  async function awake(on) {
+    if (!on) {
+      lock?.release().catch(() => {});
+      lock = null;
+      return;
+    }
+    try {
+      const l = await navigator.wakeLock?.request("screen");
+      if (V.on) lock = l || null;
+      else l?.release();
+    } catch (e) {}
+  }
+  let left = 0; /* when the page was last hidden */
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") {
+      left = Date.now();
+      return;
+    }
+    /* left open since an earlier day: begin this day afresh, but never in the middle of a prayer */
+    const stale = S.day !== today() && (home || Date.now() - left > 36e5);
+    if (V.on) awake(true);
+    else if (stale) location.reload();
+  });
+  if ("mediaSession" in navigator) {
+    const set = (a, f) => {
+      try {
+        navigator.mediaSession.setActionHandler(a, f);
+      } catch (e) {}
+    };
+    set("play", () => {
+      if (!$("voice").hidden && !V.on && !S.done && !home) setVoice(true);
+    });
+    set("pause", () => {
+      if (V.on) setVoice(false);
+    });
+    set("nexttrack", () => step(1));
+    set("previoustrack", () => step(-1));
+  }
+  function setVoice(on) {
+    V.on = on;
+    if (on && "mediaSession" in navigator && window.MediaMetadata)
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: OTHER[aside]?.title || TRADITIONS[S.rite].rosary,
+        artist: "Two Lungs",
+      });
+    $("voice").classList.toggle("on", on);
+    if (!on) mark();
+    else if (warned) offer();
+    $("vlab").textContent = on ? "Stop voice" : idleLabel();
+    awake(on);
+    if (on && aside) heard = true;
+    if (on && full) {
+      rounds = 0;
+      full = false;
+      showRounds();
+    }
+    if (on) {
+      $("say").textContent = "";
+      speak(here());
+    } else {
+      V.tok++;
+      hush();
+    }
+  }
+  if (REC) {
+    $("voice").addEventListener("click", () => setVoice(!V.on));
+  } else $("vset").hidden = $("vhint").hidden = true;
+  $("vsel").addEventListener("change", (e) => {
+    S.vname = e.target.value;
+    save();
+    if (V.on) {
+      mark();
+      speak(here());
+    }
+  });
+  $("vtest").addEventListener("click", () => {
+    if (V.on) setVoice(false);
+    const b = $("vtest"),
+      tok = ++V.tok,
+      take = clip({ t: rejoice.l + rejoice.t, n: 0 }),
+      ok = () => tok === V.tok;
+    const fail = () => {
+      b.textContent = "Hear a sample";
+      if (ok()) $("vmsg").textContent = "The sample could not play on this device.";
+    };
+    const start = () => {
+      b.textContent = "Hear a sample";
+      take ? play(take, null, null, fail) : fail();
+    };
+    hush();
+    $("vmsg").textContent = "";
+    const left = wake();
+    if (!left) {
+      start();
+      return;
+    }
+    unlock();
+    countdown(b, left, ok, start);
+  });
+
+  /* moving through the Rosary */
+  function go(n) {
+    offer();
+    if (n > 0 && S.i === steps.length - 1) {
+      finish();
+      return;
+    }
+    S.i += n;
+    render();
+  }
+  /* keys and headphone buttons: they never close a separate prayer or the closing screen */
+  function step(n) {
+    if (home || (S.done && !aside)) return;
+    aside ? count(n) : go(n);
+  }
+  /* a prayer outside the Rosary, and back to the same bead */
+  function leave() {
+    if (V.on) setVoice(false);
+    aside = "";
+  }
+  function exit() {
+    if (from === "home") goHome();
+    else {
+      leave();
+      offer();
+      render();
+    }
+  }
+  function goHome() {
+    const k = aside;
+    if (V.on) setVoice(false);
+    leave();
+    offer();
+    home = true;
+    front = false;
+    render();
+    $("home").scrollTop = 0;
+    scrollTo(0, 0);
+    ((k && from === "home" && $("home").querySelector(`[data-open="${k}"]`)) || $("hometitle")).focus();
+  }
+  function goFront() {
+    front = true;
+    render();
+    $("home").scrollTop = 0;
+    scrollTo(0, 0);
+    $("home").querySelector(`[data-trad="${S.rite}"]`).focus();
+  }
+  function openRosary() {
+    home = false;
+    if (S.done) begin();
+    else render();
+  }
+  function openOther(k) {
+    if (V.on) setVoice(false);
+    offer();
+    if (!aside) from = home ? "home" : "";
+    home = false;
+    if (k !== aside) {
+      rounds = 0;
+      full = heard = false;
+    }
+    aside = k;
+    render();
+  }
+  function finish() {
+    if (V.on) setVoice(false);
+    S.done = true;
+    S.prev = null;
+    S.last = { day: today(), set: S.set };
+    offer();
+    render();
+    $("card").focus({ preventScroll: true });
+  }
+  function begin() {
+    S.i = 0;
+    S.done = false;
+    S.set = DAY[new Date().getDay()];
+    build();
+    render();
+  }
+  function put(p) {
+    if (aside) leave();
+    home = false;
+    S.done = false;
+    S.i = p.i;
+    if (S.set !== p.set) {
+      S.set = p.set;
+      build();
+    }
+    render();
+  }
+  function jumpTo(i) {
+    const was = ret || { i: S.i, set: S.set, done: S.done, aside, from, rounds, full };
+    put({ i, set: S.set });
+    if (!was.aside && (was.i === i || was.done)) {
+      offer();
+      return;
+    }
+    offer(
+      was.aside ? `You were praying ${OTHER[was.aside].title}.` : `You were at ${place(was.i, was.set)}.`,
+      "Go back there",
+      () => {
+        if (!was.aside) {
+          put(was);
+          return;
+        }
+        if (V.on) setVoice(false);
+        S.i = was.i;
+        S.done = was.done;
+        S.set = was.set;
+        build();
+        openOther(was.aside);
+        ({ from, rounds, full } = was);
+        render();
+      },
+    );
+    ret = was;
+  }
+  /* S.prev: an unfinished Rosary from an earlier day. Kept until it is continued or another is finished; also in "Go to". */
+  function resume() {
+    const p = S.prev,
+      now = { i: S.i, set: S.set };
+    if (!p) return;
+    S.prev = !S.done && now.i > 6 ? now : null;
+    offer();
+    put(p);
+  }
+  $("next").addEventListener("click", () => (aside ? (times() === 1 ? exit() : count(1)) : S.done ? goHome() : go(1)));
+  $("back").addEventListener("click", () => (S.done ? begin() : go(-1)));
+  $("keptgo").addEventListener("click", () => {
+    exit();
+    $("card").focus({ preventScroll: true });
+  });
+
+  /* settings: none of these interrupt the prayer unless its words change */
+  const SET = $("set"),
+    GO = $("goto");
+  for (const [d, x] of [
+    [SET, "setdone"],
+    [GO, "godone"],
+  ]) {
+    $(x).addEventListener("click", () => d.close());
+    d.addEventListener("click", (e) => {
+      if (e.target === d) d.close();
+    }); /* the dimmed page behind */
+  }
+  SET.addEventListener("close", () => {
+    if (!V.on) {
+      V.tok++;
+      hush();
+    }
+    $("vtest").textContent = "Hear a sample";
+    $("vmsg").textContent = "";
+  });
+  $("setopen").addEventListener("click", () => SET.showModal());
+  $("gohome").addEventListener("click", () => (home ? goFront() : goHome()));
+  $("home").addEventListener("click", (e) => {
+    const tb = e.target.closest("[data-trad]");
+    if (tb) {
+      if (+tb.dataset.trad !== S.rite) swap();
+      front = false;
+      render();
+      $("home").scrollTop = 0;
+      scrollTo(0, 0);
+      $("hometitle").focus({ preventScroll: true });
+      return;
+    }
+    const k = e.target.closest("[data-open]")?.dataset.open;
+    if (!k) return;
+    k === "rosary" ? openRosary() : k === "prev" ? resume() : openOther(k);
+    $("card").focus({ preventScroll: true });
+  });
+  const resize = (d) => {
+    S.fs = Math.max(15, Math.min(39, S.fs + d));
+    size();
+    save();
+  };
+  $("smaller").addEventListener("click", () => resize(-2));
+  $("bigger").addEventListener("click", () => resize(2));
+  $("auto").addEventListener("change", (e) => {
+    S.auto = e.target.checked;
+    save();
+  });
+  $("rate").addEventListener("change", (e) => {
+    S.rate = +e.target.value;
+    save();
+    AU.playbackRate = S.rate / 0.9;
+  });
+  $("lead").addEventListener("change", (e) => {
+    S.lead = +e.target.value;
+    save();
+  });
+  for (const m of ["mys", "mys2"])
+    $(m).addEventListener("change", (e) => {
+      const at = S.i;
+      S.set = e.target.value;
+      build();
+      if (aside) {
+        if (S.done) {
+          S.done = false;
+          S.i = 0;
+        }
+        showRounds();
+        return;
+      } /* the separate prayer goes on */
+      offer();
+      if (S.done) {
+        S.done = false;
+        S.i = 0;
+      } else S.i = at;
+      render();
+      if (m === "mys2" && byMouse) $("card").focus({ preventScroll: true });
+    });
+  $("mys2").addEventListener("pointerdown", () => {
+    byMouse = true;
+  });
+  $("mys2").addEventListener("keydown", () => {
+    byMouse = false;
+  });
+  $("rep").addEventListener("change", (e) => {
+    S.rep = { ...S.rep, [aside]: +e.target.value };
+    if (full || (times() && rounds >= times())) {
+      rounds = 0;
+      full = false;
+    }
+    if (!V.on) $("vlab").textContent = idleLabel();
+    showRounds();
+  });
+  $("fat").addEventListener("change", (e) => {
+    const before = JSON.stringify(steps[S.i].paras);
+    S[S.rite ? "fatw" : "fat"] = e.target.checked;
+    build();
+    if (JSON.stringify(steps[S.i].paras) !== before && !S.done && !aside) render();
+    else save();
+  });
+  $("restart").addEventListener("click", () => {
+    SET.close();
+    jumpTo(0);
+  });
+
+  /* go to a part of the Rosary: the list, and the beads */
+  const starts = () =>
+    [
+      ["cross", "Opening prayers"],
+      ["p1", S.rite ? "Our Father, on the first big bead" : "The Creed, on the first big bead"],
+      ["s1", "Three small beads"],
+      ["p2"],
+      ["big1"],
+      ["big2"],
+      ["big3"],
+      ["big4"],
+      ["medal", "Closing prayers"],
+    ].map(([b, t]) => {
+      const i = steps.findIndex((s) => s.bead === b);
+      return { i, t: t || steps[i].where.split(",")[0] + ": " + steps[i].title };
+    });
+  $("goopen").addEventListener("click", openList);
+  function openList() {
+    const l = starts(),
+      at = S.done || aside ? -1 : l.findLastIndex((x) => x.i <= S.i);
+    $("golist").innerHTML =
+      (S.prev
+        ? `<li class="prev"><button type="button" data-i="prev"><span>Continue your earlier Rosary (${cap(S.prev.set)}), ${place(S.prev.i, S.prev.set)}</span></button></li>`
+        : "") +
+      l
+        .map(
+          (x, j) =>
+            `<li><button type="button" data-i="${x.i}"${j === at ? ' aria-current="true"' : ""}><span>${x.t}</span><small>${j === at ? "you are here" : ""}</small></button></li>`,
+        )
+        .join("") +
+      [
+        ["Prayers on their own", TRADITIONS[S.rite].prayers],
+        [TRADITIONS[S.rite].more.title, TRADITIONS[S.rite].more.prayers],
+      ]
+        .map(([h, ks]) =>
+          ks
+            .map(
+              (k, j) =>
+                `${j ? "" : `<li class="sub">${h}</li>`}<li><button type="button" data-i="${k}"${aside === k ? ' aria-current="true"' : ""}><span>${OTHER[k].title}</span><small>${aside === k ? "you are here" : ""}</small></button></li>`,
+            )
+            .join(""),
+        )
+        .join("");
+    GO.showModal();
+    $("golist").querySelector("[aria-current]")?.focus();
+  }
+  $("golist").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) {
+      GO.close();
+      b.dataset.i === "prev" ? resume() : OTHER[b.dataset.i] ? openOther(b.dataset.i) : jumpTo(+b.dataset.i);
+    }
+  });
+  /* beads too close together to hit one: the whole rosary is then a single button that opens the list */
+  const tiny = () => {
+    const m = svg.getScreenCTM();
+    return !m || m.a * 14 < (matchMedia("(pointer:coarse)").matches ? 24 : 12);
+  };
+  function beadMode() {
+    const one = !!aside || tiny(),
+      at = aside ? "" : place(S.i, S.set);
+    svg.setAttribute("role", aside ? "img" : one ? "button" : "group");
+    one && !aside ? svg.setAttribute("tabindex", "0") : svg.removeAttribute("tabindex");
+    svg.setAttribute(
+      "aria-label",
+      aside
+        ? `Prayer rope. ${rounds ? counted() : "Nothing counted yet"}`
+        : one
+          ? `Rosary${at && !S.done ? ", at " + at : ""}. Go to another part`
+          : "Rosary beads. Arrow keys move between beads, Enter goes to one.",
+    );
+    svg.querySelectorAll("[data-b]").forEach((el) => {
+      one ? el.setAttribute("aria-hidden", "true") : el.removeAttribute("aria-hidden");
+      el.setAttribute("tabindex", !one && el.dataset.b === stopBead ? "0" : "-1");
+    });
+  }
+  addEventListener("resize", beadMode);
+  const toBead = (id) => {
+    jumpTo(steps.findIndex((s) => s.bead === id));
+    $("card").focus({ preventScroll: true });
+  }; /* so the arrow keys move between prayers again */
+  svg.addEventListener("mousedown", (e) => e.preventDefault());
+  function nearest(e) {
+    /* the bead closest to the pointer */
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    let best = null,
+      d = 20;
+    for (const b of beads) {
+      const q = Math.hypot(p.x - b.x, b.cross ? Math.max(0, Math.abs(p.y - b.y) - 18) : p.y - b.y);
+      if (q < d) {
+        d = q;
+        best = b;
+      }
+    }
+    return best?.id;
+  }
+  /* show which bead a click would choose */
+  const hover = (id) => {
+    svg.querySelector(".hov")?.classList.remove("hov");
+    if (id) svg.querySelector(`[data-b="${id}"]`).classList.add("hov");
+    svg.style.cursor = id ? "pointer" : "";
+  };
+  svg.addEventListener("pointermove", (e) => hover(e.pointerType === "mouse" && !aside && !tiny() ? nearest(e) : ""));
+  svg.addEventListener("pointerleave", () => hover(""));
+  svg.addEventListener("click", (e) => {
+    if (aside) return;
+    if (tiny()) {
+      openList();
+      return;
+    }
+    const id =
+      (e.detail === 0 && e.target.closest("[data-b]")?.dataset.b) ||
+      nearest(e); /* detail 0: pressed by assistive technology */
+    if (id) toBead(id);
+  });
+  svg.addEventListener("keydown", (e) => {
+    if (e.target === svg && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      e.stopPropagation();
+      openList();
+      return;
+    }
+    const el = e.target.closest("[data-b]");
+    if (!el) return;
+    const at = seq.indexOf(el.dataset.b),
+      d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    const to = e.key === "Home" ? 0 : e.key === "End" ? seq.length - 1 : d ? at + d : null;
+    if (to != null) {
+      e.preventDefault();
+      svg.querySelector(`[data-b="${seq[to]}"]`)?.focus();
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toBead(el.dataset.b);
+    }
+  });
+  addEventListener("keydown", (e) => {
+    if (home || SET.open || GO.open || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("[data-b]")) return;
+    if (e.key === " " && e.target.closest?.("button")) return;
+    /* on the closed mysteries menu, Left and Right still move between prayers; Up and Down choose */
+    const menu = e.target.closest?.("select");
+    if (menu?.id === "rep") return;
+    if (menu) {
+      let open = false;
+      try {
+        open = menu.matches(":open");
+      } catch (x) {}
+      if (open || !/^Arrow(Left|Right)$/.test(e.key)) return;
+    }
+    const dir = { ArrowRight: 1, ArrowLeft: -1, PageDown: 1, PageUp: -1, " ": e.shiftKey ? -1 : 1 }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    /* Page Down and Space read on to the end of a long prayer before moving to the next one */
+    if (!e.key.startsWith("Arrow")) {
+      const c = pageScrolls() ? document.scrollingElement : $("card");
+      if (dir > 0 ? c.scrollTop + c.clientHeight < c.scrollHeight - 4 : c.scrollTop > 4) {
+        scrolled = Date.now();
+        c.scrollBy({ top: dir * c.clientHeight * (pageScrolls() ? 0.6 : 0.85) });
+        return;
+      }
+    }
+    if (e.repeat && (aside || !e.key.startsWith("Arrow"))) return; /* a held key stops at the end of the prayer */
+    if (aside && e.key.startsWith("Page")) return;
+    step(dir);
+  });
+
+  /* open where you were today; on a new day, or after finishing, begin that day's Rosary */
+  function start(d) {
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem("byzRosary") || "null");
+    } catch (e) {}
+    const live = d && typeof d.i === "number",
+      src = live ? d : saved;
+    if (src) S = { ...S, ...src };
+    S.rite = S.rite === 1 ? 1 : 0;
+    S.fs = Math.max(15, Math.min(39, +S.fs || 19));
+    if (!MYS[S.other?.set]) S.other = null; /* a damaged save */
+    const same = src?.day === today();
+    let open = (src && (src.aside === true ? "communion" : OTHER[src.aside] ? src.aside : "")) || "";
+    home = src ? src.home === true : true;
+    from = src?.from === "home" ? "home" : "";
+    if (open && tradOf(open) !== S.rite) {
+      open = "";
+      home = true;
+    }
+    if (!live && src && (src.done || !same)) home = true;
+    aside = live || same ? open : "";
+    front = home && !(same && src.front === false);
+    const tidy = () => {
+      if (!MYS[S.set]) S.set = DAY[new Date().getDay()];
+      build();
+      S.i = Math.max(0, Math.min(+S.i || 0, steps.length - 1));
+      if (!live && src && (S.done || !same)) {
+        const old = !S.done && S.i > 0 && S.i < steps.length - 1 ? { i: S.i, set: S.set } : null;
+        if (old && (!S.prev || old.i > 6)) S.prev = old; /* the newest one, unless it had hardly begun */
+        if (S.done && same) S.last ??= { day: src.day, set: S.set };
+        S.i = 0;
+        S.done = false;
+        S.set = DAY[new Date().getDay()];
+        build();
+      }
+      if (!S.prev || !MYS[S.prev.set] || !steps[S.prev.i]) S.prev = null;
+    };
+    if (aside) {
+      rounds = Math.max(0, +src.n || 0);
+      full = times() > 0 && rounds >= times();
+    }
+    tidy();
+    if (S.other) {
+      swap();
+      tidy();
+      swap();
+    }
+    S.vname = S.vname === "man" && MAN ? "man" : "";
+    $("vsel").value = S.vname; /* only the two recorded voices */
+    size();
+    drawRope();
+    render();
+    if (home) $("home").focus({ preventScroll: true }); /* so the scrolling keys work at once */
+  }
+  start({});
+}
