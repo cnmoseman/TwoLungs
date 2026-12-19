@@ -20,6 +20,8 @@ The name comes from St. John Paul II: "the Church must breathe with her two lung
 | **Calendar** | Feasts, fasts and seasons of the Byzantine Catholic year | Feasts, fasts and seasons of the Roman Catholic year in the United States |
 | **Art** | Historic icons | Historic Western paintings |
 
+- Short Learn pages, each with its Catholic sources: a first Rosary, East and West side by side, visiting the other tradition,
+  where the prayers came from, sacred art, and why there are two lungs
 - Remembers your place, and opens each day with that day's mysteries
 - Designed for the keyboard, screen readers, large text and small phones
 
@@ -32,6 +34,7 @@ index.html        page structure, settings and credits
 css/style.css     all styles
 js/app.js         prayers, rosary drawing, voice and navigation
 js/calendar.js    feast and fast dates, worked out for any year
+js/learn.js       the Learn pages and their sources
 js/count.js       GoatCounter page-view counter
 assets/art/       icons (east) and paintings (west)
 assets/audio/     voice clips and word timing (woman, man)

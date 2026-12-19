@@ -128,6 +128,15 @@
     ),
   ];
 
+  const FLEE = [
+    L(
+      "We flee",
+      " to the shelter of your mercy, O Virgin Mother of God. Do not reject our prayers of anguish, but free us from tribulations, O only pure and blessed one.",
+    ),
+    T(
+      "Most glorious, ever-virgin, Mother of God, receive our prayers and bring them to your Son and our God, that through you, He may save our souls.",
+    ),
+  ];
   /* hymn to the Mother of God: at the medal, and in the Liturgy of St. John Chrysostom */
   const TRULY = [
     L(
@@ -282,22 +291,7 @@
     decades(add, [rejoice], "Rejoice, O Virgin Theotokos", "Glory be", glory);
     const WE = "End of the Rosary, at the icon";
     add("medal", WE, "It is truly right", TRULY, null, "vladimir");
-    add(
-      "medal",
-      WE,
-      "We flee to your mercy",
-      [
-        L(
-          "We flee",
-          " to the shelter of your mercy, O Virgin Mother of God. Do not reject our prayers of anguish, but free us from tribulations, O only pure and blessed one.",
-        ),
-        T(
-          "Most glorious, ever-virgin, Mother of God, receive our prayers and bring them to your Son and our God, that through you, He may save our souls.",
-        ),
-      ],
-      null,
-      "vladimir",
-    );
+    add("medal", WE, "We flee to your mercy", FLEE, null, "vladimir");
     add(
       "medal",
       WE,
@@ -700,7 +694,9 @@
     from = ""; /* home = the list of all prayers is showing; from = "home" when the separate prayer was opened there */
   let cal = false /* the church calendar of one tradition, opened from its page */,
     day = 0 /* the day chosen there, as counted in calendar.js */,
-    toCal = false; /* the open prayer was opened from the calendar, so leaving it goes back there */
+    learn = "" /* the Learn pages: "all" is their list, or the id of the open one */,
+    via =
+      ""; /* the open prayer was opened from the calendar ("cal") or a Learn page (its id), so leaving it goes back there */
   let aside = ""; /* the key of the one that is open; the place in the Rosary is kept */
   const here = () => OTHER[aside] || steps[S.i];
   /* repeating a separate prayer: rounds prayed so far, and whether the chosen number has been reached */
@@ -717,7 +713,11 @@
           ? "Prayed once"
           : `Prayed ${rounds} times`;
   /* the badge, the beads and the buttons of a separate prayer: the beads are its prayer rope, fifty to a round */
-  const homeLabel = () => (home && !cal ? "Home" : toCal && aside ? "Calendar" : "All prayers");
+  const homeLabel = () => {
+    const to = home ? learn && learn !== "all" : (aside || !S.done) && via;
+    if (to) return to === "cal" ? "Calendar" : "Learn";
+    return home && !cal && !learn ? "Home" : "All prayers";
+  };
   function showRounds() {
     const one = times() === 1;
     $("count").hidden = !rounds;
@@ -1047,13 +1047,64 @@
     S.home = home;
     S.front = front;
     S.cal = cal;
-    S.toCal = toCal;
+    S.learn = learn;
+    S.via = via;
     S.calday = day;
     S.from = from;
     try {
       localStorage.setItem("byzRosary", JSON.stringify(S));
     } catch {}
+    trail();
   }
+  const TITLE = document.title;
+  /* the browser's Back button goes up one page, like the button in the header: one history entry per level */
+  const depth = () => {
+    if (home) return front ? 0 : cal || learn === "all" ? 2 : learn ? 3 : 1;
+    return (via === "cal" ? 3 : via ? 4 : 2) + (aside && from !== "home" ? 1 : 0);
+  };
+  let rising = false /* while Back is being answered */,
+    going = false; /* while the history catches up with a button */
+  function trail() {
+    if (rising || going) return;
+    const s = history.state?.levels,
+      d = depth();
+    if (!s) history.replaceState({ levels: [d] }, "");
+    else if (d > s.at(-1)) history.pushState({ levels: [...s, d] }, "");
+    else if (d < s.at(-1)) {
+      const to = Math.max(
+        0,
+        s.findLastIndex((x) => x <= d),
+      );
+      if (to === s.length - 1) history.replaceState({ levels: [d] }, "");
+      else {
+        going = true;
+        history.go(to - s.length + 1);
+      }
+    }
+  }
+  addEventListener("popstate", (e) => {
+    if (going) {
+      going = false;
+      trail();
+      return;
+    }
+    const d = e.state?.levels?.at(-1);
+    if (d == null) return;
+    const open = document.querySelector("dialog[open]");
+    if (open && d < depth()) {
+      open.close();
+      history.forward();
+      return;
+    }
+    if (d > depth() && e.state.levels.length > 1) {
+      history.back(); /* Forward: the page is not kept */
+      return;
+    }
+    rising = true;
+    for (let n = 0; depth() > d && n < 6; n++) up();
+    rising = false;
+    if (depth() !== d) history.replaceState({ levels: [...e.state.levels.slice(0, -1), depth()] }, "");
+  });
   /* the strip above the prayer: an offer to go back, or a message */
   let warned = false;
   let ret = null; /* where a jump started, so a second jump can still go back there */
@@ -1189,13 +1240,26 @@
     if (!h.firstChild)
       h.innerHTML = `<h2 id="hometitle" tabindex="-1"></h2>
  <div class="which" role="group" aria-labelledby="hometitle">${[1, 0].map((j) => `<button type="button" data-trad="${j}"><span class="lung"><img src="${LUNGS}" alt=""></span><span><span class="name">${TRADITIONS[j].title}</span><small></small></span></button>`).join("")}</div>
- <div class="trad"></div><div class="calendar"></div>`;
+ <div class="trad"></div><div class="calendar"></div><div class="learn"></div>`;
     h.classList.toggle("front", front);
+    h.classList.toggle("learning", !!learn);
     h.querySelector(".which").hidden = !front;
-    h.querySelector(".trad").hidden = front || cal;
+    h.querySelector(".trad").hidden = front || cal || !!learn;
     h.querySelector(".calendar").hidden = !cal;
-    $("hometitle").textContent = front ? "Choose Western or Eastern prayers" : cal ? t.calendar : t.title;
-    h.querySelector(".calendar").innerHTML = "";
+    h.querySelector(".learn").hidden = !learn;
+    $("hometitle").textContent = front
+      ? "Choose Western or Eastern prayers"
+      : cal
+        ? t.calendar
+        : learn
+          ? LEARN.find((a) => a.id === learn)?.title || "Learn"
+          : t.title;
+    h.querySelector(".calendar").innerHTML = h.querySelector(".learn").innerHTML = "";
+    if (learn) {
+      h.querySelector(".trad").innerHTML = "";
+      renderLearn();
+      return;
+    }
     if (cal) {
       h.querySelector(".trad").innerHTML = "";
       renderCalendar();
@@ -1211,7 +1275,7 @@
     }
     const now = YEAR.of(n, YEAR.parts(todayNum()).y);
     h.querySelector(".trad").innerHTML =
-      `<button type="button" class="opencal" data-cal>${CALICON}<span><b>${t.calendar}</b><small>Today: ${cap((now.on.get(todayNum())?.[0].t || now.season(todayNum())).split(":")[0])}</small></span></button>
+      `<div class="guides"><button type="button" class="opencal" data-cal>${CALICON}<span><b>${t.calendar}</b><small>Today: ${cap((now.on.get(todayNum())?.[0].t || now.season(todayNum())).split(":")[0])}</small></span></button><button type="button" class="opencal" data-learn="all">${BOOKICON}<span><b>Learn</b><small>First Rosary, sacred art, East and West</small></span></button></div>
  <div class="feat"><figure><div class="frame"><span><img src="${IMG[ic]}" alt=""></span></div><figcaption>${caption(ic)}</figcaption></figure>
  <div><h3>${t.rosary}</h3><p>${mid ? `The ${cap(S.set)} mysteries. You are at ${place(S.i, S.set)}.` : prayed ? `You prayed the ${cap(prayed)} mysteries today.` : `The ${cap(S.set)} mysteries. ${t.time}`}</p></div>
  <div class="acts"><button type="button" class="main" data-open="rosary">${mid ? "Continue the Rosary" : prayed ? "Pray again" : "Begin the Rosary"}</button>${p ? `<button type="button" data-open="prev">Continue your earlier Rosary (${cap(p.set)}), ${place(p.i, p.set)}</button>` : ""}</div></div>
@@ -1229,6 +1293,8 @@
   };
   const CALICON =
     '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3v5M16 3v5M12 12.5v5M9.8 14.4h4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  const BOOKICON =
+    '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.7v13.6c3.5-.2 6.5.3 8.5 1.8 2-1.5 5-2 8.5-1.8V4.7C17 4.5 14 5 12 6.5zM12 6.5v13.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
   const said = (n, o) => new Date(n * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", ...o });
   const LONG = { weekday: "long", month: "long", day: "numeric", year: "numeric" },
     SHORT = { weekday: "short", month: "short", day: "numeric" };
@@ -1306,6 +1372,41 @@
       fit = () => frameIcon(im, pic);
     if (im) im.complete && im.naturalWidth ? fit() : (im.onload = fit);
   }
+  /* the Learn pages: their list, or one of them with its pictures and sources */
+  const LEARN = window.LEARN;
+  function renderLearn() {
+    const at = LEARN.findIndex((a) => a.id === learn),
+      box = $("home").querySelector(".learn"),
+      row = (a) =>
+        `<li><button type="button" data-learn="${a.id}">${thumb(a.ic[S.rite])}<span><b>${a.title}</b><small>${a.sub}</small></span></button></li>`;
+    if (at < 0) {
+      box.innerHTML = `<ul class="singles">${LEARN.map(row).join("")}</ul>`;
+      return;
+    }
+    const a = LEARN[at].of(S.rite),
+      next = LEARN[at + 1];
+    const text = (ps) =>
+      `<blockquote>${ps.map((x) => `<p>${x.l ? `<span class="lead">${x.l}</span>` : ""}${x.t}</p>`).join("")}</blockquote>`;
+    box.innerHTML = `<article>${a.html.replace("{{jesus}}", text(OTHER.jesus.paras)).replace("{{flee}}", text(FLEE))}${a.look
+      .map(
+        ([k, t]) =>
+          `<figure class="look"><div class="frame"><span><img src="${IMG[k]}" alt=""></span></div><figcaption><p>${t}</p>${caption(k)}</figcaption></figure>`,
+      )
+      .join("")}
+ <section class="src"><h3>Sources</h3><p>These open in a new tab.</p><ul>${a.src.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></section>
+ ${next ? `<nav aria-label="More to read"><h3>Read next</h3><ul class="singles">${row(next)}</ul></nav>` : `<button type="button" class="fit" data-open="rosary">Pray the Rosary</button>`}</article>`;
+  }
+  function openLearn(k) {
+    const was = learn;
+    learn = k;
+    render();
+    $("home").scrollTop = 0;
+    scrollTo(0, 0);
+    const b = $("home").querySelector(
+      k ? (was && k === "all" ? `[data-learn="${was}"]` : "#hometitle") : '[data-learn="all"]',
+    );
+    (b || $("hometitle")).focus({ preventScroll: !(was && k === "all") });
+  }
   /* choose a day, and keep the keyboard where it was */
   function toDay(n, focus) {
     const [lo, hi] = calRange();
@@ -1355,9 +1456,11 @@
       $("rate").value = String(S.rate || 0.9);
       $("lead").value = String(lead());
       renderHome();
+      document.title = front ? TITLE : `${$("hometitle").textContent} | Two Lungs`;
       save();
       return;
     }
+    document.title = TITLE;
     if (was) shown = false;
     S.i = Math.max(0, Math.min(S.i, steps.length - 1));
     const s = here(),
@@ -1880,9 +1983,11 @@
     }
   }
   function goHome() {
-    const k = aside;
-    cal = toCal && !!k;
-    toCal = false;
+    const k = aside || "rosary",
+      back = aside || !S.done ? via : ""; /* a finished Rosary goes to the list of prayers */
+    cal = back === "cal";
+    learn = cal ? "" : back;
+    via = "";
     if (V.on) setVoice(false);
     leave();
     offer();
@@ -1895,7 +2000,12 @@
       $("home").querySelector(".day .fit").focus();
       return;
     }
-    ((k && from === "home" && $("home").querySelector(`[data-open="${k}"]`)) || $("hometitle")).focus();
+    if (learn) {
+      const b = $("home").querySelector(`.learn [data-open="${k}"]`);
+      (b || $("hometitle")).focus();
+      return;
+    }
+    ((k !== "rosary" && from === "home" && $("home").querySelector(`[data-open="${k}"]`)) || $("hometitle")).focus();
   }
   function goFront() {
     front = true;
@@ -1905,7 +2015,9 @@
     $("home").querySelector(`[data-trad="${S.rite}"]`).focus();
   }
   function openRosary() {
+    via = learn;
     home = cal = false;
+    learn = "";
     if (S.done) begin();
     else render();
   }
@@ -1914,9 +2026,10 @@
     offer();
     if (!aside) {
       from = home ? "home" : "";
-      toCal = cal;
+      if (home) via = cal ? "cal" : learn;
     }
     home = cal = false;
+    learn = "";
     if (k !== aside) {
       rounds = 0;
       full = heard = false;
@@ -1943,6 +2056,7 @@
   function put(p) {
     if (aside) leave();
     home = cal = false;
+    learn = "";
     S.done = false;
     S.i = p.i;
     if (S.set !== p.set) {
@@ -1952,7 +2066,7 @@
     render();
   }
   function jumpTo(i) {
-    const was = ret || { i: S.i, set: S.set, done: S.done, aside, from, toCal, rounds, full };
+    const was = ret || { i: S.i, set: S.set, done: S.done, aside, from, via, rounds, full };
     put({ i, set: S.set });
     if (!was.aside && (was.i === i || was.done)) {
       offer();
@@ -1972,7 +2086,7 @@
         S.set = was.set;
         build();
         openOther(was.aside);
-        ({ from, toCal, rounds, full } = was);
+        ({ from, via, rounds, full } = was);
         render();
       },
     );
@@ -2015,7 +2129,12 @@
     $("vmsg").textContent = "";
   });
   $("setopen").addEventListener("click", () => SET.showModal());
-  $("gohome").addEventListener("click", () => (cal ? openCalendar(false) : home ? goFront() : goHome()));
+  const goUp = () =>
+    cal ? openCalendar(false) : home && learn ? openLearn(learn === "all" ? "" : "all") : home ? goFront() : goHome();
+  $("gohome").addEventListener("click", goUp);
+  function up() {
+    !home && aside && from !== "home" ? exit() : goUp();
+  }
   $("home").addEventListener("click", (e) => {
     const tb = e.target.closest("[data-trad]");
     if (tb) {
@@ -2029,6 +2148,11 @@
     }
     if (e.target.closest("[data-cal]")) {
       openCalendar(true);
+      return;
+    }
+    const l = e.target.closest("[data-learn]");
+    if (l) {
+      openLearn(l.dataset.learn);
       return;
     }
     const turn = e.target.closest("[data-go]"),
@@ -2324,7 +2448,9 @@
     aside = live || same ? open : "";
     front = home && !(same && src.front === false);
     cal = home && !front && src?.cal === true;
-    toCal = same && !home && !!aside && src.toCal === true;
+    const topic = (k) => (window.LEARN.some((a) => a.id === k) ? k : "");
+    learn = home && !front && !cal ? (src?.learn === "all" ? "all" : topic(src?.learn)) : "";
+    via = same && !home ? (src.via === "cal" ? "cal" : topic(src.via)) : "";
     day = same && Number.isInteger(src.calday) ? src.calday : 0;
     const tidy = () => {
       if (!MYS[S.set]) S.set = DAY[new Date().getDay()];
