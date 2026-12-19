@@ -544,8 +544,10 @@ figure img {
 [data-trad="0"] .lung img {
   margin-left: -100%;
 }
+/* one word to a line, so both names always look alike */
 .which .name {
   display: inline-block;
+  width: min-content;
   padding: 6px 0;
   border-bottom: 3px solid transparent;
 }
