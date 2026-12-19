@@ -771,8 +771,8 @@ figure img {
 .guides {
   grid-column: 1/-1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px min(5vw, 64px);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 16px;
   margin-bottom: 20px;
 }
 @media (max-width: 559px) {
@@ -780,7 +780,11 @@ figure img {
     display: none;
   }
   .guides {
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
+  }
+  .guides > :last-child {
+    grid-column: 1/-1;
   }
 }
 .opencal {
@@ -1229,6 +1233,26 @@ figure img {
 }
 #home .learn article > .fit {
   margin-top: 4px;
+}
+#home .learn .fit + p:not(.help) {
+  margin-top: 18px;
+}
+#home .learn .where {
+  margin: 0 0 10px;
+  font: 400 max(15px, calc(var(--ctl) * 0.9))/1.4 var(--ui);
+  color: var(--soft);
+}
+#home .learn .help {
+  margin: 24px 0;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: var(--wash);
+  font: 400 max(17px, calc(var(--fs) * 0.95))/1.5 var(--ui);
+}
+.learn li small {
+  display: block;
+  font: 400 max(15px, 0.75em)/1.4 var(--ui);
+  color: var(--soft);
 }
 /* the two sides in a table: West on the left, as on the main page */
 .sides {
@@ -1726,6 +1750,43 @@ footer button {
     text-wrap: wrap;
   }
   body.bigpic:not(.aside) .rope .medcap {
+    display: none;
+  }
+}
+/* a prayer that is not part of a Rosary: only its picture, without the beads */
+.plain .rope :is([data-b], .chain, #halo),
+.plain figure {
+  display: none;
+}
+.plain .rope svg {
+  height: clamp(96px, 17dvh, 150px);
+}
+.plain.bigpic .card .medcap {
+  display: block;
+}
+@media (max-height: 500px) and (min-width: 560px) {
+  .plain .rope svg {
+    height: auto;
+    width: min(100%, 100dvh - 150px);
+  }
+}
+@media (min-width: 760px) and (min-height: 501px) {
+  .plain .rope {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .plain .rope svg {
+    height: auto;
+    width: min(88%, 100dvh - 290px, 460px);
+  }
+  .plain .rope .medcap {
+    position: static;
+    width: auto;
+    max-width: 320px;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .plain.bigpic .card .medcap {
     display: none;
   }
 }

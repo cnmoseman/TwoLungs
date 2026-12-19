@@ -672,6 +672,191 @@
         ),
       ],
     },
+    /* for hard moments: the pages are in moments.js */
+    flee: {
+      title: "We Flee to Your Mercy",
+      where: "To the Mother of God, also prayed in the Eastern Rosary.",
+      ic: "annunciation",
+      rep: 1,
+      paras: FLEE,
+    },
+    psalm90: {
+      title: "Psalm 90",
+      where:
+        "He that dwelleth in the aid of the most High. Psalm 91 in most modern Bibles; verses 1, 2, 4, 5, 10, 11 and 14 to 16.",
+      ic: "agony",
+      rep: 1,
+      paras: [
+        L(
+          "He that dwelleth",
+          " in the aid of the most High, shall abide under the protection of the God of Jacob. He shall say to the Lord: Thou art my protector, and my refuge: my God, in him will I trust.",
+        ),
+        T(
+          "He will overshadow thee with his shoulders: and under his wings thou shalt trust. His truth shall compass thee with a shield: thou shalt not be afraid of the terror of the night.",
+        ),
+        T(
+          "There shall no evil come to thee: nor shall the scourge come near thy dwelling. For he hath given his angels charge over thee; to keep thee in all thy ways.",
+        ),
+        T(
+          "Because he hoped in me I will deliver him: I will protect him because he hath known my name. He shall cry to me, and I will hear him: I am with him in tribulation, I will deliver him, and I will glorify him. I will fill him with length of days; and I will shew him my salvation.",
+        ),
+      ],
+    },
+    psalm142: {
+      title: "Psalm 142",
+      where: "Hear, O Lord, my prayer. Psalm 143 in most modern Bibles; verses 1, 4, 6 to 8, 10 and 11.",
+      ic: "carrying",
+      rep: 1,
+      paras: [
+        L("Hear, O Lord,", " my prayer: give ear to my supplication in thy truth: hear me in thy justice."),
+        T("And my spirit is in anguish within me: my heart within me is troubled."),
+        T(
+          "I stretched forth my hands to thee: my soul is as earth without water unto thee. Hear me speedily, O Lord: my spirit hath fainted away. Turn not away thy face from me, lest I be like unto them that go down into the pit.",
+        ),
+        T(
+          "Cause me to hear thy mercy in the morning; for in thee have I hoped. Make the way known to me, wherein I should walk: for I have lifted up my soul to thee. Teach me to do thy will, for thou art my God. Thy good spirit shall lead me into the right land: for thy name’s sake, O Lord, thou wilt quicken me in thy justice. Thou wilt bring my soul out of trouble.",
+        ),
+      ],
+    },
+    psalm129: {
+      title: "Psalm 129",
+      where: "Out of the depths. Psalm 130 in most modern Bibles.",
+      ic: "ascension",
+      rep: 1,
+      paras: [
+        L(
+          "Out of the depths",
+          " I have cried to thee, O Lord: Lord, hear my voice. Let thy ears be attentive to the voice of my supplication.",
+        ),
+        T(
+          "If thou, O Lord, wilt mark iniquities: Lord, who shall stand it. For with thee there is merciful forgiveness: and by reason of thy law, I have waited for thee, O Lord. My soul hath relied on his word: my soul hath hoped in the Lord.",
+        ),
+        T("From the morning watch even until night, let Israel hope in the Lord."),
+        T(
+          "Because with the Lord there is mercy: and with him plentiful redemption. And he shall redeem Israel from all his iniquities.",
+        ),
+      ],
+    },
+    simeon: {
+      title: "The Canticle of Simeon",
+      where: "Luke 2:29 to 32.",
+      ic: "dormition",
+      rep: 1,
+      paras: [
+        L(
+          "Now",
+          " thou dost dismiss thy servant, O Lord, according to thy word in peace: because my eyes have seen thy salvation, which thou hast prepared before the face of all peoples: a light to the revelation of the Gentiles and the glory of thy people Israel.",
+        ),
+      ],
+    },
+    psalm117: {
+      title: "Psalm 117",
+      where: "Give praise to the Lord. Psalm 118 in most modern Bibles; verses 1, 5, 6, 13, 14, 24, 28 and 29.",
+      ic: "cana",
+      rep: 1,
+      paras: [
+        L("Give praise", " to the Lord, for he is good: for his mercy endureth for ever."),
+        T(
+          "In my trouble I called upon the Lord: and the Lord heard me, and enlarged me. The Lord is my helper: I will not fear what man can do unto me.",
+        ),
+        T(
+          "Being pushed I was overturned that I might fall: but the Lord supported me. The Lord is my strength and my praise: and he is become my salvation.",
+        ),
+        T("This is the day which the Lord hath made: let us be glad and rejoice therein."),
+        T(
+          "Thou art my God, and I will praise thee: thou art my God, and I will exalt thee. I will praise thee, because thou hast heard me, and art become my salvation. O praise ye the Lord, for he is good: for his mercy endureth for ever.",
+        ),
+      ],
+    },
+    memorare: {
+      title: "The Memorare",
+      where: "To the Virgin Mary, for her help.",
+      ic: "w_madonna",
+      rep: 1,
+      paras: [
+        L(
+          "Remember,",
+          " O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession, was left unaided.",
+        ),
+        T(
+          "Inspired by this confidence I fly unto thee, O Virgin of virgins, my Mother. To thee do I come, before thee I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in thy mercy hear and answer me. Amen.",
+        ),
+      ],
+    },
+    protection: {
+      title: "Under Your Protection",
+      where: "The oldest known prayer to Mary for help.",
+      ic: "w_cana",
+      rep: 1,
+      paras: [
+        L(
+          "We fly",
+          " to thy protection, O holy Mother of God. Despise not our petitions in our necessities, but deliver us always from all dangers, O glorious and blessed Virgin.",
+        ),
+      ],
+    },
+    psalm22: {
+      title: "Psalm 22",
+      where: "The Lord ruleth me. Psalm 23 in most modern Bibles.",
+      ic: "w_baptism",
+      rep: 1,
+      paras: [
+        L(
+          "The Lord",
+          " ruleth me: and I shall want nothing. He hath set me in a place of pasture. He hath brought me up, on the water of refreshment: he hath converted my soul. He hath led me on the paths of justice, for his own name’s sake.",
+        ),
+        T(
+          "For though I should walk in the midst of the shadow of death, I will fear no evils, for thou art with me. Thy rod and thy staff, they have comforted me.",
+        ),
+        T(
+          "Thou hast prepared a table before me against them that afflict me. Thou hast anointed my head with oil; and my chalice which inebriateth me, how goodly is it! And thy mercy will follow me all the days of my life. And that I may dwell in the house of the Lord unto length of days.",
+        ),
+      ],
+    },
+    eternalrest: {
+      title: "Eternal Rest",
+      where: "For those who have died.",
+      ic: "w_resurrection",
+      rep: 1,
+      paras: [
+        L(
+          "Eternal rest",
+          " grant unto them, O Lord, and let perpetual light shine upon them. May they rest in peace. Amen.",
+        ),
+      ],
+    },
+    holyfamily: {
+      title: "Jesus, Mary, and Joseph",
+      where: "For a peaceful death.",
+      ic: "w_presentation",
+      rep: 1,
+      paras: [
+        L("Jesus, Mary, and Joseph,", " I give you my heart and my soul."),
+        T("Jesus, Mary, and Joseph, assist me in my last agony."),
+        T("Jesus, Mary, and Joseph, may I breathe forth my soul in peace with you."),
+      ],
+    },
+    magnificat: {
+      title: "The Magnificat",
+      where: "Mary’s song of praise, Luke 1:46 to 55.",
+      ic: "w_visitation",
+      rep: 1,
+      paras: [
+        L("My soul", " doth magnify the Lord. And my spirit hath rejoiced in God my Saviour."),
+        T(
+          "Because he hath regarded the humility of his handmaid: for behold from henceforth all generations shall call me blessed. Because he that is mighty hath done great things to me: and holy is his name.",
+        ),
+        T(
+          "And his mercy is from generation unto generations, to them that fear him. He hath shewed might in his arm: he hath scattered the proud in the conceit of their heart.",
+        ),
+        T(
+          "He hath put down the mighty from their seat and hath exalted the humble. He hath filled the hungry with good things: and the rich he hath sent empty away.",
+        ),
+        T(
+          "He hath received Israel his servant, being mindful of his mercy. As he spoke to our fathers: to Abraham and to his seed for ever.",
+        ),
+      ],
+    },
   };
   for (const o of Object.values(OTHER)) {
     const seen = {},
@@ -694,11 +879,16 @@
     from = ""; /* home = the list of all prayers is showing; from = "home" when the separate prayer was opened there */
   let cal = false /* the church calendar of one tradition, opened from its page */,
     day = 0 /* the day chosen there, as counted in calendar.js */,
-    learn = "" /* the Learn pages: "all" is their list, or the id of the open one */,
+    learn = "" /* the Learn and Hard Moments pages: "all" or "hard" is their list, or the id of the open one */,
     via =
       ""; /* the open prayer was opened from the calendar ("cal") or a Learn page (its id), so leaving it goes back there */
   let aside = ""; /* the key of the one that is open; the place in the Rosary is kept */
   const here = () => OTHER[aside] || steps[S.i];
+  /* the separate prayers that are also part of a Rosary: only these show the beads, the others just the picture */
+  const ONBEADS = new Set(
+    "rejoice father creed trisagion truly flee hailmary wfather wglory queen apostles".split(" "),
+  );
+  const plain = () => !!aside && !ONBEADS.has(aside);
   /* repeating a separate prayer: rounds prayed so far, and whether the chosen number has been reached */
   let rounds = 0,
     full = false,
@@ -712,10 +902,16 @@
         : rounds === 1
           ? "Prayed once"
           : `Prayed ${rounds} times`;
-  /* the badge, the beads and the buttons of a separate prayer: the beads are its prayer rope, fifty to a round */
+  /* the badge, the beads and the buttons of a separate prayer: the beads, where shown, count fifty to a round */
+  const LEARN = window.LEARN,
+    MOMENTS = window.MOMENTS,
+    PAGES = [...LEARN, ...MOMENTS];
+  const LISTS = { all: "Learn", hard: "Hard Moments" };
+  const isList = (k) => k in LISTS,
+    listOf = (k) => (MOMENTS.some((a) => a.id === k) ? "hard" : "all");
   const homeLabel = () => {
-    const to = home ? learn && learn !== "all" : (aside || !S.done) && via;
-    if (to) return to === "cal" ? "Calendar" : "Learn";
+    const to = home ? !isList(learn) && learn : (aside || !S.done) && via;
+    if (to) return to === "cal" ? "Calendar" : LISTS[listOf(to)];
     return home && !cal && !learn ? "Home" : "All prayers";
   };
   function showRounds() {
@@ -906,8 +1102,8 @@
   const svg = document.getElementById("svg");
   function drawRope() {
     let h = `<defs><radialGradient id="bg" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="var(--pearl1)"/><stop offset=".45" stop-color="var(--pearl2)"/><stop offset="1" stop-color="var(--goldd)"/></radialGradient></defs>`;
-    h += `<circle cx="${CX}" cy="${CY}" r="${RAD}" fill="none" stroke="var(--goldd)" stroke-width="1.3"/>`;
-    h += `<line x1="${CX}" y1="${CY + RAD}" x2="${CX}" y2="394" stroke="var(--goldd)" stroke-width="1.3"/>`;
+    h += `<circle class="chain" cx="${CX}" cy="${CY}" r="${RAD}" fill="none" stroke="var(--goldd)" stroke-width="1.3"/>`;
+    h += `<line class="chain" x1="${CX}" y1="${CY + RAD}" x2="${CX}" y2="394" stroke="var(--goldd)" stroke-width="1.3"/>`;
     h += icon;
     h += `<circle id="halo" r="13" fill="var(--gold2)" opacity=".35"/>`;
     for (const b of beads) {
@@ -1059,7 +1255,7 @@
   const TITLE = document.title;
   /* the browser's Back button goes up one page, like the button in the header: one history entry per level */
   const depth = () => {
-    if (home) return front ? 0 : cal || learn === "all" ? 2 : learn ? 3 : 1;
+    if (home) return front ? 0 : cal || isList(learn) ? 2 : learn ? 3 : 1;
     return (via === "cal" ? 3 : via ? 4 : 2) + (aside && from !== "home" ? 1 : 0);
   };
   let rising = false /* while Back is being answered */,
@@ -1187,6 +1383,10 @@
         note: "St. John Chrysostom’s Liturgy is the usual one; St. Basil’s is prayed about ten times a year, mostly in Lent and Holy Week. The people’s prayers are the same except where marked. The Our Father, Nicene Creed and Prayer Before Communion above belong to both.",
         prayers: ["onlybegotten", "trisagion", "cherubic", "sabaoth", "truly", "rejoices", "truelight", "mouths"],
       },
+      hard: {
+        title: "Prayers for hard moments",
+        prayers: ["flee", "psalm90", "psalm142", "psalm129", "simeon", "psalm117"],
+      },
     },
     {
       title: "Western Prayers",
@@ -1203,6 +1403,10 @@
         note: "In the order they are prayed. The Our Father and the Apostles’ Creed above are also prayed at Mass.",
         prayers: ["confiteor", "gloria", "wcreed", "sanctus", "agnus", "worthy"],
       },
+      hard: {
+        title: "Prayers for hard moments",
+        prayers: ["memorare", "protection", "psalm22", "eternalrest", "holyfamily", "magnificat"],
+      },
     },
   ];
   /* the large picture on each page, by mysteries: never the same on both sides, and never one of the small ones on its own page. The Western ones all show Jesus */
@@ -1210,7 +1414,7 @@
     { joyful: "nativity", sorrowful: "agony", glorious: "ascension", luminous: "cana" },
     { joyful: "w_presentation", sorrowful: "w_carrying", glorious: "w_resurrection", luminous: "w_baptism" },
   ];
-  const tradOf = (k) => TRADITIONS.findIndex((t) => t.prayers.includes(k) || t.more.prayers.includes(k));
+  const tradOf = (k) => TRADITIONS.findIndex((t) => [t, t.more, t.hard].some((l) => l.prayers.includes(k)));
   const rows = (ks) =>
     `<ul class="singles">${ks.map((k) => `<li><button type="button" data-open="${k}">${thumb(OTHER[k].ic)}<span><b>${OTHER[k].title}</b><small>${OTHER[k].where}</small></span></button></li>`).join("")}</ul>`;
   function thumb(k) {
@@ -1252,7 +1456,7 @@
       : cal
         ? t.calendar
         : learn
-          ? LEARN.find((a) => a.id === learn)?.title || "Learn"
+          ? LISTS[learn] || PAGES.find((a) => a.id === learn).title
           : t.title;
     h.querySelector(".calendar").innerHTML = h.querySelector(".learn").innerHTML = "";
     if (learn) {
@@ -1275,7 +1479,7 @@
     }
     const now = YEAR.of(n, YEAR.parts(todayNum()).y);
     h.querySelector(".trad").innerHTML =
-      `<div class="guides"><button type="button" class="opencal" data-cal>${CALICON}<span><b>${t.calendar}</b><small>Today: ${cap((now.on.get(todayNum())?.[0].t || now.season(todayNum())).split(":")[0])}</small></span></button><button type="button" class="opencal" data-learn="all">${BOOKICON}<span><b>Learn</b><small>First Rosary, sacred art, East and West</small></span></button></div>
+      `<div class="guides"><button type="button" class="opencal" data-cal>${CALICON}<span><b>${t.calendar}</b><small>Today: ${cap((now.on.get(todayNum())?.[0].t || now.season(todayNum())).split(":")[0])}</small></span></button><button type="button" class="opencal" data-learn="all">${BOOKICON}<span><b>Learn</b><small>First Rosary, sacred art, East and West</small></span></button><button type="button" class="opencal" data-learn="hard">${HEARTICON}<span><b>Hard Moments</b><small>Anxiety, sickness, grief and dying</small></span></button></div>
  <div class="feat"><figure><div class="frame"><span><img src="${IMG[ic]}" alt=""></span></div><figcaption>${caption(ic)}</figcaption></figure>
  <div><h3>${t.rosary}</h3><p>${mid ? `The ${cap(S.set)} mysteries. You are at ${place(S.i, S.set)}.` : prayed ? `You prayed the ${cap(prayed)} mysteries today.` : `The ${cap(S.set)} mysteries. ${t.time}`}</p></div>
  <div class="acts"><button type="button" class="main" data-open="rosary">${mid ? "Continue the Rosary" : prayed ? "Pray again" : "Begin the Rosary"}</button>${p ? `<button type="button" data-open="prev">Continue your earlier Rosary (${cap(p.set)}), ${place(p.i, p.set)}</button>` : ""}</div></div>
@@ -1295,6 +1499,8 @@
     '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3v5M16 3v5M12 12.5v5M9.8 14.4h4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
   const BOOKICON =
     '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.7v13.6c3.5-.2 6.5.3 8.5 1.8 2-1.5 5-2 8.5-1.8V4.7C17 4.5 14 5 12 6.5zM12 6.5v13.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+  const HEARTICON =
+    '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 20C6 15.5 3.5 12.3 3.5 8.9A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 8.5 1.7C20.5 12.3 18 15.5 12 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
   const said = (n, o) => new Date(n * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", ...o });
   const LONG = { weekday: "long", month: "long", day: "numeric", year: "numeric" },
     SHORT = { weekday: "short", month: "short", day: "numeric" };
@@ -1373,28 +1579,37 @@
     if (im) im.complete && im.naturalWidth ? fit() : (im.onload = fit);
   }
   /* the Learn pages: their list, or one of them with its pictures and sources */
-  const LEARN = window.LEARN;
   function renderLearn() {
-    const at = LEARN.findIndex((a) => a.id === learn),
+    const list = isList(learn) ? learn : listOf(learn),
+      all = list === "hard" ? MOMENTS : LEARN,
+      at = all.findIndex((a) => a.id === learn),
       box = $("home").querySelector(".learn"),
       row = (a) =>
         `<li><button type="button" data-learn="${a.id}">${thumb(a.ic[S.rite])}<span><b>${a.title}</b><small>${a.sub}</small></span></button></li>`;
     if (at < 0) {
-      box.innerHTML = `<ul class="singles">${LEARN.map(row).join("")}</ul>`;
+      box.innerHTML = `<ul class="singles">${all.map(row).join("")}</ul>`;
       return;
     }
-    const a = LEARN[at].of(S.rite),
-      next = LEARN[at + 1];
+    const a = all[at].of(S.rite),
+      next = list === "all" && all[at + 1];
     const text = (ps) =>
       `<blockquote>${ps.map((x) => `<p>${x.l ? `<span class="lead">${x.l}</span>` : ""}${x.t}</p>`).join("")}</blockquote>`;
-    box.innerHTML = `<article>${a.html.replace("{{jesus}}", text(OTHER.jesus.paras)).replace("{{flee}}", text(FLEE))}${a.look
+    box.innerHTML = `<article>${a.html
+      .replace("{{jesus}}", text(OTHER.jesus.paras))
+      .replace("{{flee}}", text(FLEE))
+      .replace(
+        /\[\[(\w+)\]\]/g,
+        (_, k) =>
+          `<h3>${OTHER[k].title}</h3><p class="where">${OTHER[k].where}</p>${text(OTHER[k].paras)}<button type="button" class="fit" data-open="${k}">Pray: ${OTHER[k].title}</button>`,
+      )}${a.look
       .map(
         ([k, t]) =>
           `<figure class="look"><div class="frame"><span><img src="${IMG[k]}" alt=""></span></div><figcaption><p>${t}</p>${caption(k)}</figcaption></figure>`,
       )
       .join("")}
+ ${a.links?.length ? `<section class="src"><h3>More prayers on other sites</h3><p>These open in a new tab.</p><ul>${a.links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></section>` : ""}
  <section class="src"><h3>Sources</h3><p>These open in a new tab.</p><ul>${a.src.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></section>
- ${next ? `<nav aria-label="More to read"><h3>Read next</h3><ul class="singles">${row(next)}</ul></nav>` : `<button type="button" class="fit" data-open="rosary">Pray the Rosary</button>`}</article>`;
+ ${next ? `<nav aria-label="More to read"><h3>Read next</h3><ul class="singles">${row(next)}</ul></nav>` : list === "hard" ? "" : `<button type="button" class="fit" data-open="rosary">Pray the Rosary</button>`}</article>`;
   }
   function openLearn(k) {
     const was = learn;
@@ -1403,9 +1618,9 @@
     $("home").scrollTop = 0;
     scrollTo(0, 0);
     const b = $("home").querySelector(
-      k ? (was && k === "all" ? `[data-learn="${was}"]` : "#hometitle") : '[data-learn="all"]',
+      k ? (was && isList(k) ? `[data-learn="${was}"]` : "#hometitle") : `[data-learn="${was}"]`,
     );
-    (b || $("hometitle")).focus({ preventScroll: !(was && k === "all") });
+    (b || $("hometitle")).focus({ preventScroll: !(was && isList(k)) });
   }
   /* choose a day, and keep the keyboard where it was */
   function toDay(n, focus) {
@@ -1439,6 +1654,11 @@
   function render() {
     document.body.classList.toggle("west", !!S.rite);
     document.body.classList.toggle("aside", !!aside);
+    document.body.classList.toggle("plain", plain());
+    svg.setAttribute(
+      "viewBox",
+      plain() ? "48 38 204 204" : "0 0 300 436",
+    ); /* only the round picture, or all of the rosary */
     if (svg.dataset.rite !== String(S.rite)) {
       drawRope();
       svg.dataset.rite = S.rite;
@@ -2130,7 +2350,13 @@
   });
   $("setopen").addEventListener("click", () => SET.showModal());
   const goUp = () =>
-    cal ? openCalendar(false) : home && learn ? openLearn(learn === "all" ? "" : "all") : home ? goFront() : goHome();
+    cal
+      ? openCalendar(false)
+      : home && learn
+        ? openLearn(isList(learn) ? "" : listOf(learn))
+        : home
+          ? goFront()
+          : goHome();
   $("gohome").addEventListener("click", goUp);
   function up() {
     !home && aside && from !== "home" ? exit() : goUp();
@@ -2292,6 +2518,7 @@
       [
         ["Prayers on their own", TRADITIONS[S.rite].prayers],
         [TRADITIONS[S.rite].more.title, TRADITIONS[S.rite].more.prayers],
+        [TRADITIONS[S.rite].hard.title, TRADITIONS[S.rite].hard.prayers],
       ]
         .map(([h, ks]) =>
           ks
@@ -2320,6 +2547,7 @@
   function beadMode() {
     const one = !!aside || tiny(),
       at = aside ? "" : place(S.i, S.set);
+    plain() ? svg.setAttribute("aria-hidden", "true") : svg.removeAttribute("aria-hidden"); /* its caption says it */
     svg.setAttribute("role", aside ? "img" : one ? "button" : "group");
     one && !aside ? svg.setAttribute("tabindex", "0") : svg.removeAttribute("tabindex");
     svg.setAttribute(
@@ -2448,8 +2676,8 @@
     aside = live || same ? open : "";
     front = home && !(same && src.front === false);
     cal = home && !front && src?.cal === true;
-    const topic = (k) => (window.LEARN.some((a) => a.id === k) ? k : "");
-    learn = home && !front && !cal ? (src?.learn === "all" ? "all" : topic(src?.learn)) : "";
+    const topic = (k) => (PAGES.some((a) => a.id === k) ? k : "");
+    learn = home && !front && !cal ? (isList(src?.learn) ? src.learn : topic(src?.learn)) : "";
     via = same && !home ? (src.via === "cal" ? "cal" : topic(src.via)) : "";
     day = same && Number.isInteger(src.calday) ? src.calday : 0;
     const tidy = () => {
