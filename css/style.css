@@ -167,6 +167,22 @@ header p {
   font-size: 14px;
   color: var(--wine);
 }
+#gofront {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 -5px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+#gofront:hover {
+  background: color-mix(in srgb, var(--maroon) 14%, transparent);
+}
 #gohome {
   margin-left: auto;
 }
@@ -771,20 +787,21 @@ figure img {
 .guides {
   grid-column: 1/-1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px 16px;
   margin-bottom: 20px;
+}
+@media (max-width: 1099px) {
+  .guides {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 @media (max-width: 559px) {
   .guides svg {
     display: none;
   }
   .guides {
-    grid-template-columns: 1fr 1fr;
     gap: 10px;
-  }
-  .guides > :last-child {
-    grid-column: 1/-1;
   }
 }
 .opencal {
@@ -1254,6 +1271,12 @@ figure img {
   padding: 14px 18px;
   border-radius: 8px;
   background: var(--wash);
+}
+.hard .where + div {
+  margin: 0 0 18px;
+}
+.hard .where + div .singles {
+  margin: 0;
 }
 .hard > .help:first-child {
   margin-top: 8px;

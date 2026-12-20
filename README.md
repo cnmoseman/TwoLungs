@@ -23,6 +23,7 @@ The name comes from St. John Paul II: "the Church must breathe with her two lung
 - Short Learn pages, each with its Catholic sources: a first Rosary, East and West side by side, visiting the other tradition,
   where the prayers came from, sacred art, and why there are two lungs
 - Prayers for hard moments: anxiety, sickness, grief, a loved one who is dying, and thanksgiving
+- Short on Time: a prayer for one minute, or one to three decades of the Rosary in five, ten or twenty minutes
 - Remembers your place, and opens each day with that day's mysteries
 - Designed for the keyboard, screen readers, large text and small phones
 
@@ -37,6 +38,7 @@ js/app.js         prayers, rosary drawing, voice and navigation
 js/calendar.js    feast and fast dates, worked out for any year
 js/learn.js       the Learn pages and their sources
 js/moments.js     the Hard Moments pages and their sources
+js/short.js       the Short on Time pages
 js/count.js       GoatCounter page-view counter
 assets/art/       icons (east) and paintings (west)
 assets/audio/     voice clips and word timing (woman, man)

@@ -94,6 +94,29 @@
     ),
     T("Pray for us, O holy Mother of God, that we may be made worthy of the promises of Christ. Amen."),
   ];
+  /* Short on Time: parts of the Rosary. n = how many decades, ends = which prayers stand before and after them, time = [East, West] */
+  const PARTS = {
+    decade: { n: 1, time: ["about 5 minutes", "about 5 minutes"] },
+    ten: { n: 1, ends: true, time: ["about 12 minutes", "about 10 minutes"] },
+    twenty: { n: 3, ends: true, time: ["a little over 20 minutes", "about 20 minutes"] },
+  };
+  const decadeOf = (s) => (s.bead === "p2" ? 0 : /^(big|d)\d/.test(s.bead) ? +s.bead.match(/\d/)[0] : -1);
+  /* is this step in the part being prayed? */
+  function inPart(s, i, all) {
+    const { k, d } = S.part,
+      at = decadeOf(s);
+    if (at >= 0) return at >= d && at < d + PARTS[k].n;
+    if (!PARTS[k].ends) return i === 0 || i === all.length - 1;
+    return S.rite || s.bead !== "p1"; /* in the East the Creed is left out */
+  }
+  /* S.part = { k, d, keep }: the part being prayed, its first decade, and the whole Rosary's place, which comes back afterwards */
+  function endPart() {
+    if (!S.part) return;
+    const { keep } = S.part;
+    S.part = null;
+    Object.assign(S, keep);
+    build();
+  }
   const ORD = ["First", "Second", "Third", "Fourth", "Fifth"];
   const DAY = ["glorious", "joyful", "sorrowful", "glorious", "luminous", "sorrowful", "joyful"];
 
@@ -195,7 +218,7 @@
     const st = [];
     const add = (bead, where, title, paras, extra, ic) => st.push({ bead, where, title, paras, extra, ic });
     S.rite ? western(add) : eastern(add);
-    say(st);
+    say(S.part ? st.filter(inPart) : st);
   }
   function eastern(add) {
     const W1 = "Beginning, on the cross";
@@ -879,7 +902,8 @@
     from = ""; /* home = the list of all prayers is showing; from = "home" when the separate prayer was opened there */
   let cal = false /* the church calendar of one tradition, opened from its page */,
     day = 0 /* the day chosen there, as counted in calendar.js */,
-    learn = "" /* the Learn and Hard Moments pages: "all" or "hard" is their list, or the id of the open one */,
+    learn =
+      "" /* the Learn, Hard Moments and Short on Time pages: "all", "hard" or "short" is their list, or the id of the open one */,
     via =
       ""; /* the open prayer was opened from the calendar ("cal") or a Learn page (its id), so leaving it goes back there */
   let aside = ""; /* the key of the one that is open; the place in the Rosary is kept */
@@ -905,14 +929,17 @@
   /* the badge, the beads and the buttons of a separate prayer: the beads, where shown, count fifty to a round */
   const LEARN = window.LEARN,
     MOMENTS = window.MOMENTS,
-    PAGES = [...LEARN, ...MOMENTS];
-  const LISTS = { all: "Learn", hard: "Hard Moments" };
+    BRIEF = window.BRIEF,
+    PAGES = [...LEARN, ...MOMENTS, ...BRIEF];
+  const LISTS = { all: "Learn", hard: "Hard Moments", short: "Short on Time" };
   const isList = (k) => k in LISTS,
-    listOf = (k) => (MOMENTS.some((a) => a.id === k) ? "hard" : "all");
+    listOf = (k) => (MOMENTS.some((a) => a.id === k) ? "hard" : BRIEF.some((a) => a.id === k) ? "short" : "all");
   const homeLabel = () => {
     const to = home ? !isList(learn) && learn : (aside || !S.done) && via;
     if (to === "cal") return "Calendar";
-    const m = !home && MOMENTS.find((a) => a.id === to); /* a prayer leads back to its moment, the moment to the list */
+    const m =
+      !home &&
+      [...MOMENTS, ...BRIEF].find((a) => a.id === to); /* a prayer leads back to its page, the page to its list */
     if (to) return m ? m.short || m.title : LISTS[listOf(to)];
     return home && !cal && !learn ? "Home" : "All prayers";
   };
@@ -981,6 +1008,8 @@
     }
   }
   const seq = ["cross", "p1", "s1", "s2", "s3", "p2", ...loop, "medal"];
+  /* the beads in use: all of them, or those of the part being prayed */
+  const onRope = () => (S.part ? seq.filter((b) => steps.some((s) => s.bead === b)) : seq);
 
   /* w_… = the Western side's own paintings (assets/art/west/) */
   const IMG = {
@@ -1481,7 +1510,7 @@
     }
     const now = YEAR.of(n, YEAR.parts(todayNum()).y);
     h.querySelector(".trad").innerHTML =
-      `<div class="guides"><button type="button" class="opencal" data-cal>${CALICON}<span><b>${t.calendar}</b><small>Today: ${cap((now.on.get(todayNum())?.[0].t || now.season(todayNum())).split(":")[0])}</small></span></button><button type="button" class="opencal" data-learn="all">${BOOKICON}<span><b>Learn</b><small>First Rosary, sacred art, East and West</small></span></button><button type="button" class="opencal" data-learn="hard">${HEARTICON}<span><b>Hard Moments</b><small>Anxiety, sickness, grief and dying</small></span></button></div>
+      `<div class="guides"><button type="button" class="opencal" data-cal>${CALICON}<span><b>${t.calendar}</b><small>Today: ${cap((now.on.get(todayNum())?.[0].t || now.season(todayNum())).split(":")[0])}</small></span></button><button type="button" class="opencal" data-learn="all">${BOOKICON}<span><b>Learn</b><small>First Rosary, sacred art, East and West</small></span></button><button type="button" class="opencal" data-learn="short">${CLOCKICON}<span><b>Short on Time</b><small>From one minute to twenty</small></span></button><button type="button" class="opencal" data-learn="hard">${HEARTICON}<span><b>Hard Moments</b><small>Anxiety, sickness, grief and dying</small></span></button></div>
  <div class="feat"><figure><div class="frame"><span><img src="${IMG[ic]}" alt=""></span></div><figcaption>${caption(ic)}</figcaption></figure>
  <div><h3>${t.rosary}</h3><p>${mid ? `The ${cap(S.set)} mysteries. You are at ${place(S.i, S.set)}.` : prayed ? `You prayed the ${cap(prayed)} mysteries today.` : `The ${cap(S.set)} mysteries. ${t.time}`}</p></div>
  <div class="acts"><button type="button" class="main" data-open="rosary">${mid ? "Continue the Rosary" : prayed ? "Pray again" : "Begin the Rosary"}</button>${p ? `<button type="button" data-open="prev">Continue your earlier Rosary (${cap(p.set)}), ${place(p.i, p.set)}</button>` : ""}</div></div>
@@ -1580,12 +1609,14 @@
       fit = () => frameIcon(im, pic);
     if (im) im.complete && im.naturalWidth ? fit() : (im.onload = fit);
   }
+  const CLOCKICON =
+    '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM12 7.5V12l3.2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const SOUNDICON =
     '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   /* the Learn pages: their list, or one of them with its pictures and sources */
   function renderLearn() {
     const list = isList(learn) ? learn : listOf(learn),
-      all = list === "hard" ? MOMENTS : LEARN,
+      all = { hard: MOMENTS, short: BRIEF, all: LEARN }[list],
       at = all.findIndex((a) => a.id === learn),
       box = $("home").querySelector(".learn"),
       row = (a) =>
@@ -1595,7 +1626,7 @@
       return;
     }
     const a = all[at].of(S.rite),
-      hard = list === "hard",
+      hard = list !== "all" /* the pages of prayers: a narrower column, and quieter sources */,
       next = hard ? all.find((x) => x.id === all[at].then) : all[at + 1],
       sources = `<p>These open in a new tab.</p><ul>${a.src.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul>`;
     const text = (ps) =>
@@ -1603,6 +1634,7 @@
     box.innerHTML = `<article${hard ? ' class="hard"' : ""}>${a.html
       .replace("{{jesus}}", text(OTHER.jesus.paras))
       .replace("{{flee}}", text(FLEE))
+      .replace(/\{\{(decade|ten|twenty)\}\}/, (_, k) => parts(k))
       .replace(
         /\[\[(\w+)\]\]/g,
         (_, k) =>
@@ -1615,7 +1647,34 @@
       .join("")}
  ${hard && next ? `<nav aria-label="Another moment"><ul class="singles">${row(next)}</ul></nav>` : ""}
  ${a.links?.length ? `<section class="src"><h3>More prayers on other sites</h3><p>These open in a new tab.</p><ul>${a.links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></section>` : ""}
- ${hard ? `<details class="src"><summary>Sources</summary>${sources}</details>` : `<section class="src"><h3>Sources</h3>${sources}</section>${next ? `<nav aria-label="More to read"><h3>Read next</h3><ul class="singles">${row(next)}</ul></nav>` : `<button type="button" class="fit" data-open="rosary">Pray the Rosary</button>`}`}</article>`;
+ ${hard ? (a.src.length ? `<details class="src"><summary>Sources</summary>${sources}</details>` : "") : `<section class="src"><h3>Sources</h3>${sources}</section>${next ? `<nav aria-label="More to read"><h3>Read next</h3><ul class="singles">${row(next)}</ul></nav>` : `<button type="button" class="fit" data-open="rosary">Pray the Rosary</button>`}`}</article>`;
+  }
+  /* the ways to begin a part of the Rosary: a decade of one's choice, or the first three */
+  function parts(k) {
+    const set = cap(S.set),
+      ms = mysteries().map((m) => m.split("|"));
+    if (k === "twenty")
+      return `<h3>Three decades</h3><p>The first three ${set} mysteries: ${ms[0][0]}, ${ms[1][0]} and ${ms[2][0]}. With opening and closing prayers${S.rite ? "" : ", but without the Creed, to save time"}.</p><button type="button" class="fit" data-part="${k}" data-d="0">Begin three decades</button>
+ <h3>The whole Rosary, a little at a time</h3><p>Begin the whole Rosary and stop when you need to. Your place is kept until you come back.</p><button type="button" class="fit" data-open="rosary">${S.i > 0 && !S.done ? "Continue" : "Begin"} the Rosary</button>`;
+    return `<h3>Choose a mystery</h3><p class="where">These are the ${set} mysteries. Settings has the others.</p><div><ul class="singles">${ms
+      .map(
+        ([t, ref, ic], d) =>
+          `<li><button type="button" data-part="${k}" data-d="${d}">${thumb(ic)}<span><b>${t}</b><small>${ref}</small></span></button></li>`,
+      )
+      .join("")}</ul></div>`;
+  }
+  function openPart(k, d) {
+    const { i, set, done, prev, last } = S;
+    via = learn;
+    home = cal = false;
+    learn = "";
+    S.part = { k, d, keep: { i, set, done, prev, last } };
+    S.prev = null;
+    S.i = 0;
+    S.done = false;
+    build();
+    offer();
+    render();
   }
   function openLearn(k) {
     const was = learn;
@@ -1696,8 +1755,13 @@
     /* during a decade the mystery is the heading: the prayer's own name already opens its text */
     const bead = s.extra && s.extra.k != null && !done,
       [decade, mystery] = bead ? s.where.split(": ") : [];
-    const title = done ? "Your Rosary is complete" : bead ? mystery : s.title,
-      where = done ? `You prayed the ${cap(S.set)} mysteries` : bead ? decade : s.where;
+    const prayed = mysteries().filter((m, d) => !S.part || (d >= S.part.d && d < S.part.d + PARTS[S.part.k].n));
+    const title = done ? (S.part ? "Your prayer is complete" : "Your Rosary is complete") : bead ? mystery : s.title,
+      where = done
+        ? `You prayed ${S.part ? (prayed.length > 1 ? "three of " : "one of ") : ""}the ${cap(S.set)} mysteries`
+        : bead
+          ? decade
+          : s.where;
     $("where").textContent = where;
     $("title").innerHTML = done ? title : words(title);
     const big = done || aside || S.i === 0 || steps[S.i - 1].ic !== s.ic;
@@ -1730,11 +1794,11 @@
     $("how").textContent = mute1
       ? "Press Next after each prayer."
       : "Press Pray aloud for a voice, or Next to pray on your own.";
-    $("long").textContent = LENGTH[S.rite];
+    $("long").textContent = S.part ? `With the voice, this takes ${PARTS[S.part.k].time[S.rite]}.` : LENGTH[S.rite];
     $("reprow").hidden = !aside || !REC || mute1;
     if (aside) $("rep").value = String(times());
     $("text").innerHTML = done
-      ? `<p class="r">Rest a moment in quiet before you go.</p><ol>${mysteries()
+      ? `<p class="r">Rest a moment in quiet before you go.</p><ol${S.part ? ` start="${S.part.d + 1}"` : ""}>${prayed
           .map((m) => `<li>${m.split("|")[0]}</li>`)
           .join("")}</ol>`
       : s.paras
@@ -1789,7 +1853,7 @@
     $("say").textContent = V.on
       ? ""
       : done
-        ? "Your Rosary is complete."
+        ? title + "."
         : [
             where,
             k != null ? `${k + 1} of 10` : aside ? counted() : "",
@@ -1805,13 +1869,19 @@
   function paint() {
     const at = steps[S.i].bead,
       done = !!S.done,
-      list = aside ? loop : seq;
+      used = onRope(),
+      /* the Creed's bead is passed over in an Eastern part, but fills with the others */
+      list = aside
+        ? loop
+        : S.part && !S.rite && PARTS[S.part.k].ends
+          ? seq.filter((b) => b === "p1" || used.includes(b))
+          : used;
     let gone, now; /* how many beads of the list are prayed, and which one is next */
     if (aside) {
       const c = rounds && rounds % 50 === 0 ? 50 : rounds % 50;
       gone = c + Math.floor(Math.max(0, c - 1) / 10);
       now = full || c === 50 || times() === 1 ? -1 : c + Math.floor(c / 10);
-    } else now = gone = done ? seq.length : seq.indexOf(at);
+    } else now = gone = done ? list.length : list.indexOf(at);
     svg.querySelectorAll("[data-b]").forEach((el) => {
       const idx = list.indexOf(el.dataset.b),
         t = el.querySelector(".bd"),
@@ -1881,7 +1951,7 @@
   let held = null,
     cur = null,
     seek = 0; /* seek: where a clip is about to start, until it gets there */
-  const key = () => (aside ? aside : [S.rite, S.set, S.i].join("|"));
+  const key = () => (aside ? aside : [S.rite, S.set, S.i, S.part ? S.part.k + S.part.d : ""].join("|"));
   function mark() {
     if (!cur) return;
     const { x, i, c, n } = cur,
@@ -2210,6 +2280,7 @@
   }
   function goHome() {
     const k = aside || "rosary",
+      part = !aside && S.part,
       back = aside || !S.done ? via : ""; /* a finished Rosary goes to the list of prayers */
     cal = back === "cal";
     learn = cal ? "" : back;
@@ -2217,6 +2288,7 @@
     if (V.on) setVoice(false);
     leave();
     offer();
+    endPart();
     home = true;
     front = false;
     render();
@@ -2227,7 +2299,9 @@
       return;
     }
     if (learn) {
-      const b = $("home").querySelector(`.learn [data-open="${k}"]`);
+      const b = $("home").querySelector(
+        part ? `[data-part="${part.k}"][data-d="${part.d}"]` : `.learn [data-open="${k}"]`,
+      );
       (b || $("hometitle")).focus();
       return;
     }
@@ -2275,7 +2349,7 @@
   function begin() {
     S.i = 0;
     S.done = false;
-    S.set = DAY[new Date().getDay()];
+    if (!S.part) S.set = DAY[new Date().getDay()];
     build();
     render();
   }
@@ -2364,6 +2438,13 @@
           ? goFront()
           : goHome();
   $("gohome").addEventListener("click", goUp);
+  /* the cross in the header: the main page, from anywhere. The place in the Rosary is kept */
+  $("gofront").addEventListener("click", () => {
+    if (!home) goHome();
+    cal = false;
+    learn = "";
+    goFront();
+  });
   function up() {
     !home && aside && from !== "home" ? exit() : goUp();
   }
@@ -2380,6 +2461,12 @@
     }
     if (e.target.closest("[data-cal]")) {
       openCalendar(true);
+      return;
+    }
+    const part = e.target.closest("[data-part]");
+    if (part) {
+      openPart(part.dataset.part, +part.dataset.d);
+      $("card").focus({ preventScroll: true });
       return;
     }
     const l = e.target.closest("[data-learn]");
@@ -2505,10 +2592,10 @@
       ["big3"],
       ["big4"],
       ["medal", "Closing prayers"],
-    ].map(([b, t]) => {
-      const i = steps.findIndex((s) => s.bead === b);
-      return { i, t: t || steps[i].where.split(",")[0] + ": " + steps[i].title };
-    });
+    ]
+      .map(([b, t]) => ({ t, i: steps.findIndex((s) => s.bead === b) }))
+      .filter((x) => x.i >= 0)
+      .map(({ t, i }) => ({ i, t: t || steps[i].where.split(",")[0] + ": " + steps[i].title }));
   $("goopen").addEventListener("click", openList);
   function openList() {
     const l = starts(),
@@ -2575,7 +2662,9 @@
   }
   addEventListener("resize", beadMode);
   const toBead = (id) => {
-    jumpTo(steps.findIndex((s) => s.bead === id));
+    const i = steps.findIndex((s) => s.bead === id);
+    if (i < 0) return; /* not in the part being prayed */
+    jumpTo(i);
     $("card").focus({ preventScroll: true });
   }; /* so the arrow keys move between prayers again */
   svg.addEventListener("mousedown", (e) => e.preventDefault());
@@ -2584,7 +2673,9 @@
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
     let best = null,
       d = 20;
+    const used = onRope();
     for (const b of beads) {
+      if (!used.includes(b.id)) continue;
       const q = Math.hypot(p.x - b.x, b.cross ? Math.max(0, Math.abs(p.y - b.y) - 18) : p.y - b.y);
       if (q < d) {
         d = q;
@@ -2621,12 +2712,13 @@
     }
     const el = e.target.closest("[data-b]");
     if (!el) return;
-    const at = seq.indexOf(el.dataset.b),
+    const used = onRope(),
+      at = used.indexOf(el.dataset.b),
       d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    const to = e.key === "Home" ? 0 : e.key === "End" ? seq.length - 1 : d ? at + d : null;
+    const to = e.key === "Home" ? 0 : e.key === "End" ? used.length - 1 : d ? at + d : null;
     if (to != null) {
       e.preventDefault();
-      svg.querySelector(`[data-b="${seq[to]}"]`)?.focus();
+      svg.querySelector(`[data-b="${used[to]}"]`)?.focus();
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       toBead(el.dataset.b);
@@ -2669,12 +2761,21 @@
       saved = JSON.parse(localStorage.getItem("byzRosary") || "null");
     } catch {}
     const live = d && typeof d.i === "number",
-      src = live ? d : saved;
+      given = live ? d : saved;
+    let src = given;
     if (src) S = { ...S, ...src };
     S.rite = S.rite === 1 ? 1 : 0;
     S.fs = Math.max(15, Math.min(39, +S.fs || 19));
     if (!MYS[S.other?.set]) S.other = null; /* a damaged save */
     const same = src?.day === today();
+    const part = S.part;
+    if (part && !(PARTS[part.k] && part.d >= 0 && part.d <= 5 - PARTS[part.k].n && MYS[part.keep?.set])) S.part = null;
+    else if (part && (!same || S.done || S.home)) {
+      /* a part that was finished, or left open on an earlier day, gives way to the whole Rosary's own place */
+      S.part = null;
+      Object.assign(S, part.keep);
+      src = { ...src, ...part.keep, home: true };
+    }
     let open = (src && (src.aside === true ? "communion" : OTHER[src.aside] ? src.aside : "")) || "";
     home = src ? src.home === true : true;
     from = src?.from === "home" ? "home" : "";
