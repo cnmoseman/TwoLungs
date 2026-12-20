@@ -1,5 +1,5 @@
 /* Prayers for hard moments: what each page says on each side, [East, West] as in app.js.
-   [[key]] is filled in by the app with that prayer and a button to pray it. "links": prayers that are still under copyright, on their own sites. */
+   [[key]] is filled in by the app with that prayer and a button to hear it. "short": the name on the button that leads back from a prayer. "then": the moment that often follows. "links": prayers that are still under copyright, on their own sites. */
 (() => {
   const COMP = [
       "Compendium of the Catechism, Appendix A",
@@ -19,11 +19,18 @@
     STEPHEN = "https://saintstephenbyzantine.church/wp-content/uploads/2022/04/Byzantine-Catholic-Prayers.pdf";
   const p = (...t) => t.map((x) => `<p>${x}</p>`).join(""),
     h = (t) => `<h3>${t}</h3>`,
-    help = (t) => `<p class="help">${t}</p>`;
+    help = (t, more = "") => `<div class="help"><p>${t}</p>${more}</div>`;
+  const CALLS =
+    '<p class="calls"><a href="tel:988">Call 988</a><a href="sms:988">Text 988</a><a href="tel:911">Call 911</a></p>';
   const LINE =
     "If you are thinking of harming yourself, you do not have to face it alone. In the United States and Canada, call or text 988 at any hour. If anyone is in danger now, call 911. Elsewhere, call your local emergency number.";
-  const PRIEST =
-    "If the illness is serious, call your parish and ask for a priest. The Anointing of the Sick is not only for the dying. It can be received when a serious illness begins, before a serious operation, and again if the illness gets worse.";
+  const CRISIS = help(LINE, CALLS),
+    PRIEST = help("If the illness is serious, call your parish and ask for a priest.");
+  const ANOINTING =
+    h("The Anointing of the Sick") +
+    p(
+      "The Anointing of the Sick is not only for the dying. It can be received when a serious illness begins, before a serious operation, and again if the illness gets worse.",
+    );
   const BEDSIDE =
     h("Short lines to say at the bedside") +
     p("Say one slowly, then leave a silence.") +
@@ -35,19 +42,20 @@
     {
       id: "fear",
       title: "Anxiety and Fear",
+      short: "Anxiety",
       sub: "When your mind will not rest.",
       ic: ["annunciation", "w_madonna"],
       html: [
         p("Take one line at a time. You can stop after any of them.") +
-          help(LINE) +
+          CRISIS +
           "[[flee]][[psalm90]]" +
           p("Psalm 90 is one of the psalms of Compline, the Byzantine prayer before sleep."),
-        p("Take one line at a time. You can stop after any of them.") + help(LINE) + "[[memorare]][[protection]]",
+        p("Take one line at a time. You can stop after any of them.") + CRISIS + "[[memorare]][[protection]]",
       ],
       links: [
         [
-          ["Beneath Your Compassion, page 2", STEPHEN],
-          ["Prayer of the Hours, page 1", STEPHEN],
+          ["Beneath Your Compassion (on page 2)", STEPHEN],
+          ["Prayer of the Hours (on page 1)", STEPHEN],
         ],
         [],
       ],
@@ -55,15 +63,16 @@
     },
     {
       id: "sick",
+      then: "dying",
       title: "Sickness",
       sub: "For yourself, or for someone you love.",
       ic: ["carrying", "w_baptism"],
       html: [
-        "[[psalm142]]" +
+        PRIEST +
+          "[[psalm142]]" +
           p("Byzantine Catholics sing Psalm 142 at a Moleben, a service that asks God for help.") +
-          h("Call a priest") +
-          p(PRIEST),
-        "[[psalm22]]" + h("Call a priest") + p(PRIEST),
+          ANOINTING,
+        PRIEST + "[[psalm22]]" + ANOINTING,
       ],
       links: [
         [
@@ -83,13 +92,13 @@
       sub: "When someone has died.",
       ic: ["ascension", "w_resurrection"],
       html: [
-        "[[psalm129]]" +
-          p(
-            "Byzantine Catholics sing Psalm 129 at Vespers, the evening prayer.",
-            "When someone has just died, call the priest. By Byzantine tradition he comes to pray a short service beside the body.",
-          ) +
-          help(LINE),
-        "[[eternalrest]]" + p("For one person, say “him” or “her” in place of “them”.") + help(LINE),
+        help(
+          "When someone has just died, call the priest. By Byzantine tradition he comes to pray a short service beside the body.",
+        ) +
+          "[[psalm129]]" +
+          CRISIS +
+          p("Byzantine Catholics sing Psalm 129 at Vespers, the evening prayer."),
+        "[[eternalrest]]" + p("For one person, say “him” or “her” in place of “them”.") + CRISIS,
       ],
       links: [
         [
@@ -104,7 +113,9 @@
     },
     {
       id: "dying",
+      then: "grief",
       title: "When Someone Is Dying",
+      short: "Back",
       sub: "Prayers to say beside them.",
       ic: ["dormition", "w_presentation"],
       html: [

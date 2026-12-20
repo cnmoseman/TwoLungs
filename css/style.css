@@ -1234,7 +1234,7 @@ figure img {
 #home .learn article > .fit {
   margin-top: 4px;
 }
-#home .learn .fit + p:not(.help) {
+#home .learn .fit + p {
   margin-top: 18px;
 }
 #home .learn .where {
@@ -1242,12 +1242,60 @@ figure img {
   font: 400 max(15px, calc(var(--ctl) * 0.9))/1.4 var(--ui);
   color: var(--soft);
 }
-#home .learn .help {
+/* Hard Moments: a narrower column, and the help that cannot wait */
+.learn .hard {
+  max-width: clamp(580px, calc(var(--fs) * 29), 660px);
+}
+.hard .where {
+  max-width: 34em;
+}
+.learn .help {
   margin: 24px 0;
   padding: 14px 18px;
   border-radius: 8px;
   background: var(--wash);
+}
+.hard > .help:first-child {
+  margin-top: 8px;
+}
+#home .learn .help p {
   font: 400 max(17px, calc(var(--fs) * 0.95))/1.5 var(--ui);
+}
+#home .learn .calls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.calls a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: var(--gold2);
+  font-weight: 700;
+  text-decoration: none;
+}
+.calls a:hover {
+  background: var(--wash);
+}
+.learn .hear {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.hear svg {
+  flex: none;
+}
+.src summary {
+  width: fit-content;
+  min-height: 44px;
+  padding: 8px 0;
+  font: 400 var(--ctl)/1.6 var(--ui);
+  color: var(--soft);
+  cursor: pointer;
 }
 .learn li small {
   display: block;

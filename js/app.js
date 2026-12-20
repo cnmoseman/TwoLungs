@@ -911,7 +911,9 @@
     listOf = (k) => (MOMENTS.some((a) => a.id === k) ? "hard" : "all");
   const homeLabel = () => {
     const to = home ? !isList(learn) && learn : (aside || !S.done) && via;
-    if (to) return to === "cal" ? "Calendar" : LISTS[listOf(to)];
+    if (to === "cal") return "Calendar";
+    const m = !home && MOMENTS.find((a) => a.id === to); /* a prayer leads back to its moment, the moment to the list */
+    if (to) return m ? m.short || m.title : LISTS[listOf(to)];
     return home && !cal && !learn ? "Home" : "All prayers";
   };
   function showRounds() {
@@ -1578,6 +1580,8 @@
       fit = () => frameIcon(im, pic);
     if (im) im.complete && im.naturalWidth ? fit() : (im.onload = fit);
   }
+  const SOUNDICON =
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   /* the Learn pages: their list, or one of them with its pictures and sources */
   function renderLearn() {
     const list = isList(learn) ? learn : listOf(learn),
@@ -1591,25 +1595,27 @@
       return;
     }
     const a = all[at].of(S.rite),
-      next = list === "all" && all[at + 1];
+      hard = list === "hard",
+      next = hard ? all.find((x) => x.id === all[at].then) : all[at + 1],
+      sources = `<p>These open in a new tab.</p><ul>${a.src.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul>`;
     const text = (ps) =>
       `<blockquote>${ps.map((x) => `<p>${x.l ? `<span class="lead">${x.l}</span>` : ""}${x.t}</p>`).join("")}</blockquote>`;
-    box.innerHTML = `<article>${a.html
+    box.innerHTML = `<article${hard ? ' class="hard"' : ""}>${a.html
       .replace("{{jesus}}", text(OTHER.jesus.paras))
       .replace("{{flee}}", text(FLEE))
       .replace(
         /\[\[(\w+)\]\]/g,
         (_, k) =>
-          `<h3>${OTHER[k].title}</h3><p class="where">${OTHER[k].where}</p>${text(OTHER[k].paras)}<button type="button" class="fit" data-open="${k}">Pray: ${OTHER[k].title}</button>`,
+          `<h3>${OTHER[k].title}</h3><p class="where">${OTHER[k].where}</p>${text(OTHER[k].paras)}<button type="button" class="fit hear" data-open="${k}" data-hear>${SOUNDICON}<span>Hear it prayed<span class="sr">: ${OTHER[k].title}</span></span></button>`,
       )}${a.look
       .map(
         ([k, t]) =>
           `<figure class="look"><div class="frame"><span><img src="${IMG[k]}" alt=""></span></div><figcaption><p>${t}</p>${caption(k)}</figcaption></figure>`,
       )
       .join("")}
+ ${hard && next ? `<nav aria-label="Another moment"><ul class="singles">${row(next)}</ul></nav>` : ""}
  ${a.links?.length ? `<section class="src"><h3>More prayers on other sites</h3><p>These open in a new tab.</p><ul>${a.links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></section>` : ""}
- <section class="src"><h3>Sources</h3><p>These open in a new tab.</p><ul>${a.src.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></section>
- ${next ? `<nav aria-label="More to read"><h3>Read next</h3><ul class="singles">${row(next)}</ul></nav>` : list === "hard" ? "" : `<button type="button" class="fit" data-open="rosary">Pray the Rosary</button>`}</article>`;
+ ${hard ? `<details class="src"><summary>Sources</summary>${sources}</details>` : `<section class="src"><h3>Sources</h3>${sources}</section>${next ? `<nav aria-label="More to read"><h3>Read next</h3><ul class="singles">${row(next)}</ul></nav>` : `<button type="button" class="fit" data-open="rosary">Pray the Rosary</button>`}`}</article>`;
   }
   function openLearn(k) {
     const was = learn;
@@ -2394,10 +2400,12 @@
       if (far || (e.detail && matchMedia("(max-width: 759px)").matches)) showDay();
       return;
     }
-    const k = e.target.closest("[data-open]")?.dataset.open;
+    const open = e.target.closest("[data-open]"),
+      k = open?.dataset.open;
     if (!k) return;
     k === "rosary" ? openRosary() : k === "prev" ? resume() : openOther(k);
     $("card").focus({ preventScroll: true });
+    if (open.hasAttribute("data-hear") && !$("voice").hidden) setVoice(true);
   });
   $("home").addEventListener("change", (e) => {
     if (e.target.id !== "calyear") return;
@@ -2560,7 +2568,9 @@
     );
     svg.querySelectorAll("[data-b]").forEach((el) => {
       one ? el.setAttribute("aria-hidden", "true") : el.removeAttribute("aria-hidden");
-      el.setAttribute("tabindex", !one && el.dataset.b === stopBead ? "0" : "-1");
+      one
+        ? el.removeAttribute("tabindex") /* a picture or a single button holds nothing to focus */
+        : el.setAttribute("tabindex", el.dataset.b === stopBead ? "0" : "-1");
     });
   }
   addEventListener("resize", beadMode);
