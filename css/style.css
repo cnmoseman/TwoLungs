@@ -2083,3 +2083,16 @@ footer button {
 .quiet #voice svg {
   display: none;
 }
+/* Night mode: the whole page dimmed, Settings too */
+.night::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #000;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.night dialog {
+  filter: brightness(0.6);
+}

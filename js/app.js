@@ -696,6 +696,63 @@
       ],
     },
     /* for hard moments: the pages are in moments.js */
+    /* meal prayers: East from the Eparchy of Edmonton (the noonday meal), West from the U.S. Catechism for Adults, p. 331 */
+    meal: {
+      title: "Before Meals",
+      where: "Blessing the food, as at the noonday meal.",
+      ic: "loaves",
+      rep: 1,
+      paras: [
+        ourFather,
+        R("Make the sign of the cross."),
+        glory,
+        lhm3,
+        T("Christ, God, give the blessing."),
+        L(
+          "Through the prayers",
+          " of our holy Fathers, we ask You, Christ God, to bless this food and drink for Your servants, for You are holy, always, now and for ever and ever. Amen.",
+        ),
+      ],
+    },
+    aftermeal: {
+      title: "After Meals",
+      where: "Thanks after eating.",
+      ic: "abraham",
+      rep: 1,
+      paras: [
+        L(
+          "We give thanks,",
+          " O Christ our God, for You have satisfied us with Your earthly gift; deprive us not of Your heavenly kingdom, but as You came among Your disciples and gave them peace, come to us and save us.",
+        ),
+        R("Make the sign of the cross."),
+        glory,
+        lhm3,
+        T("Christ, God, give the blessing."),
+        L(
+          "Blessed be God,",
+          " Who shows us mercy and nourishes us with his abundant gifts through His grace and loving kindness, always now and for ever and ever. Amen.",
+        ),
+      ],
+    },
+    wmeal: {
+      title: "Grace Before Meals",
+      where: "Blessing the food.",
+      ic: "w_duccana",
+      rep: 1,
+      paras: [
+        L(
+          "Bless us, O Lord,",
+          " and these thy gifts, which we are about to receive from thy bounty, through Christ our Lord. Amen.",
+        ),
+      ],
+    },
+    waftermeal: {
+      title: "Grace After Meals",
+      where: "Thanks after eating.",
+      ic: "w_lastsupper",
+      rep: 1,
+      paras: [L("We give thee thanks,", " for all thy benefits, Almighty God, who live and reign for ever. Amen.")],
+    },
     flee: {
       title: "We Flee to Your Mercy",
       where: "To the Mother of God, also prayed in the Eastern Rosary.",
@@ -1036,6 +1093,8 @@
     w_coronation: "assets/art/west/coronation.jpg",
     w_baptism: "assets/art/west/baptism.jpg",
     w_cana: "assets/art/west/cana.jpg",
+    w_duccana: "assets/art/west/duccio-cana.jpg",
+    w_lastsupper: "assets/art/west/lastsupper.jpg",
     w_sermon: "assets/art/west/sermon.jpg",
     w_transfiguration: "assets/art/west/transfiguration.jpg",
     w_supper: "assets/art/west/supper.jpg",
@@ -1060,6 +1119,8 @@
     supper: "assets/art/east/supper.jpg",
     mocking: "assets/art/east/mocking.jpg",
     cana: "assets/art/east/cana.jpg",
+    loaves: "assets/art/east/loaves.jpg",
+    abraham: "assets/art/east/abraham.jpg",
     carrying: "assets/art/east/carrying.jpg",
     pantocrator: "assets/art/east/pantocrator.jpg",
     trinity: "assets/art/east/trinity.jpg",
@@ -1090,6 +1151,8 @@
     w_coronation: [0.51, 0.38, 0.3],
     w_baptism: [0.53, 0.52, 0.33],
     w_cana: [0.55, 0.55, 0.36],
+    w_duccana: [0.33, 0.27, 0.22],
+    w_lastsupper: [0.16, 0.53, 0.15],
     w_sermon: [0.53, 0.42, 0.33],
     w_transfiguration: [0.51, 0.4, 0.38],
     w_supper: [0.42, 0.42, 0.26],
@@ -1100,6 +1163,8 @@
     ascension: [0.51, 0.5, 0.46],
     baptism: [0.45, 0.594, 0.396],
     cana: [0.35, 0.55, 0.347],
+    loaves: [0.3, 0.4, 0.3],
+    abraham: [0.62, 0.38, 0.3],
     carrying: [0.427, 0.5, 0.417],
     crucifixion: [0.49, 0.45, 0.42],
     deesis: [0.507, 0.36, 0.35],
@@ -1217,6 +1282,8 @@
     w_coronation: ["Christ crowns His Mother in heaven", "Fresco by Fra Angelico, Florence, Italy, about 1440"],
     w_baptism: ["John baptizes Christ in the Jordan", "Fresco by Giotto, Padua, Italy, about 1305"],
     w_cana: ["Christ and Mary at the wedding in Cana", "Fresco by Giotto, Padua, Italy, about 1305"],
+    w_duccana: ["Christ and Mary at the wedding feast in Cana", "Panel by Duccio, Siena, Italy, 1308 to 1311"],
+    w_lastsupper: ["Christ at the Last Supper with the apostles", "Fresco by Giotto, Padua, Italy, about 1305"],
     w_sermon: ["Christ teaches His disciples on the mountain", "Fresco by Fra Angelico, Florence, Italy, about 1440"],
     w_transfiguration: [
       "Christ shines in glory before Peter, James and John",
@@ -1257,6 +1324,8 @@
     ],
     baptism: ["John baptizes Christ in the Jordan", "Icon, 16th century"],
     cana: ["Christ at the wedding in Cana, beside the jars of water", "Mosaic, Chora Church, Istanbul, about 1320"],
+    loaves: ["Christ blesses the loaves to feed the crowd", "Mosaic, Chora Church, Istanbul, about 1320"],
+    abraham: ["Abraham serves the three angels at his table", "Mosaic, San Vitale, Ravenna, Italy, 6th century"],
     deesis: [
       "Christ blessing, from a scene with Mary and John the Baptist",
       "Mosaic, Hagia Sophia, Istanbul, 13th century",
@@ -1408,7 +1477,7 @@
         "The marked days are those of the Byzantine Catholic Metropolia of Pittsburgh: the first day of the Great Fast and Great Friday without meat, eggs or dairy, and no meat on the Wednesdays and Fridays of the Great Fast. Other Eastern Catholic Churches differ, so ask your parish.",
       rosary: "The Eastern Rosary",
       time: "About 30 to 40 minutes with the voice.",
-      prayers: ["rejoice", "father", "jesus", "sinner", "sinnerfull", "communion", "creed"],
+      prayers: ["rejoice", "father", "jesus", "sinner", "sinnerfull", "communion", "creed", "meal", "aftermeal"],
       more: {
         title: "Prayers of the Divine Liturgy",
         note: "St. John Chrysostom’s Liturgy is the usual one; St. Basil’s is prayed about ten times a year, mostly in Lent and Holy Week. The people’s prayers are the same except where marked. The Our Father, Nicene Creed and Prayer Before Communion above belong to both.",
@@ -1428,7 +1497,7 @@
         "Ash Wednesday and Good Friday are days of fasting, for ages 18 to 59. Those days and the Fridays of Lent are without meat, from age 14.",
       rosary: "The Western Rosary",
       time: "About 30 minutes with the voice.",
-      prayers: ["hailmary", "wfather", "wglory", "contrition", "queen", "anima", "apostles"],
+      prayers: ["hailmary", "wfather", "wglory", "contrition", "queen", "anima", "apostles", "wmeal", "waftermeal"],
       more: {
         title: "Prayers of the Mass",
         note: "In the order they are prayed. The Our Father and the Apostles’ Creed above are also prayed at Mass.",
@@ -1741,6 +1810,7 @@
       $("rate").value = String(S.rate || 0.9);
       $("lead").value = String(lead());
       quietUI();
+      nightUI();
       renderHome();
       document.title = front ? TITLE : `${$("hometitle").textContent} | Two Lungs`;
       save();
@@ -1851,6 +1921,7 @@
     $("rate").value = String(S.rate || 0.9);
     $("lead").value = String(lead());
     quietUI();
+    nightUI();
     aside ? showRounds() : paint();
     save();
     /* for screen readers: the whole prayer, unless the voice is already praying it */
@@ -1996,7 +2067,7 @@
     AU.onended = done;
     AU.onerror = fail;
     AU.src = c.f;
-    AU.playbackRate = (+S.rate || 0.9) / 0.9; /* 0.9 is "Normal" */
+    AU.playbackRate = speed();
     AU.muted = !!S.quiet; /* Silent mode: the clip runs only to light the words */
     AU.play().catch((e) => {
       if (e.name !== "AbortError") fail();
@@ -2049,6 +2120,11 @@
   /* when a step has been prayed: go on to the next bead, or stop after the last */
   function after(live, gap) {
     cur = null;
+    if (S.night && Date.now() >= stopAt) {
+      setVoice(false);
+      $("say").textContent = "The voice has stopped for the night. Your place is kept.";
+      return;
+    }
     if (aside) {
       rounds++;
       showRounds();
@@ -2207,6 +2283,7 @@
     else if (warned) offer();
     $("vlab").textContent = on ? stopLabel() : idleLabel();
     awake(on);
+    if (on) sleepAt();
     if (on && aside) heard = true;
     if (on && full) {
       rounds = 0;
@@ -2533,7 +2610,30 @@
   $("rate").addEventListener("change", (e) => {
     S.rate = +e.target.value;
     save();
-    AU.playbackRate = S.rate / 0.9;
+    AU.playbackRate = speed();
+  });
+  /* Night mode: a dim screen, the slow voice, and a voice that stops by itself once its time is up */
+  const speed = () => (S.night ? 0.75 : +S.rate || 0.9) / 0.9; /* 0.9 is "Normal" */
+  let stopAt = 0;
+  const sleepAt = () => (stopAt = Date.now() + (+S.sleep || 20) * 6e4);
+  function nightUI() {
+    $("night").checked = !!S.night;
+    $("sleep").value = String(S.sleep || 20);
+    document.body.classList.toggle("night", !!S.night);
+    document.querySelectorAll("[data-night]").forEach((el) => (el.hidden = !S.night));
+    document.querySelectorAll("[data-day]").forEach((el) => (el.hidden = !!S.night));
+  }
+  $("night").addEventListener("change", (e) => {
+    S.night = e.target.checked;
+    AU.playbackRate = speed();
+    if (V.on) sleepAt();
+    save();
+    nightUI();
+  });
+  $("sleep").addEventListener("change", (e) => {
+    S.sleep = +e.target.value;
+    if (V.on) sleepAt();
+    save();
   });
   /* Silent mode: the settings for sound are hidden, and a voice already praying goes on without sound */
   const stopLabel = () => (S.quiet ? "Stop" : "Stop voice");

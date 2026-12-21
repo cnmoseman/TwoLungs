@@ -31,6 +31,8 @@ stay under the licence given.
 | deesis.jpg | Proclamation of the Kingdom | Christ, Deësis mosaic, Hagia Sophia, 13th c. | Christ Pantocrator Deesis mosaic Hagia Sophia.jpg | Public domain |
 | transfiguration.jpg | Transfiguration | Novgorod icon, 15th c. | Preobrazhenie.jpg | Public domain |
 | supper.jpg | Mystical Supper | Mystical Supper, Mirozh Monastery, Pskov, c. 1140 | Communion_of_the_Apostles_Transfiguration_Cathedral_(Mirozh_monastery,_Pskov).jpg | Public domain |
+| loaves.jpg | Before Meals | Multiplication of the loaves, mosaic, Chora Church, Istanbul, c. 1315–21 (cropped) | Multiplication of loaves.jpg | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), photo by José Luiz |
+| abraham.jpg | After Meals | Abraham and the three angels, mosaic, San Vitale, Ravenna, 6th c. (cropped) | SanVitale20.jpg | Public domain |
 
 ## Western paintings
 
@@ -63,6 +65,8 @@ Files in `assets/art/west/`. All from Wikimedia Commons, public domain, resized.
 | entry.jpg | Christ enters Jerusalem | Giotto, fresco, Scrovegni Chapel, Padua, 1304–06 | Giotto di Bondone - No. 26 Scenes from the Life of Christ - 10. Entry into Jerusalem - WGA09206.jpg |
 | lamb.jpg | The Lamb of God on the altar | Jan van Eyck, Ghent Altarpiece (detail), 1432 | Ghent Altarpiece - Adoration of the Mystic Lamb.jpg |
 | centurion.jpg | Christ and the centurion | Paolo Veronese, c. 1571, Prado, Madrid | Jesús y el centurión (El Veronés).jpg |
+| duccio-cana.jpg | Christ and Mary at the wedding feast in Cana | Duccio, Maestà (back predella), 1308–11, Museo dell'Opera del Duomo, Siena | Duccio di Buoninsegna - Wedding at Cana - WGA06775.jpg |
+| lastsupper.jpg | Christ at the Last Supper | Giotto, fresco, Scrovegni Chapel, Padua, 1304–06 | Giotto - Scrovegni - -29- - Last Supper.jpg |
 
 ## Icons for the Divine Liturgy
 

@@ -174,6 +174,19 @@
             The words light up and the beads move at the voice’s pace, with no sound. For church, or beside someone
             sleeping.
           </p>
+          <div class="row">
+            <label class="tick" for="night"><input type="checkbox" id="night" /> Night mode</label>
+          </div>
+          <p class="tip">A dim screen and a slow voice that stops by itself, finishing the prayer it is on.</p>
+          <div class="row" data-night>
+            <label for="sleep">Stop the voice after</label
+            ><select id="sleep">
+              <option value="10">10 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+            </select>
+          </div>
           <div class="row" data-loud>
             <label for="vsel">Voice</label
             ><select id="vsel">
@@ -183,7 +196,7 @@
           </div>
           <div class="row" data-loud><button id="vtest" type="button">Hear a sample</button></div>
           <p class="tip" id="vmsg" role="status" data-loud></p>
-          <div class="row">
+          <div class="row" data-day>
             <label for="rate">Speed</label
             ><select id="rate">
               <option value="0.75">Slow</option>
@@ -271,21 +284,24 @@
             Panagia (Oranta), Yaroslavl (13th c.); Theophany (16th c.); Wedding at Cana, mosaic, Chora Church, Istanbul
             (c. 1315–21), photo by G. Dall’Orto,
             <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; Christ, Deësis mosaic, Hagia
-            Sophia (13th c.); Transfiguration (Novgorod, 15th c.); Mystical Supper, Mirozh Monastery, Pskov (c. 1140).
+            Sophia (13th c.); Transfiguration (Novgorod, 15th c.); Mystical Supper, Mirozh Monastery, Pskov (c. 1140);
+            Abraham and the three angels, mosaic, San Vitale, Ravenna (6th c.); Multiplication of the loaves, mosaic,
+            Chora Church, Istanbul (c. 1315–21), photo by José Luiz,
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
             <a href="https://commons.wikimedia.org">commons.wikimedia.org</a>
           </p>
           <p>
             Western paintings, all public domain, from Wikimedia Commons: Giotto, Scrovegni Chapel, Padua (c. 1305):
             Visitation, Nativity, Presentation, Christ among the Doctors, Baptism, Marriage at Cana, Road to Calvary,
-            Crucifixion, Ascension, Pentecost; Giotto, Ognissanti Madonna (c. 1300–1305); Fra Angelico, San Marco,
-            Florence (c. 1440): Annunciation, Sermon on the Mount, Transfiguration, Communion of the Apostles, Mocking
-            of Christ, Resurrection, Coronation of the Virgin; Fra Angelico, Dormition and Assumption of the Virgin,
-            detail, Isabella Stewart Gardner Museum, Boston (c. 1430); Duccio, Maestà, Siena (1308–1311): Agony in the
-            Garden, detail, and Flagellation; Masaccio, Holy Trinity, detail, Santa Maria Novella, Florence (c. 1427).
-            Also: Giotto, Entry into Jerusalem (c. 1305); Jan van Eyck, Adoration of the Mystic Lamb, detail, Ghent
-            (1432); Paolo Veronese, Christ and the Centurion, Prado, Madrid (c. 1571). Eastern, also public domain:
-            Michael Damaskinos, The Divine Liturgy (16th c.); Christ in Glory, Moscow school (1408); “In you rejoices”,
-            Kirillo-Belozersky Monastery, Russia (c. 1530).
+            Crucifixion, Ascension, Pentecost, Last Supper; Giotto, Ognissanti Madonna (c. 1300–1305); Fra Angelico, San
+            Marco, Florence (c. 1440): Annunciation, Sermon on the Mount, Transfiguration, Communion of the Apostles,
+            Mocking of Christ, Resurrection, Coronation of the Virgin; Fra Angelico, Dormition and Assumption of the
+            Virgin, detail, Isabella Stewart Gardner Museum, Boston (c. 1430); Duccio, Maestà, Siena (1308–1311): Agony
+            in the Garden, detail, Flagellation, and Wedding at Cana; Masaccio, Holy Trinity, detail, Santa Maria
+            Novella, Florence (c. 1427). Also: Giotto, Entry into Jerusalem (c. 1305); Jan van Eyck, Adoration of the
+            Mystic Lamb, detail, Ghent (1432); Paolo Veronese, Christ and the Centurion, Prado, Madrid (c. 1571).
+            Eastern, also public domain: Michael Damaskinos, The Divine Liturgy (16th c.); Christ in Glory, Moscow
+            school (1408); “In you rejoices”, Kirillo-Belozersky Monastery, Russia (c. 1530).
           </p>
         </details>
       </div>
