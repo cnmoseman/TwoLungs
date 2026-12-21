@@ -2080,3 +2080,6 @@ footer button {
     margin-bottom: 8px;
   }
 }
+.quiet #voice svg {
+  display: none;
+}

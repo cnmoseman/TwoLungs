@@ -1740,6 +1740,7 @@
       $("auto").checked = S.auto !== false;
       $("rate").value = String(S.rate || 0.9);
       $("lead").value = String(lead());
+      quietUI();
       renderHome();
       document.title = front ? TITLE : `${$("hometitle").textContent} | Two Lungs`;
       save();
@@ -1793,7 +1794,9 @@
       `The voice has not been recorded for ${aside ? "this prayer" : "the Western Rosary"} yet.`;
     $("how").textContent = mute1
       ? "Press Next after each prayer."
-      : "Press Pray aloud for a voice, or Next to pray on your own.";
+      : S.quiet
+        ? "Press Pray silently and the words light up by themselves, or Next to pray on your own."
+        : "Press Pray aloud for a voice, or Next to pray on your own.";
     $("long").textContent = S.part ? `With the voice, this takes ${PARTS[S.part.k].time[S.rite]}.` : LENGTH[S.rite];
     $("reprow").hidden = !aside || !REC || mute1;
     if (aside) $("rep").value = String(times());
@@ -1847,6 +1850,7 @@
     $("auto").checked = S.auto !== false;
     $("rate").value = String(S.rate || 0.9);
     $("lead").value = String(lead());
+    quietUI();
     aside ? showRounds() : paint();
     save();
     /* for screen readers: the whole prayer, unless the voice is already praying it */
@@ -1968,7 +1972,9 @@
   const idleLabel = () =>
     (aside && heard && rounds && !full) || (held && held.k === key() && held.i + held.j > 0)
       ? "Resume voice"
-      : "Pray aloud";
+      : S.quiet
+        ? "Pray silently"
+        : "Pray aloud";
   function hush() {
     cur = null;
     seek = 0;
@@ -1991,6 +1997,7 @@
     AU.onerror = fail;
     AU.src = c.f;
     AU.playbackRate = (+S.rate || 0.9) / 0.9; /* 0.9 is "Normal" */
+    AU.muted = !!S.quiet; /* Silent mode: the clip runs only to light the words */
     AU.play().catch((e) => {
       if (e.name !== "AbortError") fail();
     });
@@ -2075,7 +2082,7 @@
     idle = 0;
   function wake() {
     /* returns how long to wait, in ms */
-    if (!lead()) return 0;
+    if (!lead() || S.quiet) return 0;
     try {
       if (!wakeCtx) {
         wakeCtx = new AudioContext();
@@ -2127,7 +2134,7 @@
   function speak(s) {
     const left = wake(),
       say = () => {
-        $("vlab").textContent = "Stop voice";
+        $("vlab").textContent = stopLabel();
         speakNow(s);
       };
     if (!left) {
@@ -2198,7 +2205,7 @@
     $("voice").classList.toggle("on", on);
     if (!on) mark();
     else if (warned) offer();
-    $("vlab").textContent = on ? "Stop voice" : idleLabel();
+    $("vlab").textContent = on ? stopLabel() : idleLabel();
     awake(on);
     if (on && aside) heard = true;
     if (on && full) {
@@ -2527,6 +2534,21 @@
     S.rate = +e.target.value;
     save();
     AU.playbackRate = S.rate / 0.9;
+  });
+  /* Silent mode: the settings for sound are hidden, and a voice already praying goes on without sound */
+  const stopLabel = () => (S.quiet ? "Stop" : "Stop voice");
+  function quietUI() {
+    $("quiet").checked = !!S.quiet;
+    document.body.classList.toggle("quiet", !!S.quiet); /* no speaker on the button */
+    document.querySelectorAll("[data-loud]").forEach((el) => (el.hidden = !!S.quiet));
+  }
+  $("quiet").addEventListener("change", (e) => {
+    S.quiet = e.target.checked;
+    AU.muted = S.quiet;
+    save();
+    quietUI();
+    render();
+    if (V.on) $("vlab").textContent = stopLabel();
   });
   $("lead").addEventListener("change", (e) => {
     S.lead = +e.target.value;

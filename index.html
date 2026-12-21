@@ -168,14 +168,21 @@
         <fieldset id="vset">
           <legend>Voice</legend>
           <div class="row">
+            <label class="tick" for="quiet"><input type="checkbox" id="quiet" /> Silent mode</label>
+          </div>
+          <p class="tip">
+            The words light up and the beads move at the voice’s pace, with no sound. For church, or beside someone
+            sleeping.
+          </p>
+          <div class="row" data-loud>
             <label for="vsel">Voice</label
             ><select id="vsel">
               <option value="">Woman’s voice (warm)</option>
               <option value="man">Man’s voice (somber)</option>
             </select>
           </div>
-          <div class="row"><button id="vtest" type="button">Hear a sample</button></div>
-          <p class="tip" id="vmsg" role="status"></p>
+          <div class="row" data-loud><button id="vtest" type="button">Hear a sample</button></div>
+          <p class="tip" id="vmsg" role="status" data-loud></p>
           <div class="row">
             <label for="rate">Speed</label
             ><select id="rate">
@@ -184,7 +191,7 @@
               <option value="1.05">Faster</option>
             </select>
           </div>
-          <div class="row">
+          <div class="row" data-loud>
             <label for="lead">Pause before starting</label
             ><select id="lead">
               <option value="0">None</option>
@@ -193,7 +200,7 @@
               <option value="10">10 seconds</option>
             </select>
           </div>
-          <p class="tip">
+          <p class="tip" data-loud>
             Gives wireless headphones and monitor speakers time to wake up, so the first words are not lost.
           </p>
           <div class="row">
