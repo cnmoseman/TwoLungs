@@ -1110,6 +1110,7 @@
         ? "Start again"
         : "Count one";
     $("next").classList.toggle("quiet", one);
+    $("counting").hidden = one;
     $("voice").classList.toggle("main", one);
     $("kept").hidden = from === "home" || one;
     $("keptat").textContent = S.i > 0 && !S.done ? `Your place in the Rosary is kept: ${place(S.i, S.set)}.` : "";
@@ -1267,7 +1268,7 @@
     w_peterpaul: [0.45, 0.35, 0.35],
     w_immaculate: [0.5, 0.35, 0.3],
     w_lamentation: [0.3, 0.66, 0.25],
-    w_sacredheart: [0.5, 0.42, 0.35],
+    w_sacredheart: [0.5, 0.65, 0.5],
     entrance: [0.52, 0.31, 0.3],
     w_epiphany: [0.6, 0.6, 0.3],
     w_john: [0.4, 0.68, 0.3],
@@ -1688,12 +1689,21 @@
       groups: [
         { title: "Every day", prayers: ["morning", "evening", "meal", "aftermeal"] },
         { title: "Prayers to know", prayers: ["rejoice", "father", "jesus", "sinner", "sinnerfull", "creed"] },
-        { title: "Holy Communion", prayers: ["communion"] },
       ],
       more: {
         title: "Prayers of the Divine Liturgy",
-        note: "St. John Chrysostom’s Liturgy is the usual one; St. Basil’s is prayed about ten times a year, mostly in Lent and Holy Week. The people’s prayers are the same except where marked. The Our Father, Nicene Creed and Prayer Before Communion above belong to both.",
-        prayers: ["onlybegotten", "trisagion", "cherubic", "sabaoth", "truly", "rejoices", "truelight", "mouths"],
+        note: "St. John Chrysostom’s Liturgy is the usual one; St. Basil’s is prayed about ten times a year, mostly in Lent and Holy Week. The people’s prayers are the same except where marked. The Our Father and Nicene Creed above belong to both.",
+        prayers: [
+          "onlybegotten",
+          "trisagion",
+          "cherubic",
+          "sabaoth",
+          "truly",
+          "rejoices",
+          "communion",
+          "truelight",
+          "mouths",
+        ],
       },
       hard: {
         title: "Prayers for hard moments",
@@ -1744,13 +1754,14 @@
     `<section class="${c}"><h3>${g.title}</h3>${g.note ? `<p>${g.note}</p>` : ""}${rows(g.prayers, big, spare)}</section>`;
   /* the time of day: 0 morning, 1 afternoon, 2 evening until 4 a.m. */
   const dayPart = (h = new Date().getHours()) => (h < 4 || h >= 17 ? 2 : h < 12 ? 0 : 1);
-  /* one prayer to suggest for it */
+  /* one prayer to suggest for it; a Rosary that was begun today comes first */
   function nowBar(t, big, spare) {
-    const h = new Date().getHours(),
+    const mid = S.i > 0 && !S.done,
+      h = new Date().getHours(),
       j = dayPart(),
-      k = t.now[j],
+      k = mid ? "rosary" : t.now[j],
       o = OTHER[k];
-    return `<button type="button" class="nowbar" data-open="${k}">${thumb(o.ic === big ? spare : o.ic)}<span><small>${["For this morning", "For this afternoon", h < 4 ? "For tonight" : "For this evening"][j]}</small><b>${o.title}</b></span><span class="go">Pray now</span></button>`;
+    return `<button type="button" class="nowbar" data-open="${k}">${thumb(mid ? big : o.ic === big ? spare : o.ic)}<span class="what"><small>${mid ? `You are at ${place(S.i, S.set)}` : ["For this morning", "For this afternoon", h < 4 ? "For tonight" : "For this evening"][j]}</small><b>${mid ? t.rosary : o.title}</b></span><span class="go">${mid ? "Continue" : "Pray now"}</span></button>`;
   }
   function thumb(k) {
     const [x, y, q] = CROP[k],
@@ -1826,7 +1837,10 @@
    .slice(0, 2)
    .map((g) => group(g, ic, art))
    .join("")}</div>
- ${group(t.groups[2], ic, art, "liturgy")}
+ ${t.groups
+   .slice(2)
+   .map((g) => group(g, ic, art, "liturgy"))
+   .join("")}
  ${group(t.more, ic, art, "liturgy")}`;
     const im = h.querySelector(".feat img"),
       fit = () => frameIcon(im, ic);
@@ -1980,13 +1994,18 @@
  ${hard ? (a.src.length ? `<details class="src"><summary>Sources</summary>${sources}</details>` : "") : `<section class="src"><h3>Sources</h3>${sources}</section>${next ? `<nav aria-label="More to read"><h3>Read next</h3><ul class="singles">${row(next)}</ul></nav>` : `<button type="button" class="fit" data-open="rosary">Pray the Rosary</button>`}`}</article>`;
   }
   /* the ways to begin a part of the Rosary: a decade of one's choice, or the first three */
+  let partSet = ""; /* the mysteries chosen on these pages; a Rosary already begun keeps its own */
   function parts(k) {
-    const set = cap(S.set),
-      ms = mysteries().map((m) => m.split("|"));
+    const now = partSet || S.set,
+      set = cap(now),
+      ms = (S.rite ? WMYS : MYS)[now].map((m) => m.split("|")),
+      pick = `<p class="pick"><label for="partset">Mysteries</label><select id="partset">${Object.keys(MYS)
+        .map((x) => `<option value="${x}"${x === now ? " selected" : ""}>${cap(x)}</option>`)
+        .join("")}</select></p>`;
     if (k === "twenty")
-      return `<h3>Three decades</h3><p>The first three ${set} mysteries: ${ms[0][0]}, ${ms[1][0]} and ${ms[2][0]}. With opening and closing prayers${S.rite ? "" : ", but without the Creed, to save time"}.</p><button type="button" class="fit" data-part="${k}" data-d="0">Begin three decades</button>
+      return `<h3>Three decades</h3>${pick}<p>The first three ${set} mysteries: ${ms[0][0]}, ${ms[1][0]} and ${ms[2][0]}. With opening and closing prayers${S.rite ? "" : ", but without the Creed, to save time"}.</p><button type="button" class="fit" data-part="${k}" data-d="0">Begin three decades</button>
  <h3>The whole Rosary, a little at a time</h3><p>Begin the whole Rosary and stop when you need to. Your place is kept until you come back.</p><button type="button" class="fit" data-open="rosary">${S.i > 0 && !S.done ? "Continue" : "Begin"} the Rosary</button>`;
-    return `<h3>Choose a mystery</h3><p class="where">These are the ${set} mysteries. Settings has the others.</p><div><ul class="singles">${ms
+    return `<h3>Choose a mystery</h3>${pick}<div><ul class="singles">${ms
       .map(
         ([t, ref, ic], d) =>
           `<li><button type="button" data-part="${k}" data-d="${d}">${thumb(ic)}<span><b>${t}</b><small>${ref}</small></span></button></li>`,
@@ -1999,6 +2018,7 @@
     home = cal = false;
     learn = "";
     S.part = { k, d, keep: { i, set, done, prev, last } };
+    if (partSet) S.set = partSet;
     S.prev = null;
     S.i = 0;
     S.done = false;
@@ -2210,7 +2230,7 @@
   /* Scripture and history under a separate prayer (notes.js), closed until asked for */
   function about() {
     const box = $("about"),
-      a = NOTES[aside];
+      a = window.NOTES?.[aside];
     box.hidden = !a;
     if (!a || box.dataset.k === aside) return;
     box.dataset.k = aside;
@@ -2546,7 +2566,7 @@
       /* the suggested prayer follows the hour, also on a page left open */
       const bar = home && $("home").querySelector(".nowbar");
       const next = bar && TRADITIONS[S.rite].now[dayPart()];
-      if (bar && bar.dataset.open !== next) renderHome();
+      if (bar && bar.dataset.open !== "rosary" && bar.dataset.open !== next) renderHome();
     }
   });
   if ("mediaSession" in navigator) {
@@ -2655,6 +2675,7 @@
       render();
     }
   }
+  let byBar = false; /* the prayer was opened from the bar, not from the list */
   function goHome() {
     const k = aside || "rosary",
       part = !aside && S.part,
@@ -2682,7 +2703,8 @@
       (b || $("hometitle")).focus();
       return;
     }
-    ((k !== "rosary" && from === "home" && $("home").querySelector(`[data-open="${k}"]`)) || $("hometitle")).focus();
+    const q = (c) => $("home").querySelector(`${c}[data-open="${k}"]`);
+    ((k !== "rosary" && from === "home" && ((byBar && q(".nowbar")) || q(".singles "))) || $("hometitle")).focus();
   }
   function goFront() {
     front = true;
@@ -2867,11 +2889,18 @@
     const open = e.target.closest("[data-open]"),
       k = open?.dataset.open;
     if (!k) return;
+    byBar = open.matches(".nowbar");
     k === "rosary" ? openRosary() : k === "prev" ? resume() : openOther(k);
     $("card").focus({ preventScroll: true });
     if (open.hasAttribute("data-hear") && !$("voice").hidden) setVoice(true);
   });
   $("home").addEventListener("change", (e) => {
+    if (e.target.id === "partset") {
+      partSet = e.target.value;
+      renderHome();
+      $("partset").focus();
+      return;
+    }
     if (e.target.id !== "calyear") return;
     toDay(YEAR.easter(+e.target.value), "#calyear");
     $("say").textContent = $("calday").textContent + ", " + $("calyear").value;

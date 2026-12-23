@@ -76,7 +76,7 @@ Files in `assets/art/west/`. All from Wikimedia Commons, public domain, resized.
 | peterpaul.jpg | The apostles Peter and Paul | El Greco, c. 1592 | El Greco - Apostles Peter and Paul - WGA10496.jpg |
 | immaculate.jpg | The Immaculate Conception | Giovanni Battista Tiepolo, 1767–68, Prado, Madrid | The Immaculate Conception, by Giovanni Battista Tiepolo, from Prado in Google EarthFXD.jpg |
 | lamentation.jpg | Mary holds the body of Christ | Giotto, fresco, Scrovegni Chapel, Padua, 1304–06 | Giotto - Scrovegni - -36- - Lamentation (The Mourning of Christ) adj.jpg |
-| sacredheart.jpg | The Sacred Heart of Jesus | Pompeo Batoni, c. 1767, Church of the Gesù, Rome | Batoni sacred heart.jpg |
+| sacredheart.jpg | The Sacred Heart of Jesus | Pompeo Batoni, c. 1767, Church of the Gesù, Rome | SacredHeartBatoni.jpg |
 | epiphany.jpg | The wise men kneel before the child Jesus | Giotto, fresco, Scrovegni Chapel, Padua, 1304–06 | Giotto di Bondone - No. 18 Scenes from the Life of Christ - 2. Adoration of the Magi - WGA09195.jpg |
 | john.jpg | The naming of John the Baptist | Fra Angelico, 15th c., San Marco, Florence | Fra Angelico 002.jpg |
 | allsaints.jpg | The saints in heaven | Fra Angelico, predella of the Fiesole altarpiece (detail), c. 1424, National Gallery, London | Beato angelico, predella della pala di fiesole 02.jpg |

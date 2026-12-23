@@ -348,7 +348,7 @@ main {
   gap: 6px 8px;
   margin-bottom: 8px;
 }
-.begin select {
+:is(.begin, .pick) select {
   min-height: 44px;
   padding: 0 8px;
   border: 1px solid var(--edge);
@@ -779,6 +779,7 @@ figure img {
 .nowbar {
   grid-column: 1/-1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 14px;
   width: 100%;
@@ -794,9 +795,9 @@ figure img {
 .nowbar:hover {
   border-color: var(--gold2);
 }
-.nowbar > span:nth-child(2) {
-  flex: 1;
-  min-width: 0;
+.nowbar .what {
+  flex: 999 1 0;
+  min-width: min-content;
 }
 .nowbar small {
   display: block;
@@ -809,7 +810,9 @@ figure img {
   color: var(--gold2);
 }
 .nowbar .go {
-  flex: none;
+  /* a line of its own where the name needs the room */
+  flex: 1 0 auto;
+  text-align: center;
   padding: 10px 18px;
   border-radius: 8px;
   font-weight: 700;
@@ -871,6 +874,36 @@ figure img {
   }
   body:not(.west) .feat {
     order: 1;
+  }
+}
+/* phones: the Rosary comes before the four boxes, so its button is on the first screen */
+@media (max-width: 759px) {
+  .trad {
+    display: grid;
+  }
+  .trad > :is(.guides, .daily, .liturgy) {
+    order: 2;
+  }
+  .guides {
+    margin: 24px 0 0;
+  }
+}
+/* laptops: the name and the button stand beside the picture */
+@media (min-width: 1000px) and (min-height: 501px) and (max-height: 860px) {
+  .feat {
+    grid-template: "pic say" auto "pic act" 1fr / auto minmax(0, 1fr);
+    gap: 14px 24px;
+    align-items: start;
+  }
+  .feat figure {
+    grid-area: pic;
+    --capw: 0px;
+  }
+  .feat img {
+    --w: min(36dvh, 19vw);
+  }
+  .feat .acts {
+    grid-area: act;
   }
 }
 @media (min-width: 760px) and (max-height: 500px) {
@@ -2222,18 +2255,47 @@ footer button {
 .quiet #voice svg {
   display: none;
 }
-/* Night mode: the whole page dimmed, Settings too */
-.night::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  background: #000;
-  opacity: 0.55;
-  pointer-events: none;
+/* Night mode: a dark palette of its own, so the words stay readable. --maroon is the text on gold, so gold turns to dark bronze with light words */
+.night {
+  --bg: #0b0304;
+  --deep: #070203;
+  --panel: #120507;
+  --ink: #b9ab94;
+  --soft: #a08d6c;
+  --gold: #94763a;
+  --gold2: #b99f62;
+  --brass: #3a2b10;
+  --maroon: #cdb277;
+  --wine: #b99f62;
+  --cin: #d2604f;
+  --red: #6d1420;
+  --pearl1: #a3945f;
+  --pearl2: #7d642f;
+  --frame: #5c4319;
+  --glow: #1a070b;
+  --now: #d8c88f;
+  --bead: #8a1c2a;
+  --leaf: linear-gradient(180deg, #4b3a17, var(--brass));
+  --sunday: #c96a5c;
 }
-.night dialog {
-  filter: brightness(0.6);
+.night header {
+  background: linear-gradient(100deg, #2a1f0b, #3f3013 35%, #2a1f0b);
+}
+.night .bar {
+  background: var(--deep);
+}
+.night .count {
+  background: var(--leaf);
+}
+.night :is(svg, figure) {
+  --maroon: #22060b;
+}
+.night img,
+.night #svg image {
+  filter: brightness(0.55);
+}
+.night img.mark {
+  filter: brightness(0) invert(0.55) sepia(0.7);
 }
 /* Large print: large buttons, and only the prayer and its picture around them */
 .large {
@@ -2258,4 +2320,15 @@ footer button {
     overflow: hidden;
     clip-path: inset(50%);
   }
+}
+/* the mysteries, chosen on the Short on Time pages */
+#home .pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 8px 0 14px;
+}
+.row:has(.tick) + .tip {
+  margin-top: -8px;
 }
