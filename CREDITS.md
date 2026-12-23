@@ -96,6 +96,10 @@ Files in `assets/art/east/`. From Wikimedia Commons, public domain, resized.
 
 - **Eastern Rosary:** "Praying the Rosary (Byzantine)", Ukrainian Catholic Eparchy of Edmonton (eeparchy.com), which permits
   reproduction for personal use.
+- **Eastern morning and evening prayers:** "Hours and Vespers" (2025), Ukrainian Catholic Archeparchy of Winnipeg
+  (archeparchy.ca), and the Morning Prayers of St. Josaphat Ukrainian Catholic Cathedral, Edmonton (stjosaphat.ab.ca).
+- **Western morning and evening prayers:** *A Manual of Prayers for the Use of the Catholic Laity* (1889), public domain, and
+  the United States Conference of Catholic Bishops (usccb.org).
 - **Prayers of the Divine Liturgy:** "The Divine Liturgy of Saint Basil the Great", Ukrainian Catholic Church (ukrcatholic.org).
 - **Prayers of the Mass:** excerpts from the English translation of *The Roman Missal* © 2010, International Commission on
   English in the Liturgy Corporation. All rights reserved.
@@ -110,6 +114,6 @@ Both voices were made with speech synthesis (Fish Audio Drama 3).
 IM Fell English SC (Igino Marini), Libre Caslon Text (The Libre Caslon Text Project Authors) and Source Sans 3 (Adobe), under
 the SIL Open Font License 1.1. The licence texts are in `assets/fonts/`.
 
-## Two Lungs picture and cross
+## Two Lungs picture and logo
 
 `assets/brand/`: made for this project.

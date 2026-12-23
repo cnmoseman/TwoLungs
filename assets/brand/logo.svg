@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="96 163 832 716">
+  <defs>
+    <path id="lung" d="M494 305
+      C496 221 479 164 429 164
+      C357 159 248 254 174 395
+      C106 523 85 650 103 753
+      C117 834 152 877 198 878
+      C249 879 348 836 419 799
+      C466 776 486 744 486 684
+      L486 305 Z"/>
+    <mask id="cross-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024" style="mask-type:luminance">
+      <rect width="1024" height="1024" fill="white"/>
+      <g fill="black">
+        <rect x="478" y="305" width="68" height="51"/>
+        <rect x="486" y="351" width="52" height="333"/>
+        <rect x="402" y="356" width="220" height="44"/>
+        <rect x="350" y="442" width="324" height="44"/>
+        <rect x="297" y="530" width="430" height="50"/>
+      </g>
+    </mask>
+  </defs>
+  <g fill="#3a0710" mask="url(#cross-cutout)">
+    <use href="#lung"/>
+    <use href="#lung" transform="translate(1024 0) scale(-1 1)"/>
+  </g>
+</svg>

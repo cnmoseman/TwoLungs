@@ -19,6 +19,10 @@
       "St. John Paul II, General Audience, November 5, 1997",
       "https://www.vatican.va/content/john-paul-ii/en/audiences/1997/documents/hf_jp-ii_aud_05111997.html",
     ],
+    papyrus: [
+      "Roger Pearse, a review of the scholarship on the age of the papyrus",
+      "https://www.roger-pearse.com/weblog/2023/08/24/theotokos-a-review-of-the-scholarship-on-the-paleographical-date-of-p-ryl-iii-407-sub-tuum-praesidium/",
+    ],
     images: [
       "St. John Paul II, Duodecimum Saeculum, on sacred images",
       "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1987/documents/hf_jp-ii_apl_19871204_duodecimum-saeculum.html",
@@ -242,14 +246,14 @@
           h("Under Your Protection") +
           "{{flee}}" +
           p(
-            "This is the oldest known prayer that calls on Mary for help. It goes back to the third century, and both East and West still pray it. These are the words used in the Eastern Rosary on this site.",
+            "St. John Paul II said that this, the first known prayer that calls on Mary, goes back to the third century. Scholars disagree about how old the oldest copy is. Both East and West still pray it. These are the words used in the Eastern Rosary on this site.",
           ) +
           h("The Rosary") +
           p(
             "It grew up in the West in the Middle Ages, as the people’s form of the Liturgy of the Hours, the daily prayer of monks and clergy. In the Byzantine East, people prayed to Mary with the Akathist, a long hymn sung standing, and the Paraclesis, a service asking for her help.",
           ),
       ),
-      src: ["ccc", "protection", "akathist"],
+      src: ["ccc", "protection", "papyrus", "akathist"],
     },
     {
       id: "art",

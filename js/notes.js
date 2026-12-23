@@ -75,6 +75,28 @@ window.NOTES = {
       "It comes from the first two ecumenical councils, in 325 and 381. The great Churches of East and West still share it.",
     src: [["Catechism of the Catholic Church, 195", "https://www.vatican.va/archive/ENG0015/__P14.HTM"]],
   },
+  morning: {
+    verse: "“I am the light of the world.” (John 8:12)",
+    history:
+      "The prayer to Christ, the true Light, closes the First Hour, the Church’s prayer at the start of the day.",
+    src: [
+      [
+        "Hours and Vespers, Ukrainian Catholic Archeparchy of Winnipeg",
+        "https://archeparchy.ca/wp-content/uploads/2025/08/Hours-Vespers.pdf",
+      ],
+    ],
+  },
+  evening: {
+    verse:
+      "“Let my prayer be directed as incense in thy sight; the lifting up of my hands, as evening sacrifice.” (Psalm 140:2; Psalm 141 in most modern Bibles)",
+    history: "“O Joyful Light” is sung at Vespers, the Church’s evening prayer.",
+    src: [
+      [
+        "Hours and Vespers, Ukrainian Catholic Archeparchy of Winnipeg",
+        "https://archeparchy.ca/wp-content/uploads/2025/08/Hours-Vespers.pdf",
+      ],
+    ],
+  },
   meal: {
     verse:
       "Jesus “took the five loaves and the two fishes, and looking up to heaven, he blessed, and brake, and gave the loaves to his disciples”. (Matthew 14:19)",
@@ -102,7 +124,7 @@ window.NOTES = {
     verse:
       "“Lift up your gates, O ye princes, and be ye lifted up, O eternal gates: and the King of Glory shall enter in.” (Psalm 23:7; Psalm 24 in most modern Bibles)",
     history:
-      "People once sang that psalm while the bread and wine were carried in. Around 573, Patriarch Eutyches of Constantinople worried that its words made people think they were already consecrated, and this hymn took its place.",
+      "People once sang that psalm while the bread and wine were carried in. A Patriarch of Constantinople worried that its words made people think they were already consecrated, and around 573 this hymn took its place.",
     src: [
       [
         "Metropolitan Cantor Institute, Pittsburgh, The Great Entrance",
@@ -114,14 +136,14 @@ window.NOTES = {
     verse:
       "The song of the angels in Isaiah’s vision, “Holy, holy, holy, the Lord God of hosts” (Isaiah 6:3), and of the crowd on Palm Sunday, “Blessed is he that cometh in the name of the Lord: Hosanna in the highest.” (Matthew 21:9)",
     history:
-      "It is one of the oldest parts of the liturgy we know of. St. Clement of Rome, who died about 104, already seems to describe Christians singing it together.",
+      "It is one of the oldest parts of the liturgy we know of. St. Clement of Rome, pope at the end of the first century, already seems to describe Christians singing it together.",
     src: [["Catholic Encyclopedia, Sanctus", "https://www.newadvent.org/cathen/13432a.htm"]],
   },
   sanctus: {
     verse:
       "The song of the angels in Isaiah’s vision, “Holy, holy, holy, the Lord God of hosts” (Isaiah 6:3), and of the crowd on Palm Sunday, “Blessed is he that cometh in the name of the Lord: Hosanna in the highest.” (Matthew 21:9)",
     history:
-      "It is one of the oldest parts of the liturgy we know of. St. Clement of Rome, who died about 104, already seems to describe Christians singing it together.",
+      "It is one of the oldest parts of the liturgy we know of. St. Clement of Rome, pope at the end of the first century, already seems to describe Christians singing it together.",
     src: [["Catholic Encyclopedia, Sanctus", "https://www.newadvent.org/cathen/13432a.htm"]],
   },
   truly: {
@@ -153,11 +175,16 @@ window.NOTES = {
   },
   flee: {
     verse: "At Cana, Mary saw what was needed and told Jesus, “They have no wine.” (John 2:3)",
-    history: "A form of the oldest known prayer that calls on Mary for help. It goes back to the third century.",
+    history:
+      "St. John Paul II said that the first known prayer that calls on Mary goes back to the third century. This is a form of it. Scholars disagree about how old the oldest copy is.",
     src: [
       [
         "St. John Paul II, General Audience, November 5, 1997",
         "https://www.vatican.va/content/john-paul-ii/en/audiences/1997/documents/hf_jp-ii_aud_05111997.html",
+      ],
+      [
+        "Roger Pearse, a review of the scholarship on the age of the papyrus",
+        "https://www.roger-pearse.com/weblog/2023/08/24/theotokos-a-review-of-the-scholarship-on-the-paleographical-date-of-p-ryl-iii-407-sub-tuum-praesidium/",
       ],
     ],
   },
@@ -230,6 +257,18 @@ window.NOTES = {
       "It is the ancient baptismal creed of the Church of Rome, named for the apostles because it sums up their faith.",
     src: [["Catechism of the Catholic Church, 194", "https://www.vatican.va/archive/ENG0015/__P14.HTM"]],
   },
+  wmorning: {
+    verse: "“O God, my God, to thee do I watch at break of day.” (Psalm 62:2; Psalm 63 in most modern Bibles)",
+    history:
+      "Two of these prayers come from the prayer book the U.S. bishops ordered at the Third Plenary Council of Baltimore, in 1884.",
+    src: [["A Manual of Prayers for the Use of the Catholic Laity, 1889", "https://archive.org/details/manua00wood"]],
+  },
+  wevening: {
+    verse:
+      "“In peace in the selfsame I will sleep, and I will rest: For thou, O Lord, singularly hast settled me in hope.” (Psalm 4:9-10; 4:8 in most modern Bibles)",
+    history: "“Visit, we beseech Thee” is from Compline, the Church’s prayer before sleep.",
+    src: [["A Manual of Prayers for the Use of the Catholic Laity, 1889", "https://archive.org/details/manua00wood"]],
+  },
   wmeal: {
     verse: "“He took bread, and blessed, and brake, and gave to them.” (Luke 24:30)",
     history: "",
@@ -256,7 +295,7 @@ window.NOTES = {
   agnus: {
     verse:
       "John the Baptist said of Jesus: “Behold the Lamb of God, behold him who taketh away the sin of the world.” (John 1:29)",
-    history: "Pope Sergius I had clergy and people sing it at the breaking of the Host, in 687.",
+    history: "Pope Sergius I, who became pope in 687, had clergy and people sing it at the breaking of the Host.",
     src: [["Catholic Encyclopedia, Agnus Dei", "https://www.newadvent.org/cathen/01221a.htm"]],
   },
   worthy: {
@@ -279,11 +318,16 @@ window.NOTES = {
   },
   protection: {
     verse: "“And whence is this to me, that the mother of my Lord should come to me?” (Luke 1:43)",
-    history: "The oldest known prayer that calls on Mary for help. It goes back to the third century.",
+    history:
+      "St. John Paul II said that the first known prayer that calls on Mary goes back to the third century. This is that prayer. Scholars disagree about how old the oldest copy is.",
     src: [
       [
         "St. John Paul II, General Audience, November 5, 1997",
         "https://www.vatican.va/content/john-paul-ii/en/audiences/1997/documents/hf_jp-ii_aud_05111997.html",
+      ],
+      [
+        "Roger Pearse, a review of the scholarship on the age of the papyrus",
+        "https://www.roger-pearse.com/weblog/2023/08/24/theotokos-a-review-of-the-scholarship-on-the-paleographical-date-of-p-ryl-iii-407-sub-tuum-praesidium/",
       ],
     ],
   },

@@ -151,6 +151,29 @@
     ),
   ];
 
+  /* said in more than one place */
+  const HEAVENLY = L(
+    "Heavenly King,",
+    " Advocate, Spirit of Truth, Who are everywhere present and fill all things, Treasury of Blessings, Bestower of Life, come and dwell within us; cleanse us of all that defiles us, and, O Good One, save our souls.",
+  );
+  const HOLYGOD = L("Holy God,", " Holy and Mighty, Holy and Immortal, have mercy on us. (3 times)");
+  const SAINTS = L(
+    "Through the prayers",
+    " of the Mother of God and of all the Saints, Lord, Jesus Christ our God, have mercy on us. Amen.",
+  );
+  const CONTRITION = [
+    L(
+      "O my God,",
+      " I am heartily sorry for having offended Thee, and I detest all my sins because of Thy just punishments, but most of all because they offend Thee, my God, who art all good and deserving of all my love.",
+    ),
+    T("I firmly resolve, with the help of Thy grace, to sin no more and to avoid the near occasions of sin. Amen."),
+  ];
+  const SIMEON = [
+    L(
+      "Now",
+      " thou dost dismiss thy servant, O Lord, according to thy word in peace: because my eyes have seen thy salvation, which thou hast prepared before the face of all peoples: a light to the revelation of the Gentiles and the glory of thy people Israel.",
+    ),
+  ];
   const FLEE = [
     L(
       "We flee",
@@ -230,27 +253,8 @@
       null,
       "trinity",
     );
-    add(
-      "cross",
-      W1,
-      "Heavenly King",
-      [
-        L(
-          "Heavenly King,",
-          " Advocate, Spirit of Truth, Who are everywhere present and fill all things, Treasury of Blessings, Bestower of Life, come and dwell within us; cleanse us of all that defiles us, and, O Good One, save our souls.",
-        ),
-      ],
-      null,
-      "trinity",
-    );
-    add(
-      "cross",
-      W1,
-      "Holy God",
-      [L("Holy God,", " Holy and Mighty, Holy and Immortal, have mercy on us. (3 times)"), glory],
-      null,
-      "trinity",
-    );
+    add("cross", W1, "Heavenly King", [HEAVENLY], null, "trinity");
+    add("cross", W1, "Holy God", [HOLYGOD, glory], null, "trinity");
     add(
       "cross",
       W1,
@@ -343,20 +347,7 @@
       null,
       "vladimir",
     );
-    add(
-      "medal",
-      WE,
-      "Through the prayers",
-      [
-        L(
-          "Through the prayers",
-          " of the Mother of God and of all the Saints, Lord, Jesus Christ our God, have mercy on us. Amen.",
-        ),
-        sign3,
-      ],
-      null,
-      "vladimir",
-    );
+    add("medal", WE, "Through the prayers", [SAINTS, sign3], null, "vladimir");
   }
   function say(st) {
     steps = st;
@@ -479,13 +470,7 @@
       title: "Act of Contrition",
       where: "Sorrow for sin, often prayed at confession.",
       ic: "w_crucifixion",
-      paras: [
-        L(
-          "O my God,",
-          " I am heartily sorry for having offended Thee, and I detest all my sins because of Thy just punishments, but most of all because they offend Thee, my God, who art all good and deserving of all my love.",
-        ),
-        T("I firmly resolve, with the help of Thy grace, to sin no more and to avoid the near occasions of sin. Amen."),
-      ],
+      paras: CONTRITION,
     },
     queen: {
       title: "Hail, Holy Queen",
@@ -625,7 +610,7 @@
       where: "The Thrice-holy Hymn, before the readings in both Liturgies.",
       ic: "baptism",
       paras: [
-        L("Holy God,", " Holy and Mighty, Holy and Immortal, have mercy on us. (3 times)"),
+        HOLYGOD,
         glory,
         T("Holy and Immortal, have mercy on us."),
         L("Holy God,", " Holy and Mighty, Holy and Immortal, have mercy on us."),
@@ -696,6 +681,124 @@
       ],
     },
     /* for hard moments: the pages are in moments.js */
+    /* morning and evening. East: Archeparchy of Winnipeg (First Hour, Vespers) and St. Josaphat Cathedral, Edmonton. West: A Manual of Prayers (1889) and usccb.org */
+    morning: {
+      title: "Morning Prayers",
+      where: "To begin the day with God.",
+      ic: "entrance",
+      rep: 1,
+      paras: [
+        R("Make the sign of the cross three times."),
+        sign3,
+        HEAVENLY,
+        HOLYGOD,
+        glory,
+        L(
+          "O Christ, the true Light",
+          " who enlightens and sanctifies everyone in the world, mark us with the light of Your countenance so that we may see the unapproachable radiance. Let our life be straight along the path of Your commandments, through the prayers of Your most pure Mother and of all Your saints. Amen.",
+        ),
+        L(
+          "Angel of God,",
+          " my holy guardian, given to me for my protection! I implore you to enlighten me this day, to protect me from all evil, to urge me on to do good deeds and to guide me on the path of salvation. Amen.",
+        ),
+        L(
+          "O Heavenly Father,",
+          " I surrender myself to You this day. I give You my heart, my will, my whole life. May Your holy will be accomplished in me, today and for all eternity. Amen.",
+        ),
+        SAINTS,
+        R("Make the sign of the cross three times."),
+        sign3,
+      ],
+    },
+    evening: {
+      title: "Evening Prayers",
+      where: "Thanks at sunset, and peace for the night.",
+      ic: "marybirth",
+      rep: 1,
+      paras: [
+        R("Make the sign of the cross three times."),
+        sign3,
+        L(
+          "O joyful Light!",
+          " Light and holy Glory of the Father immortal, the heavenly, holy, the blessed One, O Jesus Christ! Now that we have reached the setting of the sun, and see the evening light, we sing to God, Father, Son, and Holy Spirit. It is fitting at all times to raise a song of praise in measured melody to You, O Son of God, the Giver of Life. Behold, the universe sings Your glory.",
+        ),
+        L(
+          "Deign, O Lord,",
+          " to keep us this evening without sin. Blessed are You, O Lord God of our Fathers, and praised and glorified is Your name forever. Amen.",
+        ),
+        T("Let Your mercy, O Lord, be upon us because we have set our hope in You."),
+        L(
+          "Grant",
+          " that this evening and the coming night may be spent in peace; clothe us with the armor of light; save us from the fears of the night and from things that lurk in darkness. Grant that the sleep You have given to refresh us from our fatigue may be free from every evil.",
+        ),
+        T(
+          "Yes, O Lord and Giver of all good things, grant that, having found favor in Your sight, we may lie down to rest, remembering Your name throughout the night; and enlightened by the practice of Your commandments, may we rise in gladness of soul to praise Your goodness.",
+        ),
+        T(
+          "For You are a gracious Lord Who loves all humanity, and we glorify You, Father, Son, and Holy Spirit, now and forever and ever. Amen.",
+        ),
+        ...SIMEON,
+        ...FLEE,
+        R("Make the sign of the cross three times."),
+        sign3,
+      ],
+    },
+    wmorning: {
+      title: "Morning Prayers",
+      where: "To begin the day with God.",
+      ic: "w_sacredheart",
+      rep: 1,
+      paras: [
+        R("Make the sign of the cross."),
+        signW,
+        L(
+          "My God,",
+          " I most humbly thank Thee for all the favors Thou hast bestowed upon me up to the present moment. I give Thee thanks from the bottom of my heart that Thou hast created me after Thine own image and likeness, that Thou hast redeemed me by the precious blood of Thy dear Son, and that Thou hast preserved me and brought me safe to the beginning of another day.",
+        ),
+        L(
+          "O Jesus,",
+          " through the Immaculate Heart of Mary, I offer you my prayers, works, joys and sufferings of this day for all the intentions of your Sacred Heart, in union with the Holy Sacrifice of the Mass throughout the world, for the salvation of souls, the reparation for sins, the reunion of all Christians, and in particular for the intentions of the Holy Father this month. Amen.",
+        ),
+        L(
+          "Angel of God,",
+          " my guardian dear, to whom God’s love commits me here, ever this day be at my side, to light and guard, to rule and guide. Amen.",
+        ),
+        L(
+          "May the power",
+          " of the Father govern and protect me! May the wisdom of the Son teach and enlighten me! May the influence of the Holy Ghost renew and quicken me! May the blessing of the All-holy Trinity, the Father, the Son, and the Holy Ghost, be with me, now and for evermore. Amen.",
+        ),
+      ],
+    },
+    wevening: {
+      title: "Evening Prayers",
+      where: "A look back over the day, and rest.",
+      ic: "w_joseph",
+      rep: 1,
+      paras: [
+        R("Make the sign of the cross."),
+        signW,
+        L(
+          "O my God,",
+          " I present myself before Thee at the end of another day, to offer Thee anew the homage of my heart. I humbly adore Thee, my Creator, my Redeemer, and my Judge! I believe in Thee, because Thou art Truth itself; I hope in Thee, because Thou art faithful to Thy promises; I love Thee with my whole heart, because Thou art infinitely worthy of being loved; and for Thy sake I love my neighbor as myself.",
+        ),
+        R("Look back over the day for a moment. Give thanks for what was good, and be sorry for what was not."),
+        ...CONTRITION,
+        L(
+          "Visit, we beseech Thee,",
+          " O Lord, this habitation, and drive far from it all snares of the enemy: let Thy holy Angels dwell therein to keep us in peace: and may Thy blessing be upon us always. Through our Lord Jesus Christ. Amen.",
+        ),
+        L(
+          "Bless, O Lord,",
+          " the repose I am about to take, that, my bodily strength being renewed, I may be the better enabled to serve Thee. Amen.",
+        ),
+        L(
+          "O Blessed Virgin Mary,",
+          " Mother of mercy, pray for me, that I may be preserved this night from all evil, whether of body or soul. Blessed St. Joseph, and all ye saints and angels of Paradise, especially my guardian angel and my chosen patron, watch over me. I commend myself to your protection now and always. Amen.",
+        ),
+        R("Make the sign of the cross."),
+        signW,
+      ],
+    },
     /* meal prayers: East from the Eparchy of Edmonton (the noonday meal), West from the U.S. Catechism for Adults, p. 331 */
     meal: {
       title: "Before Meals",
@@ -822,12 +925,7 @@
       where: "Luke 2:29 to 32.",
       ic: "dormition",
       rep: 1,
-      paras: [
-        L(
-          "Now",
-          " thou dost dismiss thy servant, O Lord, according to thy word in peace: because my eyes have seen thy salvation, which thou hast prepared before the face of all peoples: a light to the revelation of the Gentiles and the glory of thy people Israel.",
-        ),
-      ],
+      paras: SIMEON,
     },
     psalm117: {
       title: "Psalm 117",
@@ -1586,7 +1684,19 @@
         "The marked days are those of the Byzantine Catholic Metropolia of Pittsburgh: the first day of the Great Fast and Great Friday without meat, eggs or dairy, and no meat on the Wednesdays and Fridays of the Great Fast. Other Eastern Catholic Churches differ, so ask your parish.",
       rosary: "The Eastern Rosary",
       time: "About 30 to 40 minutes with the voice.",
-      prayers: ["rejoice", "father", "jesus", "sinner", "sinnerfull", "communion", "creed", "meal", "aftermeal"],
+      prayers: [
+        "rejoice",
+        "father",
+        "jesus",
+        "sinner",
+        "sinnerfull",
+        "communion",
+        "creed",
+        "morning",
+        "evening",
+        "meal",
+        "aftermeal",
+      ],
       more: {
         title: "Prayers of the Divine Liturgy",
         note: "St. John Chrysostom’s Liturgy is the usual one; St. Basil’s is prayed about ten times a year, mostly in Lent and Holy Week. The people’s prayers are the same except where marked. The Our Father, Nicene Creed and Prayer Before Communion above belong to both.",
@@ -1606,7 +1716,19 @@
         "Ash Wednesday and Good Friday are days of fasting, for ages 18 to 59. Those days and the Fridays of Lent are without meat, from age 14.",
       rosary: "The Western Rosary",
       time: "About 30 minutes with the voice.",
-      prayers: ["hailmary", "wfather", "wglory", "contrition", "queen", "anima", "apostles", "wmeal", "waftermeal"],
+      prayers: [
+        "hailmary",
+        "wfather",
+        "wglory",
+        "contrition",
+        "queen",
+        "anima",
+        "apostles",
+        "wmorning",
+        "wevening",
+        "wmeal",
+        "waftermeal",
+      ],
       more: {
         title: "Prayers of the Mass",
         note: "In the order they are prayed. The Our Father and the Apostles’ Creed above are also prayed at Mass.",
