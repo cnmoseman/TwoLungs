@@ -10,9 +10,8 @@
       L486 305 Z"/>
     <mask id="cross-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024" style="mask-type:luminance">
       <rect width="1024" height="1024" fill="white"/>
-      <g fill="black">
-        <rect x="478" y="305" width="68" height="51"/>
-        <rect x="486" y="351" width="52" height="333"/>
+      <g fill="black" transform="translate(512 443) scale(1.12) translate(-512 -443)">
+        <rect x="486" y="305" width="52" height="390"/>
         <rect x="402" y="356" width="220" height="44"/>
         <rect x="350" y="442" width="324" height="44"/>
         <rect x="297" y="530" width="430" height="50"/>
