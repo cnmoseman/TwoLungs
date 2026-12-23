@@ -67,14 +67,14 @@
     f(8, 15, "Dormition of the Theotokos", 2, { pic: "dormition", ...mary });
     f(8, 29, "Beheading of St. John the Baptist");
     f(9, 1, "Beginning of the Church Year");
-    f(9, 8, "Nativity of the Theotokos", 2, mary);
-    f(9, 14, "Exaltation of the Holy Cross", 2, { pray: "trisagion" });
+    f(9, 8, "Nativity of the Theotokos", 2, { pic: "marybirth", ...mary });
+    f(9, 14, "Exaltation of the Holy Cross", 2, { pic: "holycross", pray: "trisagion" });
     f(9, 26, "Dormition of St. John the Theologian");
     f(10, 1, "Protection of the Theotokos", 1, mary);
     f(10, 26, "St. Demetrius the Great Martyr");
     f(10, 31, "Blessed Theodore Romzha, Bishop of Mukachevo and Martyr");
     f(11, 8, "St. Michael and all the Angelic Powers");
-    f(11, 21, "Entrance of the Theotokos into the Temple", 2, mary);
+    f(11, 21, "Entrance of the Theotokos into the Temple", 2, { pic: "entrance", ...mary });
     f(12, 6, "St. Nicholas, Archbishop of Myra");
     f(12, 8, "Maternity of St. Anna", 1, mary);
     f(12, 24, "Vigil of the Nativity", 1, basil);
@@ -101,13 +101,13 @@
     p(-15, "Akathistos Saturday", 1, mary);
     p(-14, "Fifth Sunday of the Great Fast: St. Mary of Egypt", 1, basil);
     p(-8, "Lazarus Saturday");
-    p(-7, "Palm Sunday: the Entrance of Our Lord into Jerusalem", 2);
+    p(-7, "Palm Sunday: the Entrance of Our Lord into Jerusalem", 2, { pic: "palms" });
     p(-6, "Great and Holy Monday");
     p(-5, "Great and Holy Tuesday");
     p(-4, "Great and Holy Wednesday");
     p(-3, "Great and Holy Thursday: the Mystical Supper", 2, { pic: "supper", ...basil });
     p(-2, "Great and Holy Friday", 2, { pic: "crucifixion", pray: "trisagion" });
-    p(-1, "Great and Holy Saturday", 2, basil);
+    p(-1, "Great and Holy Saturday", 2, { pic: "lamentation", ...basil });
     p(0, "Pascha: the Resurrection of Our Lord", 3, { pic: "resurrection", pray: "onlybegotten" });
     p(7, "Thomas Sunday");
     p(14, "Sunday of the Myrrh-bearing Women");
@@ -198,7 +198,7 @@
     const bound = (m, d) => (/[16]/.test(parts(num(y, m, d)).w) ? {} : { holy: true });
 
     f(1, 1, "Mary, the Holy Mother of God", 2, { pic: "w_madonna", ...mary, ...bound(1, 1) });
-    add(epiphany, "The Epiphany of the Lord", 2, { c: W, pray: "gloria" });
+    add(epiphany, "The Epiphany of the Lord", 2, { c: W, pic: "w_epiphany", pray: "gloria" });
     add(baptism, "The Baptism of the Lord", 1, { c: W, pic: "w_baptism", pray: "wcreed" });
     f(2, 2, "The Presentation of the Lord", 1, { c: W, pic: "w_presentation" });
     const chair = num(y, 2, 22);
@@ -209,22 +209,22 @@
     else if (!parts(joseph).w) joseph++;
     if (ann >= E - 7 && ann <= E + 7) ann = E + 8;
     else if (!parts(ann).w) ann++;
-    add(joseph, "St. Joseph, Spouse of the Blessed Virgin Mary", 2, { c: W });
+    add(joseph, "St. Joseph, Spouse of the Blessed Virgin Mary", 2, { c: W, pic: "w_joseph" });
     add(ann, "The Annunciation of the Lord", 2, { pic: "w_annunciation", ...mary });
     const visit = num(y, 5, 31);
     if (parts(visit).w && visit !== E + 50) add(visit, "The Visitation of Mary", 1, { pic: "w_visitation", ...mary });
     const john = num(y, 6, 24);
-    add(john === E + 68 ? john - 1 : john, "The Nativity of St. John the Baptist", 2, { c: W });
-    f(6, 29, "Saints Peter and Paul, Apostles", 2, { c: R });
+    add(john === E + 68 ? john - 1 : john, "The Nativity of St. John the Baptist", 2, { c: W, pic: "w_john" });
+    f(6, 29, "Saints Peter and Paul, Apostles", 2, { c: R, pic: "w_peterpaul" });
     f(8, 6, "The Transfiguration of the Lord", 1, { c: W, pic: "w_transfiguration" });
     f(8, 15, "The Assumption of the Blessed Virgin Mary", 2, { pic: "w_assumption", ...mary, ...bound(8, 15) });
     if (parts(num(y, 9, 8)).w) f(9, 8, "The Nativity of the Blessed Virgin Mary", 1, mary);
     f(9, 14, "The Exaltation of the Holy Cross", 1, { c: R, pray: "anima" });
-    f(11, 1, "All Saints", 2, { c: W, ...bound(11, 1) });
+    f(11, 1, "All Saints", 2, { c: W, pic: "w_allsaints", ...bound(11, 1) });
     f(11, 2, "All Souls’ Day", 1, { c: V });
     f(11, 9, "The Dedication of the Lateran Basilica", 1, { c: W });
     const imm = num(y, 12, 8);
-    add(parts(imm).w ? imm : imm + 1, "The Immaculate Conception", 2, { ...mary, holy: true });
+    add(parts(imm).w ? imm : imm + 1, "The Immaculate Conception", 2, { pic: "w_immaculate", ...mary, holy: true });
     if (parts(num(y, 12, 12)).w) f(12, 12, "Our Lady of Guadalupe", 1, mary);
     f(12, 25, "The Nativity of the Lord: Christmas", 2, { c: W, pic: "w_nativity", pray: "gloria", holy: true });
     const xmas = num(y, 12, 25);
@@ -236,7 +236,7 @@
     p(-7, "Palm Sunday of the Lord’s Passion", 2, { c: R, pic: "w_entry" });
     p(-3, "Holy Thursday: the Mass of the Lord’s Supper", 2, { c: W, pic: "w_supper", pray: "anima" });
     p(-2, "Good Friday: the Passion of the Lord", 2, { c: R, pic: "w_crucifixion", pray: "contrition" });
-    p(-1, "Holy Saturday: the Easter Vigil at night", 2, { c: W, pray: "apostles" });
+    p(-1, "Holy Saturday: the Easter Vigil at night", 2, { c: W, pic: "w_lamentation", pray: "apostles" });
     p(0, "Easter Sunday: the Resurrection of the Lord", 3, { c: W, pic: "w_resurrection", pray: "apostles" });
     p(7, "Second Sunday of Easter: Divine Mercy Sunday", 1, { c: W });
     for (let i = 3; i <= 6; i++) p(7 * i - 7, `${nth(i)} Sunday of Easter`, 1, { c: W });
@@ -246,9 +246,9 @@
     p(50, "Mary, Mother of the Church", 1, mary);
     p(56, "The Most Holy Trinity", 2, { c: W, pic: "w_trinity", pray: "wglory" });
     p(63, "The Most Holy Body and Blood of Christ", 2, { c: W, pic: "w_lamb", pray: "anima" });
-    p(68, "The Most Sacred Heart of Jesus", 2, { c: W, pray: "anima" });
+    p(68, "The Most Sacred Heart of Jesus", 2, { c: W, pic: "w_sacredheart", pray: "anima" });
     if (E + 69 !== num(y, 6, 29)) p(69, "The Immaculate Heart of Mary", 1, mary);
-    add(king, "Our Lord Jesus Christ, King of the Universe", 2, { c: W });
+    add(king, "Our Lord Jesus Christ, King of the Universe", 2, { c: W, pic: "w_king" });
     for (let i = 0; i < 4; i++)
       add(advent + 7 * i, `${nth(i + 1)} Sunday of Advent`, 1, { c: i === 2 ? "rose or violet" : V });
 

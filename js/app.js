@@ -965,9 +965,9 @@
       ""; /* the open prayer was opened from the calendar ("cal") or a Learn page (its id), so leaving it goes back there */
   let aside = ""; /* the key of the one that is open; the place in the Rosary is kept */
   const here = () => OTHER[aside] || steps[S.i];
-  /* the separate prayers that are also part of a Rosary: only these show the beads, the others just the picture */
+  /* the separate prayers that are also part of a Rosary show the beads, the Jesus Prayer its rope, the others just the picture */
   const ONBEADS = new Set(
-    "rejoice father creed trisagion truly flee hailmary wfather wglory queen apostles".split(" "),
+    "jesus rejoice father creed trisagion truly flee hailmary wfather wglory queen apostles".split(" "),
   );
   const plain = () => !!aside && !ONBEADS.has(aside);
   /* repeating a separate prayer: rounds prayed so far, and whether the chosen number has been reached */
@@ -983,7 +983,7 @@
         : rounds === 1
           ? "Prayed once"
           : `Prayed ${rounds} times`;
-  /* the badge, the beads and the buttons of a separate prayer: the beads, where shown, count fifty to a round */
+  /* the badge, the beads and the buttons of a separate prayer: the beads, where shown, count fifty to a round, the rope its knots */
   const LEARN = window.LEARN,
     MOMENTS = window.MOMENTS,
     BRIEF = window.BRIEF,
@@ -1065,11 +1065,44 @@
     }
   }
   const seq = ["cross", "p1", "s1", "s2", "s3", "p2", ...loop, "medal"];
+  /* the prayer rope of the Jesus Prayer: 33, 50 or 100 knots, with a gold bead after every ten (eleven of the 33) */
+  const ROPE = "jesus",
+    KNOTS = { 33: { by: 11, r: 8 }, 50: { by: 10, r: 6 }, 100: { by: 10, r: 3.3 } };
+  const onKnots = () => aside === ROPE,
+    round = () => (onKnots() ? S.knots : 50); /* how many prayers fill the beads once */
+  let knots = [];
+  function tie() {
+    const { by, r } = KNOTS[S.knots],
+      slots = S.knots + S.knots / by;
+    knots = [];
+    for (let s = 0; s < slots; s++) {
+      const a = ((90 + (s * 360) / slots) * Math.PI) / 180,
+        at = { x: CX + RAD * Math.cos(a), y: CY + RAD * Math.sin(a) };
+      knots.push(
+        s % (by + 1) ? { ...at, r, id: "k" + knots.filter((k) => k.id).length } : { ...at, r: Math.min(r, 4.5) },
+      );
+    }
+  }
   /* the beads in use: all of them, or those of the part being prayed */
   const onRope = () => (S.part ? seq.filter((b) => steps.some((s) => s.bead === b)) : seq);
 
   /* w_… = the Western side's own paintings (assets/art/west/) */
   const IMG = {
+    /* the great feasts */
+    marybirth: "assets/art/east/marybirth.jpg",
+    holycross: "assets/art/east/holycross.jpg",
+    palms: "assets/art/east/palms.jpg",
+    lamentation: "assets/art/east/lamentation.jpg",
+    w_joseph: "assets/art/west/joseph.jpg",
+    w_peterpaul: "assets/art/west/peterpaul.jpg",
+    w_immaculate: "assets/art/west/immaculate.jpg",
+    w_lamentation: "assets/art/west/lamentation.jpg",
+    w_sacredheart: "assets/art/west/sacredheart.jpg",
+    entrance: "assets/art/east/entrance.jpg",
+    w_epiphany: "assets/art/west/epiphany.jpg",
+    w_john: "assets/art/west/john.jpg",
+    w_allsaints: "assets/art/west/allsaints.jpg",
+    w_king: "assets/art/west/king.jpg",
     w_lamb: "assets/art/west/lamb.jpg",
     w_centurion: "assets/art/west/centurion.jpg",
     w_entry: "assets/art/west/entry.jpg",
@@ -1128,6 +1161,20 @@
   };
   /* round medallion: [centre x, centre y, radius] of the part shown, as fractions of the picture's width */
   const CROP = {
+    marybirth: [0.33, 0.6, 0.3],
+    holycross: [0.47, 0.45, 0.35],
+    palms: [0.35, 0.62, 0.3],
+    lamentation: [0.27, 0.47, 0.3],
+    w_joseph: [0.6, 0.28, 0.3],
+    w_peterpaul: [0.45, 0.32, 0.35],
+    w_immaculate: [0.5, 0.35, 0.3],
+    w_lamentation: [0.3, 0.66, 0.25],
+    w_sacredheart: [0.5, 0.42, 0.35],
+    entrance: [0.52, 0.31, 0.3],
+    w_epiphany: [0.6, 0.6, 0.3],
+    w_john: [0.4, 0.68, 0.3],
+    w_allsaints: [0.5, 0.375, 0.3],
+    w_king: [0.5, 0.375, 0.3],
     w_lamb: [0.5, 0.33, 0.32],
     w_centurion: [0.33, 0.32, 0.3],
     w_entry: [0.4, 0.42, 0.3],
@@ -1196,7 +1243,39 @@
 <g clip-path="url(#med)"><image id="medimg" preserveAspectRatio="xMinYMin meet"/></g>
 <circle cx="${CX}" cy="${CY}" r="94" fill="none" stroke="var(--goldd)" stroke-width="1.2"/>`;
   const svg = document.getElementById("svg");
+  /* a knot of wool: round, with its strands crossing */
+  const knot = ({ x, y, r, id }, turn = 0) => {
+    const q = r * 0.62,
+      ball = `<circle class="bd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="var(--wool)" stroke="var(--soft)" stroke-width=".8"/>`,
+      weave = `<path class="weave" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn})" d="M${-q} ${-q}L${q} ${q}M${q} ${-q}L${-q} ${q}" stroke-width="${(r * 0.17).toFixed(2)}"/>`;
+    return `<g${id ? ` data-b="${id}"` : ""}>${ball}${weave}</g>`;
+  };
+  function drawKnots() {
+    tie();
+    const cord = `fill="none" stroke="var(--soft)" stroke-width="1.6"`,
+      cross = [
+        [0, 281],
+        [0, 291.5],
+        [-10.5, 302],
+        [0, 302],
+        [10.5, 302],
+        [0, 312.5],
+        [0, 323],
+      ];
+    let h = `<circle class="chain" cx="${CX}" cy="${CY}" r="${RAD}" ${cord}/><path class="chain" d="M${CX} ${CY + RAD}V330" ${cord}/>`;
+    h += icon + `<circle id="halo" r="13" fill="var(--gold2)" opacity=".35"/>`;
+    for (const k of knots)
+      h += k.id
+        ? knot(k, (Math.atan2(k.y - CY, k.x - CX) * 180) / Math.PI)
+        : `<circle cx="${k.x.toFixed(1)}" cy="${k.y.toFixed(1)}" r="${k.r}" fill="var(--pearl2)" stroke="var(--maroon)" stroke-width=".9"/>`;
+    for (const [x, y] of cross) h += knot({ x: CX + x, y, r: 5.6 });
+    /* the tassel */
+    for (let i = -4; i <= 4; i++)
+      h += `<path d="M${CX + i * 0.7} 332Q${CX + i * 1.5} 344 ${CX + i * 2.1} ${366 - Math.abs(i)}" fill="none" stroke="var(${i % 2 ? "--bead" : "--red"})" stroke-width="1.7" stroke-linecap="round"/>`;
+    svg.innerHTML = h + `<rect x="${CX - 4.5}" y="328.5" width="9" height="5" rx="1.5" fill="var(--pearl2)"/>`;
+  }
   function drawRope() {
+    if (onKnots()) return drawKnots();
     let h = `<defs><radialGradient id="bg" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="var(--pearl1)"/><stop offset=".45" stop-color="var(--pearl2)"/><stop offset="1" stop-color="var(--goldd)"/></radialGradient></defs>`;
     h += `<circle class="chain" cx="${CX}" cy="${CY}" r="${RAD}" fill="none" stroke="var(--goldd)" stroke-width="1.3"/>`;
     h += `<line class="chain" x1="${CX}" y1="${CY + RAD}" x2="${CX}" y2="394" stroke="var(--goldd)" stroke-width="1.3"/>`;
@@ -1218,7 +1297,11 @@
                   : `${ORD[+b.id[1]]} decade, bead ${+b.id[3] + 1} of 10`;
       h += `<g data-b="${b.id}" tabindex="-1" role="button" aria-label="${lab}">`;
       if (b.cross)
-        h += `<rect x="${CX - 20}" y="380" width="40" height="56" fill="transparent"/><g class="bd"><rect x="${CX - 3.5}" y="383" width="7" height="51" rx="1.5"/><rect class="east" x="${CX - 8.5}" y="388" width="17" height="4.5" rx="1"/><rect x="${CX - 15}" y="397" width="30" height="6" rx="1"/><polygon class="east" points="${CX - 12},423 ${CX + 12},413 ${CX + 12},417.5 ${CX - 12},427.5"/></g>`;
+        h += `<rect x="${CX - 20}" y="380" width="40" height="56" fill="transparent"/><g class="bd">${
+          S.rite
+            ? `<rect x="${CX - 3.5}" y="383" width="7" height="51" rx="1.5"/><rect x="${CX - 15}" y="397" width="30" height="6" rx="1"/>`
+            : `<path d="M147.3 381h5.4v5.8h5.8v5.1h-5.8v5.7h11.5v5.2h-11.5v18.8l5.4 2.6v5.6l-5.4-2.6v7.8h-5.4v-10.3l-5.4-2.6v-5.6l5.4 2.6v-16.3h-11.5v-5.2h11.5v-5.7h-5.8v-5.1h5.8z"/>`
+        }</g>`;
       else if (b.medal)
         h += `<g class="bd"><ellipse cx="${b.x}" cy="${b.y}" rx="9.5" ry="12"/></g><ellipse cx="${b.x}" cy="${b.y}" rx="5.5" ry="8" fill="none" stroke="var(--maroon)" stroke-width="1.4"/>`;
       else h += `<circle class="bd" cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r}" stroke-width=".9"/>`;
@@ -1232,6 +1315,29 @@
   for (const e of document.querySelectorAll("[data-lungs]")) e.src = LUNGS;
   /* under every picture: what it shows, then what it is, where and when it was made (sources in CREDITS.md) */
   const ABOUT = {
+    marybirth: ["St. Anna rests after the birth of Mary, the Mother of God", "Icon, central Russia, 16th century"],
+    holycross: ["The Holy Cross is raised before the people", "Icon, Palekh, Russia, mid 19th century"],
+    palms: ["Christ rides into Jerusalem, met by the people", "Icon, Annunciation Cathedral, Moscow, 15th century"],
+    lamentation: ["Mary and John mourn over the body of Christ", "Wall painting, Nerezi, North Macedonia, 1164"],
+    w_joseph: [
+      "St. Joseph at his work, with the child Jesus holding the light",
+      "Painting by Georges de La Tour, France, about 1642",
+    ],
+    w_peterpaul: ["The apostles Peter and Paul", "Painting by El Greco, Spain, about 1592"],
+    w_immaculate: [
+      "Mary, conceived without sin, stands above the serpent",
+      "Painting by Giovanni Battista Tiepolo, Spain, 1767 to 1768",
+    ],
+    w_lamentation: ["Mary holds the body of Christ as His friends mourn", "Fresco by Giotto, Padua, Italy, about 1305"],
+    w_sacredheart: ["Christ shows His Sacred Heart", "Painting by Pompeo Batoni, Rome, about 1767"],
+    entrance: ["The child Mary is brought to the priest in the Temple", "Mosaic, Chora Church, Istanbul, about 1320"],
+    w_epiphany: ["The wise men kneel before the child Jesus", "Fresco by Giotto, Padua, Italy, about 1305"],
+    w_john: [
+      "Zechariah writes the name of his newborn son, John",
+      "Painting by Fra Angelico, Florence, Italy, 15th century",
+    ],
+    w_allsaints: ["The saints in heaven, row upon row", "Painting by Fra Angelico, Fiesole, Italy, about 1424"],
+    w_king: ["The risen Christ in glory among the angels", "Painting by Fra Angelico, Fiesole, Italy, about 1424"],
     w_lamb: [
       "The Lamb of God on the altar, adored by angels and saints",
       "Painting by Jan van Eyck, Ghent, Belgium, 1432",
@@ -1419,7 +1525,10 @@
       : null;
     $("offer").hidden = !text;
   }
+  const LARGE = 29;
   const size = () => {
+    $("large").checked = !!S.large;
+    document.documentElement.classList.toggle("large", !!S.large);
     document.documentElement.style.setProperty("--fs", S.fs + "px");
     document.documentElement.classList.toggle("big", S.fs >= 29);
     const a = $("smaller"),
@@ -1515,8 +1624,14 @@
     { joyful: "w_presentation", sorrowful: "w_carrying", glorious: "w_resurrection", luminous: "w_baptism" },
   ];
   const tradOf = (k) => TRADITIONS.findIndex((t) => [t, t.more, t.hard].some((l) => l.prayers.includes(k)));
-  const rows = (ks) =>
-    `<ul class="singles">${ks.map((k) => `<li><button type="button" data-open="${k}">${thumb(OTHER[k].ic)}<span><b>${OTHER[k].title}</b><small>${OTHER[k].where}</small></span></button></li>`).join("")}</ul>`;
+  /* a feast with a picture of its own: that picture is the large one on its day */
+  const feast = () =>
+    YEAR.of(S.rite, YEAR.parts(todayNum()).y)
+      .on.get(todayNum())
+      ?.find((e) => e.pic);
+  /* on such a day a prayer with the same small picture takes the one the feast replaced */
+  const rows = (ks, big, spare) =>
+    `<ul class="singles">${ks.map((k) => `<li><button type="button" data-open="${k}">${thumb(OTHER[k].ic === big ? spare : OTHER[k].ic)}<span><b>${OTHER[k].title}</b><small>${OTHER[k].where}</small></span></button></li>`).join("")}</ul>`;
   function thumb(k) {
     const [x, y, q] = CROP[k],
       w = 48 / (2 * q);
@@ -1531,6 +1646,8 @@
       z = Math.max(4 / W, 3 / H),
       at = (c, full, box) =>
         full - box < 0.01 ? 50 : Math.max(0, Math.min(100, ((c - box / 2) / (full - box)) * 100));
+    /* a tall picture whose top and bottom both matter is shown whole */
+    img.classList.toggle("whole", k === "w_sacredheart");
     img.style.objectPosition = `${at(x * W * z, W * z, 4)}% ${at(y * W * z, H * z, 3)}%`;
   }
   function renderHome() {
@@ -1539,7 +1656,9 @@
       mid = S.i > 0 && !S.done,
       p = S.prev,
       prayed = !mid && S.last?.day === today() ? S.last.set : "";
-    const ic = ART[n][S.set];
+    const art = ART[n][S.set],
+      fest = feast(),
+      ic = fest?.pic || art;
     const h = $("home");
     if (!h.firstChild)
       h.innerHTML = `<h2 id="hometitle" tabindex="-1"></h2>
@@ -1581,10 +1700,10 @@
     h.querySelector(".trad").innerHTML =
       `<div class="guides"><button type="button" class="opencal" data-cal>${CALICON}<span><b>${t.calendar}</b><small>Today: ${cap((now.on.get(todayNum())?.[0].t || now.season(todayNum())).split(":")[0])}</small></span></button><button type="button" class="opencal" data-learn="all">${BOOKICON}<span><b>Learn</b><small>First Rosary, sacred art, East and West</small></span></button><button type="button" class="opencal" data-learn="short">${CLOCKICON}<span><b>Short on Time</b><small>From one minute to twenty</small></span></button><button type="button" class="opencal" data-learn="hard">${HEARTICON}<span><b>Hard Moments</b><small>Anxiety, sickness, grief and dying</small></span></button></div>
  <div class="feat"><figure><div class="frame"><span><img src="${IMG[ic]}" alt=""></span></div><figcaption>${caption(ic)}</figcaption></figure>
- <div><h3>${t.rosary}</h3><p>${mid ? `The ${cap(S.set)} mysteries. You are at ${place(S.i, S.set)}.` : prayed ? `You prayed the ${cap(prayed)} mysteries today.` : `The ${cap(S.set)} mysteries. ${t.time}`}</p></div>
+ <div>${fest ? `<p class="fest">Today: ${fest.t}</p>` : ""}<h3>${t.rosary}</h3><p>${mid ? `The ${cap(S.set)} mysteries. You are at ${place(S.i, S.set)}.` : prayed ? `You prayed the ${cap(prayed)} mysteries today.` : `The ${cap(S.set)} mysteries. ${t.time}`}</p></div>
  <div class="acts"><button type="button" class="main" data-open="rosary">${mid ? "Continue the Rosary" : prayed ? "Pray again" : "Begin the Rosary"}</button>${p ? `<button type="button" data-open="prev">Continue your earlier Rosary (${cap(p.set)}), ${place(p.i, p.set)}</button>` : ""}</div></div>
- ${rows(t.prayers)}
- <section class="liturgy"><h3>${t.more.title}</h3><p>${t.more.note}</p>${rows(t.more.prayers)}</section>`;
+ ${rows(t.prayers, ic, art)}
+ <section class="liturgy"><h3>${t.more.title}</h3><p>${t.more.note}</p>${rows(t.more.prayers, ic, art)}</section>`;
     const im = h.querySelector(".feat img"),
       fit = () => frameIcon(im, ic);
     im.complete && im.naturalWidth ? fit() : (im.onload = fit);
@@ -1604,6 +1723,22 @@
   const said = (n, o) => new Date(n * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", ...o });
   const LONG = { weekday: "long", month: "long", day: "numeric", year: "numeric" },
     SHORT = { weekday: "short", month: "short", day: "numeric" };
+  /* the readings of a day, on other sites, whose pages are named by date: [address, name], or null where none is likely to be there yet */
+  function readings(rite, n) {
+    const ahead = n - todayNum();
+    if (ahead < -300 || ahead > (rite ? 60 : 7)) return null;
+    const { y, m, d } = YEAR.parts(n),
+      two = (x) => String(x).padStart(2, "0");
+    return rite
+      ? [
+          `https://bible.usccb.org/bible/readings/${two(m)}${two(d)}${two(y % 100)}.cfm`,
+          "U.S. Catholic bishops’ website",
+        ]
+      : [
+          `https://byzantinecatholicdailyreadings.substack.com/p/${said(n, LONG).toLowerCase().replace(/\W+/g, "-")}`,
+          "Byzantine Catholic Daily Readings, an independent website",
+        ];
+  }
   /* from last year to five years ahead */
   const calRange = () => {
     const y = new Date().getFullYear();
@@ -1646,6 +1781,7 @@
       fast = c.fast(day),
       pic = ev.find((e) => e.pic)?.pic,
       k = c.pray(day),
+      read = readings(rite, day),
       color = c.color?.(day),
       nav = (d, to, label) =>
         `<button type="button" data-go="${d}" aria-label="${label}"${to < lo || to > hi ? " disabled" : ""}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="${d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
@@ -1664,6 +1800,7 @@
   ${color ? `<p class="vest"><i class="v-${color.split(" ")[0]}"></i>Vestments: ${color}</p>` : ""}
   ${c.detail(day) ? `<p>${c.detail(day)}</p>` : ""}
   <button type="button" class="fit" data-open="${k}">Pray: ${OTHER[k].title}</button>
+  ${read ? `<p class="read"><a href="${read[0]}" target="_blank" rel="noopener">${day === now ? "Today’s readings" : "Readings of this day"}</a><small>${read[1]}. Opens in a new tab.</small></p>` : ""}
  </section>
  <section class="feasts"><h3>Coming up</h3><ul>${soon}</ul></section></div>
  <div class="jump"><label for="calyear">Go to ${rite ? "Easter" : "Pascha"} in</label><select id="calyear">${Array.from(
@@ -1785,17 +1922,24 @@
     "With the voice, the whole Rosary takes about 30 to 40 minutes.",
     "With the voice, the whole Rosary takes about 30 minutes.",
   ];
+  /* put a picture in the round medallion */
+  function hang(ic) {
+    const mi = $("medimg");
+    for (const [a, v] of Object.entries(medal(ic))) mi.setAttribute(a, v);
+    mi.dataset.k = ic;
+  }
   function render() {
     document.body.classList.toggle("west", !!S.rite);
     document.body.classList.toggle("aside", !!aside);
     document.body.classList.toggle("plain", plain());
     svg.setAttribute(
       "viewBox",
-      plain() ? "48 38 204 204" : "0 0 300 436",
-    ); /* only the round picture, or all of the rosary */
-    if (svg.dataset.rite !== String(S.rite)) {
+      plain() ? "48 38 204 204" : onKnots() ? "0 0 300 372" : "0 0 300 436",
+    ); /* only the round picture, or all of the rosary or the prayer rope */
+    const drawn = onKnots() ? "knots" + S.knots : String(S.rite);
+    if (svg.dataset.drawn !== drawn) {
       drawRope();
-      svg.dataset.rite = S.rite;
+      svg.dataset.drawn = drawn;
     }
     const was = $("pray").hidden;
     $("home").hidden = !home;
@@ -1845,11 +1989,7 @@
     /* the picture inside the rosary: its caption stands beside the cross, or below the prayer on small screens */
     for (const e of document.querySelectorAll(".medcap")) e.innerHTML = caption(ic);
     document.body.classList.toggle("bigpic", big);
-    const mi = $("medimg");
-    if (mi.dataset.k !== ic) {
-      for (const [a, v] of Object.entries(medal(ic))) mi.setAttribute(a, v);
-      mi.dataset.k = ic;
-    }
+    if ($("medimg").dataset.k !== ic) hang(ic);
     const k = done ? null : s.extra && s.extra.k;
     $("count").hidden = k == null;
     if (k != null) $("count").textContent = `${k + 1} of 10`;
@@ -1870,6 +2010,8 @@
     $("long").textContent = S.part ? `With the voice, this takes ${PARTS[S.part.k].time[S.rite]}.` : LENGTH[S.rite];
     $("reprow").hidden = !aside || !REC || mute1;
     if (aside) $("rep").value = String(times());
+    $("knotrow").hidden = !onKnots();
+    $("knots").value = String(S.knots);
     $("text").innerHTML = done
       ? `<p class="r">Rest a moment in quiet before you go.</p><ol${S.part ? ` start="${S.part.d + 1}"` : ""}>${prayed
           .map((m) => `<li>${m.split("|")[0]}</li>`)
@@ -1890,6 +2032,7 @@
           : !aside && s.bead === "p2"
             ? '<p class="tip">A decade is ten beads: the same prayer on each one, while you keep one mystery in mind.</p>'
             : "");
+    about();
     if (held && held.k !== key()) held = null;
     if (!V.on) $("vlab").textContent = idleLabel();
     $("card").scrollTop = 0;
@@ -1940,42 +2083,62 @@
             .join(" ");
     if (V.on && !done) speak(s);
   }
+  /* Scripture and history under a separate prayer (notes.js), closed until asked for */
+  function about() {
+    const box = $("about"),
+      a = NOTES[aside];
+    box.hidden = !a;
+    if (!a || box.dataset.k === aside) return;
+    box.dataset.k = aside;
+    box.open = false;
+    const part = (h, t) => (t ? `<h3>${h}</h3><p>${t}</p>` : "");
+    $("aboutin").innerHTML =
+      part("Scripture", a.verse) +
+      part("History", a.history) +
+      (a.src.length
+        ? `<p class="from">Source: ${a.src.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("; ")}</p>`
+        : "");
+  }
   /* the beads: red for what has been prayed, bright for the one being prayed */
   function paint() {
     const at = steps[S.i].bead,
       done = !!S.done,
       used = onRope(),
       /* the Creed's bead is passed over in an Eastern part, but fills with the others */
-      list = aside
-        ? loop
-        : S.part && !S.rite && PARTS[S.part.k].ends
-          ? seq.filter((b) => b === "p1" || used.includes(b))
-          : used;
+      list = onKnots()
+        ? knots.filter((k) => k.id).map((k) => k.id)
+        : aside
+          ? loop
+          : S.part && !S.rite && PARTS[S.part.k].ends
+            ? seq.filter((b) => b === "p1" || used.includes(b))
+            : used;
     let gone, now; /* how many beads of the list are prayed, and which one is next */
     if (aside) {
-      const c = rounds && rounds % 50 === 0 ? 50 : rounds % 50;
-      gone = c + Math.floor(Math.max(0, c - 1) / 10);
-      now = full || c === 50 || times() === 1 ? -1 : c + Math.floor(c / 10);
+      const m = round(),
+        c = rounds && rounds % m === 0 ? m : rounds % m,
+        big = (n) => (onKnots() ? 0 : Math.floor(n / 10)); /* the big beads between the tens fill with them */
+      gone = c + big(Math.max(0, c - 1));
+      now = full || c === m || times() === 1 ? -1 : c + big(c);
     } else now = gone = done ? list.length : list.indexOf(at);
     svg.querySelectorAll("[data-b]").forEach((el) => {
       const idx = list.indexOf(el.dataset.b),
         t = el.querySelector(".bd"),
         red = idx >= 0 && idx < gone,
         lit = idx >= 0 && idx === now;
-      t.setAttribute("fill", lit ? "var(--now)" : red ? "var(--bead)" : "url(#bg)");
+      t.setAttribute("fill", lit ? "var(--now)" : red ? "var(--bead)" : onKnots() ? "var(--wool)" : "url(#bg)");
       el.classList.toggle("done", red);
-      t.setAttribute("stroke", red ? "var(--gold)" : "var(--maroon)");
+      t.setAttribute("stroke", red ? "var(--gold)" : onKnots() ? "var(--soft)" : "var(--maroon)");
       t.setAttribute("opacity", lit || red ? "1" : idx < 0 ? ".4" : ".75");
       lit && !aside ? el.setAttribute("aria-current", "step") : el.removeAttribute("aria-current");
     });
     stopBead = seq[Math.min(seq.indexOf(at), seq.length - 1)];
     beadMode();
-    const b = beads.find((x) => x.id === list[now]),
+    const b = now >= 0 && (onKnots() ? knots : beads).find((x) => x.id === list[now]),
       halo = $("halo");
     if (b) {
       halo.setAttribute("cx", b.x);
       halo.setAttribute("cy", b.y);
-      halo.setAttribute("r", b.cross ? 24 : b.medal ? 18 : 13);
+      halo.setAttribute("r", b.cross ? 24 : b.medal ? 18 : onKnots() ? b.r + 5 : 13);
     }
     halo.setAttribute("visibility", b ? "visible" : "hidden");
   }
@@ -2603,6 +2766,15 @@
   };
   $("smaller").addEventListener("click", () => resize(-2));
   $("bigger").addEventListener("click", () => resize(2));
+  /* Large print: large words and buttons, and less around them. The size used before comes back when it is turned off */
+  $("large").addEventListener("change", (e) => {
+    S.large = e.target.checked;
+    if (S.large) S.small = S.fs;
+    S.fs = S.large ? Math.max(LARGE, S.fs) : +S.small || 19;
+    size();
+    save();
+    beadMode();
+  });
   $("auto").addEventListener("change", (e) => {
     S.auto = e.target.checked;
     save();
@@ -2690,12 +2862,81 @@
     if (!V.on) $("vlab").textContent = idleLabel();
     showRounds();
   });
+  $("knots").addEventListener("change", (e) => {
+    S.knots = +e.target.value;
+    const ic = $("medimg").dataset.k;
+    drawRope();
+    svg.dataset.drawn = "knots" + S.knots;
+    hang(ic);
+    paint();
+    save();
+  });
   $("fat").addEventListener("change", (e) => {
     const before = JSON.stringify(steps[S.i].paras);
     S[S.rite ? "fatw" : "fat"] = e.target.checked;
     build();
     if (JSON.stringify(steps[S.i].paras) !== before && !S.done && !aside) render();
     else save();
+  });
+  /* a daily reminder: an event for the person's own calendar, which does the reminding. Its hour has no time zone, so it follows them */
+  function reminder() {
+    const [h, m] = ($("remtime").value || "12:00").split(":").map(Number),
+      d = new Date(),
+      two = (x) => String(x).padStart(2, "0"),
+      stamp = (min) => {
+        const t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m + min);
+        return `${t.getFullYear()}${two(t.getMonth() + 1)}${two(t.getDate())}T${two(t.getHours())}${two(t.getMinutes())}00`;
+      };
+    return { from: stamp(0), to: stamp(5), title: $("remwhat").value, url: location.origin + location.pathname };
+  }
+  $("remics").addEventListener("click", () => {
+    const { from, to, title, url } = reminder(),
+      now = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+    const text = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Two Lungs//Daily reminder//EN",
+      "BEGIN:VEVENT",
+      `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@two-lungs`,
+      `DTSTAMP:${now}`,
+      `DTSTART:${from}`,
+      `DTEND:${to}`,
+      "RRULE:FREQ=DAILY",
+      `SUMMARY:${title}`,
+      `DESCRIPTION:${url}`,
+      `URL:${url}`,
+      "TRANSP:TRANSPARENT",
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:${title}`,
+      "TRIGGER:PT0M",
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR",
+      "",
+    ].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/calendar" }));
+    a.download = "prayer-reminder.ics";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+    $("remmsg").textContent = "Saved. Open the file “prayer-reminder.ics” to add it to your calendar.";
+  });
+  $("remgoogle").addEventListener("click", () => {
+    const { from, to, title, url } = reminder();
+    window.open(
+      "https://calendar.google.com/calendar/render?" +
+        new URLSearchParams({
+          action: "TEMPLATE",
+          text: title,
+          dates: `${from}/${to}`,
+          details: url,
+          recur: "RRULE:FREQ=DAILY",
+        }),
+      "_blank",
+      "noopener",
+    );
+    $("remmsg").textContent = "Press Save in Google Calendar to keep it.";
   });
   $("restart").addEventListener("click", () => {
     SET.close();
@@ -2770,7 +3011,7 @@
     svg.setAttribute(
       "aria-label",
       aside
-        ? `Prayer rope. ${rounds ? counted() : "Nothing counted yet"}`
+        ? `Prayer rope${onKnots() ? ` of ${S.knots} knots` : ""}. ${rounds ? counted() : "Nothing counted yet"}`
         : one
           ? `Rosary${at && !S.done ? ", at " + at : ""}. Go to another part`
           : "Rosary beads. Arrow keys move between beads, Enter goes to one.",
@@ -2848,10 +3089,10 @@
   });
   addEventListener("keydown", (e) => {
     if (home || SET.open || GO.open || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("[data-b]")) return;
-    if (e.key === " " && e.target.closest?.("button")) return;
+    if (e.key === " " && e.target.closest?.("button, summary")) return;
     /* on the closed mysteries menu, Left and Right still move between prayers; Up and Down choose */
     const menu = e.target.closest?.("select");
-    if (menu?.id === "rep") return;
+    if (menu?.id === "rep" || menu?.id === "knots") return;
     if (menu) {
       let open = false;
       try {
@@ -2888,6 +3129,7 @@
     if (src) S = { ...S, ...src };
     S.rite = S.rite === 1 ? 1 : 0;
     S.fs = Math.max(15, Math.min(39, +S.fs || 19));
+    if (!KNOTS[S.knots]) S.knots = 100;
     if (!MYS[S.other?.set]) S.other = null; /* a damaged save */
     const same = src?.day === today();
     const part = S.part;

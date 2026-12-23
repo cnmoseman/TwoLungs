@@ -33,6 +33,11 @@ stay under the licence given.
 | supper.jpg | Mystical Supper | Mystical Supper, Mirozh Monastery, Pskov, c. 1140 | Communion_of_the_Apostles_Transfiguration_Cathedral_(Mirozh_monastery,_Pskov).jpg | Public domain |
 | loaves.jpg | Before Meals | Multiplication of the loaves, mosaic, Chora Church, Istanbul, c. 1315–21 (cropped) | Multiplication of loaves.jpg | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), photo by José Luiz |
 | abraham.jpg | After Meals | Abraham and the three angels, mosaic, San Vitale, Ravenna, 6th c. (cropped) | SanVitale20.jpg | Public domain |
+| marybirth.jpg | Nativity of the Theotokos | Nativity of the Virgin, central Russia, 2nd quarter of the 16th c., Hermitage Museum, St Petersburg | 0648Ha. Hermitage Museum. Icon Nativity of the Virgin.jpg | Public domain |
+| holycross.jpg | Exaltation of the Holy Cross (cropped) | Exaltation of the Cross, Palekh, mid 19th c., private collection | Exaltation of the Cross - Palekh icon (19 c, priv.coll).jpg | Public domain |
+| palms.jpg | Palm Sunday | Entry into Jerusalem, Annunciation Cathedral, Moscow, 15th c. | Entry into Jerusalem (Annunciation Cathedral in Moscow).jpg | Public domain |
+| lamentation.jpg | Great and Holy Saturday | Lamentation, wall painting, St Panteleimon, Gorno Nerezi, 1164 | Meister von Nerezi 001.jpg | Public domain |
+| entrance.jpg | Entrance of the Theotokos (cropped) | Presentation of the Virgin, mosaic, Chora Church, Istanbul, c. 1315–21 | Presentation of Mary icon- Chora.jpg | Public domain |
 
 ## Western paintings
 
@@ -67,6 +72,15 @@ Files in `assets/art/west/`. All from Wikimedia Commons, public domain, resized.
 | centurion.jpg | Christ and the centurion | Paolo Veronese, c. 1571, Prado, Madrid | Jesús y el centurión (El Veronés).jpg |
 | duccio-cana.jpg | Christ and Mary at the wedding feast in Cana | Duccio, Maestà (back predella), 1308–11, Museo dell'Opera del Duomo, Siena | Duccio di Buoninsegna - Wedding at Cana - WGA06775.jpg |
 | lastsupper.jpg | Christ at the Last Supper | Giotto, fresco, Scrovegni Chapel, Padua, 1304–06 | Giotto - Scrovegni - -29- - Last Supper.jpg |
+| joseph.jpg | St. Joseph at his work with the child Jesus | Georges de La Tour, Saint Joseph the Carpenter, c. 1642, Louvre, Paris | Saint Joseph charpentier (La Tour).jpg |
+| peterpaul.jpg | The apostles Peter and Paul | El Greco, c. 1592 | El Greco - Apostles Peter and Paul - WGA10496.jpg |
+| immaculate.jpg | The Immaculate Conception | Giovanni Battista Tiepolo, 1767–68, Prado, Madrid | The Immaculate Conception, by Giovanni Battista Tiepolo, from Prado in Google EarthFXD.jpg |
+| lamentation.jpg | Mary holds the body of Christ | Giotto, fresco, Scrovegni Chapel, Padua, 1304–06 | Giotto - Scrovegni - -36- - Lamentation (The Mourning of Christ) adj.jpg |
+| sacredheart.jpg | The Sacred Heart of Jesus | Pompeo Batoni, c. 1767, Church of the Gesù, Rome | Batoni sacred heart.jpg |
+| epiphany.jpg | The wise men kneel before the child Jesus | Giotto, fresco, Scrovegni Chapel, Padua, 1304–06 | Giotto di Bondone - No. 18 Scenes from the Life of Christ - 2. Adoration of the Magi - WGA09195.jpg |
+| john.jpg | The naming of John the Baptist | Fra Angelico, 15th c., San Marco, Florence | Fra Angelico 002.jpg |
+| allsaints.jpg | The saints in heaven | Fra Angelico, predella of the Fiesole altarpiece (detail), c. 1424, National Gallery, London | Beato angelico, predella della pala di fiesole 02.jpg |
+| king.jpg | The risen Christ in glory | Fra Angelico, predella of the Fiesole altarpiece (detail), c. 1424, National Gallery, London | Beato angelico, predella della pala di fiesole 01.jpg |
 
 ## Icons for the Divine Liturgy
 

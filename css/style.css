@@ -53,6 +53,7 @@
   --glow: #3d1018;
   --now: #fff1b8;
   --bead: #be2436;
+  --wool: #2e2226;
   --wash: rgba(214, 171, 76, 0.14);
   --lit: rgba(214, 171, 76, 0.26);
   --line: rgba(214, 171, 76, 0.35);
@@ -100,8 +101,7 @@ select {
 button {
   cursor: pointer;
 }
-[hidden],
-.west .east {
+[hidden] {
   display: none !important;
 }
 :focus-visible {
@@ -382,6 +382,58 @@ main {
   font-size: var(--ctl);
   color: var(--soft);
   margin-bottom: 14px;
+}
+.about {
+  max-width: 62ch;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+.about summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  min-height: 48px;
+  color: var(--gold2);
+  font-size: var(--ctl);
+  font-weight: 700;
+  cursor: pointer;
+}
+.about summary::marker {
+  content: "";
+}
+.about summary::-webkit-details-marker {
+  display: none;
+}
+.about summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+.about[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+.about h3 {
+  margin: 10px 0 4px;
+  color: var(--gold2);
+  font: 400 calc(var(--ctl) * 1.2)/1.3 var(--title);
+}
+.about p {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font: 400 max(17px, calc(var(--fs) * 0.85))/1.55 var(--prayer);
+}
+.about .from {
+  color: var(--soft);
+  font: 400 var(--ctl)/1.5 var(--ui);
+}
+.about a {
+  color: var(--gold2);
+  text-underline-offset: 3px;
 }
 #card:focus-visible {
   outline: 2px solid var(--edge);
@@ -783,6 +835,11 @@ figure img {
   }
 }
 
+:is(.feat, .day) img.whole {
+  object-fit: contain;
+  background: #2b1c12;
+}
+
 /* the ways to the calendar and the Learn pages, at the top of each tradition's page */
 .guides {
   grid-column: 1/-1;
@@ -1024,6 +1081,21 @@ figure img {
 #home .day .must {
   color: var(--cin);
   font-weight: 700;
+}
+#home .feat .fest {
+  margin-bottom: 8px;
+  color: var(--gold2);
+  font: 400 calc(var(--ctl) * 1.12)/1.35 var(--prayer);
+}
+.read a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gold2);
+  font-weight: 700;
+}
+.read small {
+  display: block;
 }
 .vest i {
   display: inline-block;
@@ -1601,13 +1673,16 @@ footer button {
   gap: 12px;
   min-height: 44px;
 }
-.sheet input {
+.sheet input[type="checkbox"] {
   width: 22px;
   height: 22px;
   flex: none;
   accent-color: var(--red);
 }
-.sheet select {
+.sheet select,
+.sheet input[type="time"] {
+  font: inherit;
+  color: inherit;
   min-height: 44px;
   max-width: 100%;
   border: 1px solid var(--edge);
@@ -1824,6 +1899,19 @@ footer button {
     display: none;
   }
 }
+.pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.weave {
+  fill: none;
+  stroke: var(--soft);
+  opacity: 0.55;
+}
+.done .weave {
+  stroke: var(--maroon);
+}
 /* a prayer that is not part of a Rosary: only its picture, without the beads */
 .plain .rope :is([data-b], .chain, #halo),
 .plain figure {
@@ -2007,7 +2095,8 @@ footer button {
     max-width: 34%;
     margin: 2px 0 10px 16px;
   }
-  figure img {
+  figure img,
+  .begin:not([hidden]) ~ figure img {
     max-height: 38dvh;
   }
   footer {
@@ -2095,4 +2184,28 @@ footer button {
 }
 .night dialog {
   filter: brightness(0.6);
+}
+/* Large print: large buttons, and only the prayer and its picture around them */
+.large {
+  --ctl: clamp(20px, min(calc(var(--fs) * 0.84), 6vw), 30px);
+}
+.large :is(footer, .begin, .sheet) button,
+.large :is(.begin select, .row select, .row input[type="time"], #goopen) {
+  min-height: 60px;
+}
+.large :is(.medcap, figcaption, .divide, .more, .text .tip, header p, #voice svg) {
+  display: none !important;
+}
+@media (max-width: 759px) {
+  /* the title and the count keep their room; the cross stands for the name beside two buttons */
+  .large .aside .where {
+    display: none;
+  }
+  .large header .in:has(#gohome:not([hidden])) h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }

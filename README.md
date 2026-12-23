@@ -24,6 +24,10 @@ The name comes from St. John Paul II: "the Church must breathe with her two lung
   where the prayers came from, sacred art, and why there are two lungs
 - Prayers for hard moments: anxiety, sickness, grief, a loved one who is dying, and thanksgiving
 - Short on Time: a prayer for one minute, or one to three decades of the Rosary in five, ten or twenty minutes
+- A prayer rope of 33, 50 or 100 knots for the Jesus Prayer
+- The day's feast in its own icon or painting, links to the day's readings, and a daily reminder for your own calendar
+- About this prayer: the Scripture and history behind each separate prayer, with sources
+- Large print: large words and buttons, with less around them
 - Remembers your place, and opens each day with that day's mysteries
 - Designed for the keyboard, screen readers, large text and small phones
 
