@@ -1684,18 +1684,11 @@
         "The marked days are those of the Byzantine Catholic Metropolia of Pittsburgh: the first day of the Great Fast and Great Friday without meat, eggs or dairy, and no meat on the Wednesdays and Fridays of the Great Fast. Other Eastern Catholic Churches differ, so ask your parish.",
       rosary: "The Eastern Rosary",
       time: "About 30 to 40 minutes with the voice.",
-      prayers: [
-        "rejoice",
-        "father",
-        "jesus",
-        "sinner",
-        "sinnerfull",
-        "communion",
-        "creed",
-        "morning",
-        "evening",
-        "meal",
-        "aftermeal",
+      now: ["morning", "jesus", "evening"],
+      groups: [
+        { title: "Every day", prayers: ["morning", "evening", "meal", "aftermeal"] },
+        { title: "Prayers to know", prayers: ["rejoice", "father", "jesus", "sinner", "sinnerfull", "creed"] },
+        { title: "Holy Communion", prayers: ["communion"] },
       ],
       more: {
         title: "Prayers of the Divine Liturgy",
@@ -1716,18 +1709,11 @@
         "Ash Wednesday and Good Friday are days of fasting, for ages 18 to 59. Those days and the Fridays of Lent are without meat, from age 14.",
       rosary: "The Western Rosary",
       time: "About 30 minutes with the voice.",
-      prayers: [
-        "hailmary",
-        "wfather",
-        "wglory",
-        "contrition",
-        "queen",
-        "anima",
-        "apostles",
-        "wmorning",
-        "wevening",
-        "wmeal",
-        "waftermeal",
+      now: ["wmorning", "hailmary", "wevening"],
+      groups: [
+        { title: "Every day", prayers: ["wmorning", "wevening", "wmeal", "waftermeal"] },
+        { title: "Prayers to know", prayers: ["hailmary", "wfather", "wglory", "queen", "apostles"] },
+        { title: "Confession and Communion", prayers: ["contrition", "anima"] },
       ],
       more: {
         title: "Prayers of the Mass",
@@ -1745,7 +1731,7 @@
     { joyful: "nativity", sorrowful: "agony", glorious: "ascension", luminous: "cana" },
     { joyful: "w_presentation", sorrowful: "w_carrying", glorious: "w_resurrection", luminous: "w_baptism" },
   ];
-  const tradOf = (k) => TRADITIONS.findIndex((t) => [t, t.more, t.hard].some((l) => l.prayers.includes(k)));
+  const tradOf = (k) => TRADITIONS.findIndex((t) => [...t.groups, t.more, t.hard].some((l) => l.prayers.includes(k)));
   /* a feast with a picture of its own: that picture is the large one on its day */
   const feast = () =>
     YEAR.of(S.rite, YEAR.parts(todayNum()).y)
@@ -1754,6 +1740,18 @@
   /* on such a day a prayer with the same small picture takes the one the feast replaced */
   const rows = (ks, big, spare) =>
     `<ul class="singles">${ks.map((k) => `<li><button type="button" data-open="${k}">${thumb(OTHER[k].ic === big ? spare : OTHER[k].ic)}<span><b>${OTHER[k].title}</b><small>${OTHER[k].where}</small></span></button></li>`).join("")}</ul>`;
+  const group = (g, big, spare, c = "group") =>
+    `<section class="${c}"><h3>${g.title}</h3>${g.note ? `<p>${g.note}</p>` : ""}${rows(g.prayers, big, spare)}</section>`;
+  /* the time of day: 0 morning, 1 afternoon, 2 evening until 4 a.m. */
+  const dayPart = (h = new Date().getHours()) => (h < 4 || h >= 17 ? 2 : h < 12 ? 0 : 1);
+  /* one prayer to suggest for it */
+  function nowBar(t, big, spare) {
+    const h = new Date().getHours(),
+      j = dayPart(),
+      k = t.now[j],
+      o = OTHER[k];
+    return `<button type="button" class="nowbar" data-open="${k}">${thumb(o.ic === big ? spare : o.ic)}<span><small>${["For this morning", "For this afternoon", h < 4 ? "For tonight" : "For this evening"][j]}</small><b>${o.title}</b></span><span class="go">Pray now</span></button>`;
+  }
   function thumb(k) {
     const [x, y, q] = CROP[k],
       w = 48 / (2 * q);
@@ -1820,12 +1818,16 @@
     }
     const now = YEAR.of(n, YEAR.parts(todayNum()).y);
     h.querySelector(".trad").innerHTML =
-      `<div class="guides"><button type="button" class="opencal" data-cal>${CALICON}<span><b>${t.calendar}</b><small>Today: ${cap((now.on.get(todayNum())?.[0].t || now.season(todayNum())).split(":")[0])}</small></span></button><button type="button" class="opencal" data-learn="all">${BOOKICON}<span><b>Learn</b><small>First Rosary, sacred art, East and West</small></span></button><button type="button" class="opencal" data-learn="short">${CLOCKICON}<span><b>Short on Time</b><small>From one minute to twenty</small></span></button><button type="button" class="opencal" data-learn="hard">${HEARTICON}<span><b>Hard Moments</b><small>Anxiety, sickness, grief and dying</small></span></button></div>
+      `${nowBar(t, ic, art)}<div class="guides"><button type="button" class="opencal" data-cal>${CALICON}<span><b>${t.calendar}</b><small>Today: ${cap((now.on.get(todayNum())?.[0].t || now.season(todayNum())).split(":")[0])}</small></span></button><button type="button" class="opencal" data-learn="all">${BOOKICON}<span><b>Learn</b><small>First Rosary, sacred art, East and West</small></span></button><button type="button" class="opencal" data-learn="short">${CLOCKICON}<span><b>Short on Time</b><small>From one minute to twenty</small></span></button><button type="button" class="opencal" data-learn="hard">${HEARTICON}<span><b>Hard Moments</b><small>Anxiety, sickness, grief and dying</small></span></button></div>
  <div class="feat"><figure><div class="frame"><span><img src="${IMG[ic]}" alt=""></span></div><figcaption>${caption(ic)}</figcaption></figure>
  <div>${fest ? `<p class="fest">Today: ${fest.t}</p>` : ""}<h3>${t.rosary}</h3><p>${mid ? `The ${cap(S.set)} mysteries. You are at ${place(S.i, S.set)}.` : prayed ? `You prayed the ${cap(prayed)} mysteries today.` : `The ${cap(S.set)} mysteries. ${t.time}`}</p></div>
  <div class="acts"><button type="button" class="main" data-open="rosary">${mid ? "Continue the Rosary" : prayed ? "Pray again" : "Begin the Rosary"}</button>${p ? `<button type="button" data-open="prev">Continue your earlier Rosary (${cap(p.set)}), ${place(p.i, p.set)}</button>` : ""}</div></div>
- ${rows(t.prayers, ic, art)}
- <section class="liturgy"><h3>${t.more.title}</h3><p>${t.more.note}</p>${rows(t.more.prayers, ic, art)}</section>`;
+ <div class="daily">${t.groups
+   .slice(0, 2)
+   .map((g) => group(g, ic, art))
+   .join("")}</div>
+ ${group(t.groups[2], ic, art, "liturgy")}
+ ${group(t.more, ic, art, "liturgy")}`;
     const im = h.querySelector(".feat img"),
       fit = () => frameIcon(im, ic);
     im.complete && im.naturalWidth ? fit() : (im.onload = fit);
@@ -2540,6 +2542,12 @@
     const stale = S.day !== today() && (home || Date.now() - left > 36e5);
     if (V.on) awake(true);
     else if (stale) location.reload();
+    else {
+      /* the suggested prayer follows the hour, also on a page left open */
+      const bar = home && $("home").querySelector(".nowbar");
+      const next = bar && TRADITIONS[S.rite].now[dayPart()];
+      if (bar && bar.dataset.open !== next) renderHome();
+    }
   });
   if ("mediaSession" in navigator) {
     const set = (a, f) => {
@@ -3096,7 +3104,7 @@
         )
         .join("") +
       [
-        ["Prayers on their own", TRADITIONS[S.rite].prayers],
+        ...TRADITIONS[S.rite].groups.map((g) => [g.title, g.prayers]),
         [TRADITIONS[S.rite].more.title, TRADITIONS[S.rite].more.prayers],
         [TRADITIONS[S.rite].hard.title, TRADITIONS[S.rite].hard.prayers],
       ]

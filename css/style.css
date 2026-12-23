@@ -766,8 +766,55 @@ figure img {
   font-size: var(--ctl);
   line-height: 1.4;
 }
-.liturgy .singles {
+:is(.liturgy, .group) .singles {
   margin: 0;
+}
+.group {
+  margin-top: 26px;
+}
+:is(.liturgy, .group) h3:has(+ ul) {
+  margin-bottom: 10px;
+}
+/* the prayer suggested for the time of day */
+.nowbar {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: var(--ctl);
+  line-height: 1.25;
+  background: var(--wash);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+}
+.nowbar:hover {
+  border-color: var(--gold2);
+}
+.nowbar > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.nowbar small {
+  display: block;
+  font-size: max(15px, 0.84em);
+  color: var(--soft);
+}
+.nowbar b {
+  display: block;
+  font: 400 1.35em/1.15 var(--title);
+  color: var(--gold2);
+}
+.nowbar .go {
+  flex: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  background: var(--leaf);
+  color: var(--maroon);
 }
 @media (min-width: 760px) {
   .liturgy {
@@ -814,6 +861,9 @@ figure img {
   }
   .singles {
     margin: 0;
+  }
+  .group:first-child {
+    margin-top: 0;
   }
   /* mirrored like the lungs: the Western Rosary on the left, the Eastern one on the right */
   body:not(.west) .trad {
